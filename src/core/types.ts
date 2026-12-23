@@ -70,7 +70,7 @@ export interface CharacterManifest {
   version: string;
   description?: string;
   renderMode: 'placeholder' | 'sprites';
-  placeholderVariant?: 'crystal' | 'dev';
+  placeholderVariant?: 'crystal' | 'dev' | 'aoi' | 'haru' | 'sora' | 'rin';
   palette: Record<string, string>;
   canvas: {
     width: number;

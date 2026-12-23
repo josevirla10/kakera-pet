@@ -42,10 +42,13 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 
 ## Personajes incluidos (`media/characters/`)
 
-- **`kakera-dev`** *(por defecto)*: pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo `</>`. Usa **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`kakera`**: diseño original en cristal turquesa, pelo azul noche y campera oversize crema *(actualmente en modo placeholder SVG con su hoja de referencia lista)*.
+- **`kakera`** *(por defecto)*: asistente virtual principal de Kakera Labs (pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo `</>`). Incluye **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
+- **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — hoja de referencia lista, actualmente en modo placeholder hasta generar sus sprites PNG.
+- **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — hoja de referencia lista, placeholder hasta generar sprites PNG.
+- **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — hoja de referencia lista, placeholder hasta generar sprites PNG.
+- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, placeholder hasta generar sprites PNG.
 
-Podés agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
+Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
 
 ## Idiomas (`media/locales/`)
 
@@ -73,7 +76,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 | Setting | Default | Descripción |
 |---|---|---|
 | `kakeraPet.port` | `47831` | Puerto local en `127.0.0.1` |
-| `kakeraPet.character` | `"kakera-dev"` | Personaje activo (`kakera-dev` o `kakera`) |
+| `kakeraPet.character` | `"kakera"` | Personaje activo (`kakera`, `aoi`, `haru`, `sora`, `rin`) |
 | `kakeraPet.language` | `"es"` | Idioma (`es`, `en` o cualquier archivo en `media/locales/`) |
 | `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
 | `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
@@ -83,7 +86,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.1.1.vsix
+code --install-extension kakera-pet-0.2.0.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

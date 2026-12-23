@@ -1,0 +1,46 @@
+{
+  "id": "sora",
+  "name": "Sora",
+  "studio": "Kakera Labs",
+  "version": "1.0.0",
+  "description": "Operadora de Proyectos: coletas naranja rojizo con moños rojos, chaqueta roja y actitud enérgica.",
+  "renderMode": "placeholder",
+  "placeholderVariant": "sora",
+  "palette": {
+    "hair": "#FF8A3D",
+    "hairTip": "#E53935",
+    "crystal": "#E53935",
+    "crystalShadow": "#7A0F18",
+    "crystalHighlight": "#FFC857",
+    "accent": "#FFC857",
+    "jacket": "#E53935",
+    "stripe": "#1F2330",
+    "shorts": "#1F2330",
+    "alert": "#FFC857",
+    "error": "#7A0F18",
+    "ink": "#1F2330"
+  },
+  "canvas": { "width": 512, "height": 512, "baselineY": 481 },
+  "poses": {
+    "idle": { "image": "poses/idle.png", "label": "En espera", "animation": "breathe" },
+    "thinking": { "image": "poses/thinking.png", "label": "Pensando", "animation": "sway" },
+    "coding": { "image": "poses/coding.png", "label": "Programando", "animation": "type" },
+    "reading": { "image": "poses/reading.png", "label": "Leyendo", "animation": "nod" },
+    "terminal": { "image": "poses/terminal.png", "label": "En la terminal", "animation": "type" },
+    "searching": { "image": "poses/searching.png", "label": "Buscando", "animation": "peek" },
+    "needs_you": { "image": "poses/needs_you.png", "label": "Te necesita", "animation": "beckon" },
+    "error": { "image": "poses/error.png", "label": "Ups, error", "animation": "shake" },
+    "happy": { "image": "poses/happy.png", "label": "Contenta", "animation": "bounce" },
+    "celebrate": { "image": "poses/celebrate.png", "label": "¡Logrado!", "animation": "jump" },
+    "sleep": { "image": "poses/sleep.png", "label": "Durmiendo", "animation": "sleep" },
+    "greeting": { "image": "poses/greeting.png", "label": "Saludando", "animation": "wave" }
+  },
+  "shards": {
+    "default": ["shards/shard-large.png", "shards/shard-medium.png", "shards/shard-small.png"],
+    "variants": {
+      "happy": "shards/shard-happy.png",
+      "error": "shards/shard-error.png",
+      "alert": "shards/shard-alert.png"
+    }
+  }
+}

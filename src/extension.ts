@@ -29,7 +29,7 @@ function readConfig() {
   const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
   return {
     port: cfg.get<number>('port', 47831),
-    character: cfg.get<string>('character', 'kakera-dev'),
+    character: cfg.get<string>('character', 'kakera'),
     language: cfg.get<string>('language', 'es'),
     showShards: cfg.get<boolean>('showShards', true),
     showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),

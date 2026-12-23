@@ -1,35 +1,30 @@
 {
-  "id": "kakera-dev",
-  "name": "Kakera (Dev)",
-  "japaneseName": "欠片",
+  "id": "aoi",
+  "name": "Aoi",
   "studio": "Kakera Labs",
   "version": "1.0.0",
-  "description": "Versión fiel al boceto: pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo </>.",
-  "renderMode": "sprites",
-  "placeholderVariant": "dev",
+  "description": "Ingeniera de Sistemas: cabello plata con puntas cian/azul, capucha con orejas de gato, hebilla X cian y auriculares </>.",
+  "renderMode": "placeholder",
+  "placeholderVariant": "aoi",
   "palette": {
-    "hair": "#2A2240",
-    "hairTip": "#4DA3FF",
-    "crystal": "#B86CFF",
-    "crystalShadow": "#7F77DD",
-    "crystalHighlight": "#E6D9FF",
-    "accent": "#4DA3FF",
-    "jacket": "#F5F5FF",
-    "stripe": "#7F77DD",
-    "shorts": "#2A2240",
+    "hair": "#E0E7FF",
+    "hairTip": "#06B6D4",
+    "crystal": "#06B6D4",
+    "crystalShadow": "#3B82F6",
+    "crystalHighlight": "#CFFAFE",
+    "accent": "#3B82F6",
+    "jacket": "#0F172A",
+    "stripe": "#06B6D4",
+    "shorts": "#0F172A",
     "alert": "#F5A641",
     "error": "#E2606B",
-    "ink": "#2A2240"
+    "ink": "#0F172A"
   },
-  "canvas": {
-    "width": 512,
-    "height": 512,
-    "baselineY": 481
-  },
+  "canvas": { "width": 512, "height": 512, "baselineY": 481 },
   "poses": {
     "idle": { "image": "poses/idle.png", "label": "En espera", "animation": "breathe" },
     "thinking": { "image": "poses/thinking.png", "label": "Pensando", "animation": "sway" },
-    "coding": { "image": "poses/coding.png", "label": "Escribiendo código", "animation": "type" },
+    "coding": { "image": "poses/coding.png", "label": "Programando", "animation": "type" },
     "reading": { "image": "poses/reading.png", "label": "Leyendo", "animation": "nod" },
     "terminal": { "image": "poses/terminal.png", "label": "En la terminal", "animation": "type" },
     "searching": { "image": "poses/searching.png", "label": "Buscando", "animation": "peek" },
@@ -41,11 +36,7 @@
     "greeting": { "image": "poses/greeting.png", "label": "Saludando", "animation": "wave" }
   },
   "shards": {
-    "default": [
-      "shards/shard-large.png",
-      "shards/shard-medium.png",
-      "shards/shard-small.png"
-    ],
+    "default": ["shards/shard-large.png", "shards/shard-medium.png", "shards/shard-small.png"],
     "variants": {
       "happy": "shards/shard-happy.png",
       "error": "shards/shard-error.png",

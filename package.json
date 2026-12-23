@@ -2,7 +2,7 @@
   "name": "kakera-pet",
   "displayName": "Kakera Pet for Claude Code",
   "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "publisher": "kakeralabs",
   "license": "MIT",
   "engines": {
@@ -92,14 +92,20 @@
         },
         "kakeraPet.character": {
           "type": "string",
-          "default": "kakera-dev",
+          "default": "kakera",
           "enum": [
             "kakera",
-            "kakera-dev"
+            "aoi",
+            "haru",
+            "sora",
+            "rin"
           ],
           "enumDescriptions": [
-            "Kakera original: cristal turquesa, pelo azul noche y campera crema.",
-            "Kakera Dev: estilo violeta y azul eléctrico, auriculares blancos y buzo </>."
+            "Kakera: asistente virtual principal de Kakera Labs (12 poses PNG reales).",
+            "Aoi: ingeniera de sistemas — cabello plata/cian y capucha de gato (placeholder hasta completar sprites).",
+            "Haru: artista y creadora — cabello rosa con moños y estrellas (placeholder hasta completar sprites).",
+            "Sora: operadora de proyectos — coletas naranja rojizo y chaqueta roja (placeholder hasta completar sprites).",
+            "Rin: analista de datos — cabello violeta/lila con moños lo-fi (placeholder hasta completar sprites)."
           ],
           "description": "ID del personaje a cargar desde media/characters/<id>/manifest.json."
         },

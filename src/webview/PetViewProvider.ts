@@ -10,7 +10,7 @@ interface ResolvedCharacterPayload {
   name: string;
   japaneseName?: string;
   renderMode: 'placeholder' | 'sprites';
-  placeholderVariant?: 'crystal' | 'dev';
+  placeholderVariant?: 'crystal' | 'dev' | 'aoi' | 'haru' | 'sora' | 'rin';
   palette: Record<string, string>;
   canvas: { width: number; height: number; baselineY: number };
   poseUrls: Partial<Record<PetState, string>>;

@@ -29,23 +29,19 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Inventario de personajes (`media/characters/`)
 
-### `kakera-dev` (activo por defecto en `package.json`, `renderMode: "sprites"`)
-- **Referencia**: `media/characters/kakera-dev/reference-sheet.png` (boceto del usuario).
+### `kakera` (principal y por defecto, `renderMode: "sprites"` — reemplazó al diseño turquesa inicial)
+- **Referencia**: `media/characters/kakera/reference-sheet.png` (boceto del usuario).
 - **Paleta**: `#2A2240`, `#7F77DD`, `#B86CFF`, `#4DA3FF`, `#F5F5FF`.
 - **Poses PNG listas (12/12 únicas)** (`512x512`, fondo `#00FF00` removido, `corners_alpha=[0,0,0,0]`, `green_leak=0`):
   `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
 - **Fragmentos PNG listos** (`192x192`, `green_leak=0`):
   `shard-large.png`, `shard-medium.png`, `shard-small.png`, `shard-happy.png`, `shard-error.png`, `shard-alert.png`.
-- **Imágenes base crudas** (en artefactos de la sesión):
-  `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\kakera_idle_sprite_v3_1797975972815.jpg`.
 
-### `kakera` (original cristal turquesa, `renderMode: "placeholder"` hasta completar las 9 poses restantes)
-- **Referencia**: `media/characters/kakera/reference-sheet.png` (aprobada en Fase 1).
-- **Poses PNG listas (4/12)** (`512x512`, fondo `#FF00FF` removido, `corners_alpha=[0,0,0,0]`, `magenta_leak=0`): `idle`, `thinking`, `coding`, `reading`.
-- **Fragmentos PNG listos** (`192x192`, `magenta_leak=0`): `shard-large.png`, `shard-medium.png`, `shard-small.png`, `shard-happy.png`, `shard-error.png`, `shard-alert.png`.
-- **Pendientes (cuota Nano Banana agotada ~`00:10 -03:00`, reset aprox. `04:57 -03:00`)**: `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
-- **Imagen base cruda** para consistencia: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\kakera_idle_sprite_1797995181137.jpg`.
-- **Script**: `tools/cutout_sprite.py --chroma magenta`.
+### Nuevos personajes de Kakera Labs (hojas individuales listas en `reference-sheet.png`, `renderMode: "placeholder"` hasta reset de Nano Banana ~`04:57 -03:00`)
+- **`aoi`** — Ingeniera de Sistemas (`#0F172A`, `#3B82F6`, `#06B6D4`, `#E0E7FF`, `#94A3B8`) · `media/characters/aoi/reference-sheet.png` (chroma `#00FF00`).
+- **`haru`** — Artista & Creadora (`#7F77DD`, `#EC4899`, `#FBBF24`, `#FDE68A`, `#F5F3FF`) · `media/characters/haru/reference-sheet.png` (chroma `#00FF00`).
+- **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) · `media/characters/sora/reference-sheet.png` (chroma `#00FF00`). *(Nota: la ficha indica inspiración en Evangelion/Asuka y parche `02` — revisar si se publica en marketplace público).*
+- **`rin`** — Analista de Datos (`#2A1D3F`, `#6A3FC9`, `#B388FF`, `#E9D8FF`, `#FFFFFF`) · `media/characters/rin/reference-sheet.png` (chroma `#00FF00`).
 
 ## Archivos clave
 - `package.json` — comandos, config (`kakeraPet.character` default: `"kakera-dev"`), `main: "./dist/extension.js"`.
@@ -73,6 +69,6 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - Todos los PNG de `kakera-dev`: `corners_alpha=[0,0,0,0]`, `green_leak=0`.
 
 ## Próximo paso sugerido al retomar
-1. Instalar y probar el paquete real [kakera-pet-0.1.0.vsix](file:///c:/Users/Chipidev/Projects/Kakera-pet/kakera-pet-0.1.0.vsix) (`code --install-extension kakera-pet-0.1.0.vsix`) → ejecutar `Kakera Pet: Instalar hooks` → probar CLI (`claude.exe 2.1.138`) + extensión → cerrar VS Code y verificar que la CLI no se bloquea → ejecutar `Kakera Pet: Quitar hooks`.
-2. Cuando se reinicie Nano Banana (~`04:57 -03:00`), completar las 8 poses faltantes de `kakera` original (con `--chroma magenta`), cambiar su `manifest.json` a `renderMode: "sprites"` y re-empaquetar el `.vsix`.
-3. Verificar visualmente tema claro/oscuro y panel angosto.
+1. Después de las **`04:57 -03:00`** (reinicio de Nano Banana), generar los sprites PNG (`idle` primero → 11 poses + 3 fragmentos sobre `#00FF00`) para **`aoi`**, **`haru`**, **`sora`** y **`rin`**, recortarlos con `tools/cutout_sprite.py --chroma green` y pasar sus `manifest.json` a `renderMode: "sprites"`.
+2. Re-empaquetar el `.vsix` cuando cada personaje quede completo.
+3. Probar en vivo con Claude Code (`Kakera Pet: Instalar hooks` → extensión + CLI → cerrar VS Code → `Kakera Pet: Quitar hooks`).

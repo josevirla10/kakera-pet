@@ -41,6 +41,10 @@
     return character && character.placeholderVariant === 'dev';
   }
 
+  function getPaletteColor(key, fallback) {
+    return (character && character.palette && character.palette[key]) || fallback;
+  }
+
   function applyPaletteVars() {
     if (!character || !character.palette) {
       return;
@@ -66,21 +70,21 @@
     const isHappy = variant === 'happy';
 
     const mainFill = isAlert
-      ? '#F5A641'
+      ? getPaletteColor('alert', '#F5A641')
       : isHappy
-        ? (dev ? '#D8A9FF' : '#A6F4F7')
-        : (dev ? '#B86CFF' : '#3FB8C1');
+        ? getPaletteColor('crystalHighlight', '#D8A9FF')
+        : getPaletteColor('crystal', '#B86CFF');
     const darkFill = isAlert
       ? '#C97518'
-      : isHappy
-        ? (dev ? '#7F77DD' : '#57C9D1')
-        : (dev ? '#7F77DD' : '#267B88');
-    const lightFill = isAlert ? '#FFE1A3' : (dev ? '#4DA3FF' : '#DCFBFB');
-    const stroke = dev ? '#2A2240' : '#252B36';
+      : getPaletteColor('crystalShadow', '#7F77DD');
+    const lightFill = isAlert
+      ? '#FFE1A3'
+      : getPaletteColor('hairTip', '#4DA3FF');
+    const stroke = getPaletteColor('ink', '#2A2240');
 
     const svg = svgEl('svg', { viewBox: '0 0 64 64', fill: 'none' });
-    if (dev) {
-      // Fragmento triangular facetado estilo Kakera Dev
+    if (dev || character?.placeholderVariant === 'aoi' || character?.placeholderVariant === 'haru' || character?.placeholderVariant === 'sora' || character?.placeholderVariant === 'rin') {
+      // Fragmento triangular facetado
       svgEl('polygon', {
         points: '18,8 56,32 18,56',
         fill: mainFill,
@@ -289,9 +293,153 @@
     return svg;
   }
 
+  function createCrewCharacterSvg(state, variant) {
+    const svg = svgEl('svg', { viewBox: '0 0 240 240', fill: 'none' });
+    const hair = getPaletteColor('hair', '#2A2240');
+    const hairTip = getPaletteColor('hairTip', '#4DA3FF');
+    const crystal = getPaletteColor('crystal', '#B86CFF');
+    const shadow = getPaletteColor('crystalShadow', '#7F77DD');
+    const accent = getPaletteColor('accent', '#4DA3FF');
+    const jacket = getPaletteColor('jacket', '#F5F5FF');
+    const shorts = getPaletteColor('shorts', '#2A2240');
+    const skin = '#FFEAE4';
+    const blush = '#F5AFC4';
+    const ink = getPaletteColor('ink', '#2A2240');
+
+    // Accesorios traseros según personaje (moños de Haru/Rin, coletas de Sora)
+    if (variant === 'haru' || variant === 'rin') {
+      svgEl('circle', { cx: '78', cy: '54', r: '18', fill: hair, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('circle', { cx: '162', cy: '54', r: '18', fill: hair, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('circle', { cx: '78', cy: '54', r: '9', fill: hairTip, opacity: '0.55' }, svg);
+      svgEl('circle', { cx: '162', cy: '54', r: '9', fill: hairTip, opacity: '0.55' }, svg);
+    } else if (variant === 'sora') {
+      svgEl('path', { d: 'M68 78 C36 96, 30 144, 48 168 C62 152, 72 134, 76 110 Z', fill: hair, stroke: ink, 'stroke-width': '3.8', 'stroke-linejoin': 'round' }, svg);
+      svgEl('path', { d: 'M172 78 C204 96, 210 144, 192 168 C178 152, 168 134, 164 110 Z', fill: hair, stroke: ink, 'stroke-width': '3.8', 'stroke-linejoin': 'round' }, svg);
+      svgEl('polygon', { points: '58,66 78,56 76,78', fill: crystal, stroke: ink, 'stroke-width': '2.8', 'stroke-linejoin': 'round' }, svg);
+      svgEl('polygon', { points: '182,66 162,56 164,78', fill: crystal, stroke: ink, 'stroke-width': '2.8', 'stroke-linejoin': 'round' }, svg);
+    } else if (variant === 'aoi') {
+      // Orejas de gato en la capucha
+      svgEl('polygon', { points: '70,64 82,26 104,52', fill: jacket, stroke: ink, 'stroke-width': '3.6', 'stroke-linejoin': 'round' }, svg);
+      svgEl('polygon', { points: '78,56 84,36 96,50', fill: crystal }, svg);
+      svgEl('polygon', { points: '170,64 158,26 136,52', fill: jacket, stroke: ink, 'stroke-width': '3.6', 'stroke-linejoin': 'round' }, svg);
+      svgEl('polygon', { points: '162,56 156,36 144,50', fill: crystal }, svg);
+    }
+
+    // Pelo trasero con puntas de color
+    svgEl('path', {
+      d: 'M62 94 C56 126, 52 148, 60 158 L76 144 L86 158 L154 158 L164 144 L180 158 C188 148, 184 126, 178 94 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    svgEl('path', { d: 'M59 156 L66 136 L77 148 L72 158 Z', fill: hairTip, stroke: ink, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M181 156 L174 136 L163 148 L168 158 Z', fill: hairTip, stroke: ink, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, svg);
+
+    // Piernas y zapatillas
+    svgEl('rect', { x: '98', y: '188', width: '16', height: '24', rx: '7', fill: skin, stroke: ink, 'stroke-width': '3.5' }, svg);
+    svgEl('rect', { x: '126', y: '188', width: '16', height: '24', rx: '7', fill: skin, stroke: ink, 'stroke-width': '3.5' }, svg);
+    [94, 124].forEach((x) => {
+      svgEl('rect', { x: String(x), y: '207', width: '24', height: '14', rx: '6', fill: '#F5F5FF', stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('rect', { x: String(x + 2), y: '215', width: '20', height: '5', rx: '2.5', fill: shadow }, svg);
+      svgEl('rect', { x: String(x + 6), y: '209', width: '12', height: '4', rx: '2', fill: crystal }, svg);
+    });
+
+    // Short / falda
+    svgEl('path', { d: 'M90 174 H150 L154 193 H86 Z', fill: shorts, stroke: ink, 'stroke-width': '3.5', 'stroke-linejoin': 'round' }, svg);
+
+    // Chaqueta / hoodie
+    svgEl('path', { d: 'M86 134 C80 146, 78 162, 80 180 H160 C162 162, 160 146, 154 134 Z', fill: jacket, stroke: ink, 'stroke-width': '4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('rect', { x: '94', y: '136', width: '5', height: '42', rx: '2.5', fill: getPaletteColor('stripe', shadow) }, svg);
+    svgEl('rect', { x: '141', y: '136', width: '5', height: '42', rx: '2.5', fill: getPaletteColor('stripe', shadow) }, svg);
+
+    // Brazos
+    if (state === 'error') {
+      svgEl('path', { d: 'M84 144 C62 134, 60 104, 76 90', stroke: jacket, 'stroke-width': '16', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { d: 'M156 144 C178 134, 180 104, 164 90', stroke: jacket, 'stroke-width': '16', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '76', cy: '89', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('circle', { cx: '164', cy: '89', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    } else if (state === 'greeting' || state === 'needs_you') {
+      svgEl('path', { d: 'M84 144 L69 168', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '68', cy: '170', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M156 144 C172 132, 182 116, 178 102', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '178', cy: '100', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    } else {
+      svgEl('path', { d: 'M84 144 L71 169', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '70', cy: '171', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M156 144 L169 169', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '170', cy: '171', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    }
+
+    // Cabeza
+    svgEl('circle', { cx: '120', cy: '88', r: '47', fill: skin, stroke: ink, 'stroke-width': '4' }, svg);
+    svgEl('ellipse', { cx: '92', cy: '105', rx: '7', ry: '4', fill: blush, opacity: '0.62' }, svg);
+    svgEl('ellipse', { cx: '148', cy: '105', rx: '7', ry: '4', fill: blush, opacity: '0.62' }, svg);
+
+    // Ojos
+    if (state === 'sleep') {
+      svgEl('path', { d: 'M90 96 Q99 102 108 96', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M132 96 Q141 102 150 96', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else if (state === 'happy' || state === 'celebrate') {
+      svgEl('path', { d: 'M89 96 Q99 84 109 96', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M131 96 Q141 84 151 96', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else {
+      const eyeColor = variant === 'aoi' ? '#7C3AED' : variant === 'sora' ? '#2563EB' : shadow;
+      const drawEye = (cx) => {
+        svgEl('ellipse', { cx: String(cx), cy: '95', rx: '9', ry: '10.5', fill: ink, stroke: ink, 'stroke-width': '2.5' }, svg);
+        svgEl('ellipse', { cx: String(cx), cy: '97', rx: '7.5', ry: '7.5', fill: eyeColor }, svg);
+        svgEl('circle', { cx: String(cx - 2.5), cy: '91', r: '3.2', fill: '#FFFFFF' }, svg);
+      };
+      drawEye(99);
+      if (state === 'greeting') {
+        svgEl('path', { d: 'M132 95 Q141 88 150 95', stroke: ink, 'stroke-width': '3.6', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      } else {
+        drawEye(141);
+      }
+    }
+
+    // Boca
+    if (state === 'happy' || state === 'celebrate' || state === 'greeting') {
+      svgEl('path', { d: 'M111 111 Q120 124 129 111 Z', fill: '#E8838F', stroke: ink, 'stroke-width': '2.6', 'stroke-linejoin': 'round' }, svg);
+    } else {
+      svgEl('path', { d: 'M113 111 Q120 118 127 111', stroke: ink, 'stroke-width': '3', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    }
+
+    // Flequillo
+    svgEl('path', {
+      d: 'M70 84 C70 46, 170 46, 170 84 C162 72, 152 68, 146 80 C138 66, 128 66, 122 83 C114 66, 102 66, 94 82 C88 70, 78 72, 70 84 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+
+    // Auriculares
+    const hpColor = variant === 'aoi' ? '#0F172A' : '#F5F5FF';
+    svgEl('path', { d: 'M69 92 C66 34, 174 34, 171 92', stroke: hpColor, 'stroke-width': '10', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    svgEl('path', { d: 'M69 92 C66 34, 174 34, 171 92', stroke: ink, 'stroke-width': '3.2', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    svgEl('ellipse', { cx: '66', cy: '94', rx: '11', ry: '16', fill: hpColor, stroke: ink, 'stroke-width': '3.2' }, svg);
+    svgEl('ellipse', { cx: '174', cy: '94', rx: '11', ry: '16', fill: hpColor, stroke: ink, 'stroke-width': '3.2' }, svg);
+
+    // Hebilla característica
+    if (variant === 'aoi' || variant === 'rin') {
+      svgEl('path', { d: 'M146 60 L158 72 M158 60 L146 72', stroke: crystal, 'stroke-width': '4.5', 'stroke-linecap': 'round' }, svg);
+    } else if (variant === 'haru') {
+      svgEl('polygon', { points: '154,54 157,62 165,62 159,67 161,75 154,70 147,75 149,67 143,62 151,62', fill: crystal, stroke: ink, 'stroke-width': '2' }, svg);
+    } else if (variant === 'sora') {
+      svgEl('circle', { cx: '155', cy: '66', r: '6', fill: accent, stroke: ink, 'stroke-width': '2.2' }, svg);
+    }
+
+    return svg;
+  }
+
   function createPlaceholderCharacterSvg(state) {
     if (isDevVariant()) {
       return createDevCharacterSvg(state);
+    }
+    const variant = character && character.placeholderVariant;
+    if (variant === 'aoi' || variant === 'haru' || variant === 'sora' || variant === 'rin') {
+      return createCrewCharacterSvg(state, variant);
     }
     const svg = svgEl('svg', { viewBox: '0 0 240 240', fill: 'none' });
     const hair = '#35455E';
