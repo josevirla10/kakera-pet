@@ -693,6 +693,68 @@
     t3.textContent = 'z';
     sleep.appendChild(sleepSvg);
     fxLayer.appendChild(sleep);
+
+    // Git branch (status/diff/branch)
+    const makeBadge = (cls) => {
+      const div = document.createElement('div');
+      div.className = 'fx-prop fx-hint-badge ' + cls;
+      const svg = svgEl('svg', { viewBox: '0 0 72 72', fill: 'none' });
+      svgEl('rect', { x: '6', y: '6', width: '60', height: '60', rx: '14', fill: cStroke, stroke: cMain, 'stroke-width': '3' }, svg);
+      div.appendChild(svg);
+      fxLayer.appendChild(div);
+      return svg;
+    };
+
+    const gitSvg = makeBadge('fx-git');
+    svgEl('line', { x1: '26', y1: '22', x2: '26', y2: '50', stroke: cSoft, 'stroke-width': '4', 'stroke-linecap': 'round' }, gitSvg);
+    svgEl('path', { d: 'M26 42 C26 32, 46 34, 46 24', stroke: cMain, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none' }, gitSvg);
+    svgEl('circle', { cx: '26', cy: '22', r: '5.5', fill: cLight, stroke: cStroke, 'stroke-width': '2' }, gitSvg);
+    svgEl('circle', { cx: '26', cy: '50', r: '5.5', fill: cLight, stroke: cStroke, 'stroke-width': '2' }, gitSvg);
+    svgEl('circle', { cx: '46', cy: '24', r: '5.5', fill: cSoft, stroke: cStroke, 'stroke-width': '2' }, gitSvg);
+
+    const gitCommitSvg = makeBadge('fx-git-commit');
+    svgEl('line', { x1: '18', y1: '36', x2: '54', y2: '36', stroke: cSoft, 'stroke-width': '4', 'stroke-linecap': 'round' }, gitCommitSvg);
+    svgEl('circle', { cx: '36', cy: '36', r: '12', fill: cMain, stroke: '#FFFFFF', 'stroke-width': '3.5' }, gitCommitSvg);
+    svgEl('path', { d: 'M30 36 L34 40 L42 31', stroke: '#FFFFFF', 'stroke-width': '3.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gitCommitSvg);
+
+    const gitPushSvg = makeBadge('fx-git-push');
+    const pushArrow = svgEl('g', { class: 'fx-arrow-up' }, gitPushSvg);
+    svgEl('line', { x1: '36', y1: '50', x2: '36', y2: '22', stroke: cSoft, 'stroke-width': '5', 'stroke-linecap': 'round' }, pushArrow);
+    svgEl('path', { d: 'M24 32 L36 20 L48 32', stroke: '#FFFFFF', 'stroke-width': '5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, pushArrow);
+    svgEl('line', { x1: '22', y1: '52', x2: '50', y2: '52', stroke: cMain, 'stroke-width': '3.5', 'stroke-linecap': 'round' }, gitPushSvg);
+
+    const gitPullSvg = makeBadge('fx-git-pull');
+    const pullArrow = svgEl('g', { class: 'fx-arrow-down' }, gitPullSvg);
+    svgEl('line', { x1: '36', y1: '20', x2: '36', y2: '46', stroke: cSoft, 'stroke-width': '5', 'stroke-linecap': 'round' }, pullArrow);
+    svgEl('path', { d: 'M24 36 L36 48 L48 36', stroke: '#FFFFFF', 'stroke-width': '5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, pullArrow);
+    svgEl('line', { x1: '22', y1: '53', x2: '50', y2: '53', stroke: cMain, 'stroke-width': '3.5', 'stroke-linecap': 'round' }, gitPullSvg);
+
+    const testSvg = makeBadge('fx-test');
+    svgEl('path', { d: 'M30 20 H42 M33 20 V31 L22 50 H50 L39 31 V20', stroke: cSoft, 'stroke-width': '3.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, testSvg);
+    svgEl('path', { d: 'M27 42 H45 L48 49 H24 Z', fill: '#4ADE80', opacity: '0.88' }, testSvg);
+
+    const buildSvg = makeBadge('fx-build');
+    const gear = svgEl('g', { class: 'fx-gear' }, buildSvg);
+    svgEl('circle', { cx: '36', cy: '36', r: '10', stroke: cSoft, 'stroke-width': '5', fill: 'none' }, gear);
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const x1 = (36 + Math.cos(a) * 12).toFixed(1);
+      const y1 = (36 + Math.sin(a) * 12).toFixed(1);
+      const x2 = (36 + Math.cos(a) * 18).toFixed(1);
+      const y2 = (36 + Math.sin(a) * 18).toFixed(1);
+      svgEl('line', { x1, y1, x2, y2, stroke: cLight, 'stroke-width': '4.5', 'stroke-linecap': 'round' }, gear);
+    }
+
+    const installSvg = makeBadge('fx-install');
+    svgEl('rect', { x: '20', y: '34', width: '32', height: '20', rx: '4', fill: cMain, opacity: '0.85', stroke: '#FFFFFF', 'stroke-width': '2.4' }, installSvg);
+    const dl = svgEl('g', { class: 'fx-arrow-down' }, installSvg);
+    svgEl('line', { x1: '36', y1: '16', x2: '36', y2: '31', stroke: '#FFFFFF', 'stroke-width': '4', 'stroke-linecap': 'round' }, dl);
+    svgEl('path', { d: 'M29 25 L36 32 L43 25', stroke: '#FFFFFF', 'stroke-width': '3.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, dl);
+
+    const dockerSvg = makeBadge('fx-docker');
+    svgEl('rect', { x: '18', y: '36', width: '16', height: '14', rx: '2.5', fill: cSoft, stroke: cStroke, 'stroke-width': '2' }, dockerSvg);
+    svgEl('rect', { x: '37', y: '36', width: '16', height: '14', rx: '2.5', fill: cMain, stroke: cStroke, 'stroke-width': '2' }, dockerSvg);
+    svgEl('rect', { x: '27', y: '20', width: '16', height: '14', rx: '2.5', fill: cLight, stroke: cStroke, 'stroke-width': '2' }, dockerSvg);
   }
 
   function renderCharacter(state) {
@@ -773,6 +835,11 @@
 
     appEl.setAttribute('data-state', state);
     appEl.setAttribute('data-shards', shardsEnabled ? 'on' : 'off');
+    if (snapshot.activeHint) {
+      appEl.setAttribute('data-hint', snapshot.activeHint);
+    } else {
+      appEl.removeAttribute('data-hint');
+    }
     stageEl.setAttribute('aria-label', ui.stageAriaLabel);
     renderCharacter(state);
     if (shardsEnabled) {

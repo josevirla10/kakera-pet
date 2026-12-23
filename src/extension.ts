@@ -67,28 +67,49 @@ function buildSimulationItems(cwd?: string): SimulationItem[] {
     make('$(comment-discussion) UserPromptSubmit', '→ thinking', { hook_event_name: 'UserPromptSubmit' }),
     make('$(edit) PreToolUse: Edit', '→ coding (teclado)', { hook_event_name: 'PreToolUse', tool_name: 'Edit' }),
     make('$(new-file) PreToolUse: Write', '→ coding (teclado)', { hook_event_name: 'PreToolUse', tool_name: 'Write' }),
+    make('$(notebook) PreToolUse: NotebookEdit', '→ coding (notebook)', { hook_event_name: 'PreToolUse', tool_name: 'NotebookEdit' }),
     make('$(book) PreToolUse: Read', '→ reading (página)', { hook_event_name: 'PreToolUse', tool_name: 'Read' }),
     make('$(search) PreToolUse: Grep / Glob', '→ reading (página)', { hook_event_name: 'PreToolUse', tool_name: 'Grep' }),
     make('$(terminal) PreToolUse: Bash', '→ terminal (consola)', { hook_event_name: 'PreToolUse', tool_name: 'Bash' }),
-    make('$(git-commit) PreToolUse: git commit', '→ terminal + globo Git', {
+    make('$(git-branch) PreToolUse: git status', '→ terminal + ícono rama Git', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'git status' }
+    }),
+    make('$(git-commit) PreToolUse: git commit', '→ terminal + ícono commit', {
       hook_event_name: 'PreToolUse',
       tool_name: 'Bash',
       tool_input: { command: 'git commit -m "demo"' }
     }),
-    make('$(repo-push) PreToolUse: git push', '→ terminal + globo Git push', {
+    make('$(repo-push) PreToolUse: git push', '→ terminal + flecha push', {
       hook_event_name: 'PreToolUse',
       tool_name: 'Bash',
       tool_input: { command: 'git push origin main' }
     }),
-    make('$(beaker) PreToolUse: npm test', '→ terminal + globo pruebas', {
+    make('$(repo-pull) PreToolUse: git pull', '→ terminal + flecha pull', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'git pull origin main' }
+    }),
+    make('$(beaker) PreToolUse: npm test', '→ terminal + matraz pruebas', {
       hook_event_name: 'PreToolUse',
       tool_name: 'Bash',
       tool_input: { command: 'npm test' }
     }),
-    make('$(package) PreToolUse: npm run build', '→ terminal + globo build', {
+    make('$(gear) PreToolUse: npm run build', '→ terminal + engranaje build', {
       hook_event_name: 'PreToolUse',
       tool_name: 'Bash',
       tool_input: { command: 'npm run build' }
+    }),
+    make('$(cloud-download) PreToolUse: npm install', '→ terminal + paquete', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'npm install' }
+    }),
+    make('$(server-environment) PreToolUse: docker compose', '→ terminal + contenedores', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'docker compose up -d' }
     }),
     make('$(terminal-powershell) PreToolUse: PowerShell', '→ terminal (consola)', { hook_event_name: 'PreToolUse', tool_name: 'PowerShell' }),
     make('$(globe) PreToolUse: WebSearch', '→ searching (lupa)', { hook_event_name: 'PreToolUse', tool_name: 'WebSearch' }),
@@ -100,6 +121,7 @@ function buildSimulationItems(cwd?: string): SimulationItem[] {
     make('$(archive) PreCompact', '→ thinking (compactando memoria)', { hook_event_name: 'PreCompact' }),
     make('$(sparkle) PostCompact', '→ happy (memoria despejada)', { hook_event_name: 'PostCompact' }),
     make('$(organization) SubagentStart', '→ thinking (refuerzo iniciado)', { hook_event_name: 'SubagentStart' }),
+    make('$(check-all) SubagentStop', '→ happy (refuerzo completado)', { hook_event_name: 'SubagentStop' }),
     make('$(pass) TaskCompleted', '→ happy (tarea completada)', { hook_event_name: 'TaskCompleted' }),
     make('$(error) PostToolUseFailure', '→ error (3 s)', { hook_event_name: 'PostToolUseFailure', tool_name: 'Bash' }),
     make('$(flame) StopFailure', '→ error (3 s)', { hook_event_name: 'StopFailure', error: 'rate_limit' }),

@@ -249,7 +249,15 @@ body.vscode-high-contrast .ground-shadow {
 .app[data-shards="off"] .fx-searching,
 .app[data-shards="off"] .fx-needs,
 .app[data-shards="off"] .fx-celebrate,
-.app[data-shards="off"] .fx-happy {
+.app[data-shards="off"] .fx-happy,
+.app[data-shards="off"] .fx-git,
+.app[data-shards="off"] .fx-git-commit,
+.app[data-shards="off"] .fx-git-push,
+.app[data-shards="off"] .fx-git-pull,
+.app[data-shards="off"] .fx-test,
+.app[data-shards="off"] .fx-build,
+.app[data-shards="off"] .fx-install,
+.app[data-shards="off"] .fx-docker {
   display: none !important;
 }
 
@@ -449,6 +457,65 @@ body.vscode-high-contrast .ground-shadow {
   opacity: 1;
   transform: scale(1);
   animation: propFloat 1.8s ease-in-out infinite;
+}
+
+/* Cuando hay un hint contextual de consola (git, test, build, install, docker), reemplaza la consola genérica */
+.app[data-hint="git"] .fx-terminal,
+.app[data-hint="git_commit"] .fx-terminal,
+.app[data-hint="git_push"] .fx-terminal,
+.app[data-hint="git_pull"] .fx-terminal,
+.app[data-hint="test"] .fx-terminal,
+.app[data-hint="build"] .fx-terminal,
+.app[data-hint="install"] .fx-terminal,
+.app[data-hint="docker"] .fx-terminal {
+  opacity: 0 !important;
+}
+
+.fx-hint-badge {
+  right: 2%;
+  top: 20%;
+  width: 36%;
+  transform: scale(0.8);
+}
+
+.app[data-hint="git"] .fx-git,
+.app[data-hint="git_commit"] .fx-git-commit,
+.app[data-hint="git_push"] .fx-git-push,
+.app[data-hint="git_pull"] .fx-git-pull,
+.app[data-hint="test"] .fx-test,
+.app[data-hint="build"] .fx-build,
+.app[data-hint="install"] .fx-install,
+.app[data-hint="docker"] .fx-docker {
+  opacity: 1;
+  transform: scale(1);
+  animation: propFloat 1.6s ease-in-out infinite;
+}
+
+.app[data-hint="git_push"] .fx-arrow-up {
+  animation: arrowUp 0.9s ease-in-out infinite;
+}
+.app[data-hint="git_pull"] .fx-arrow-down,
+.app[data-hint="install"] .fx-arrow-down {
+  animation: arrowDown 0.9s ease-in-out infinite;
+}
+.app[data-hint="build"] .fx-gear {
+  transform-origin: 36px 36px;
+  animation: spinSlow 4s linear infinite;
+}
+
+@keyframes arrowUp {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes arrowDown {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .fx-searching {
