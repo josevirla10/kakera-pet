@@ -1,0 +1,674 @@
+(function () {
+  'use strict';
+
+  const vscode = acquireVsCodeApi();
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const appEl = document.getElementById('app');
+  const stageEl = document.getElementById('pet-stage');
+  const charLayer = document.getElementById('character-layer');
+  const shardLayer = document.getElementById('shard-layer');
+  const fxLayer = document.getElementById('fx-layer');
+  const bubbleEl = document.getElementById('speech-bubble');
+  const speechTextEl = document.getElementById('speech-text');
+  const stateLabelEl = document.getElementById('state-label');
+  const metaLineEl = document.getElementById('meta-line');
+
+  let character = null;
+  let bubbleTimer = null;
+  let lastClickNonce = 0;
+
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+    }
+    if (parent) {
+      parent.appendChild(el);
+    }
+    return el;
+  }
+
+  function clearEl(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function isDevVariant() {
+    return character && character.placeholderVariant === 'dev';
+  }
+
+  function applyPaletteVars() {
+    if (!character || !character.palette) {
+      return;
+    }
+    const p = character.palette;
+    const root = document.documentElement.style;
+    if (p.hair) root.setProperty('--k-hair', p.hair);
+    if (p.crystal) root.setProperty('--k-crystal', p.crystal);
+    if (p.crystalShadow) root.setProperty('--k-crystal-shadow', p.crystalShadow);
+    if (p.crystalHighlight) root.setProperty('--k-crystal-highlight', p.crystalHighlight);
+    if (p.jacket) root.setProperty('--k-jacket', p.jacket);
+    if (p.shorts) root.setProperty('--k-shorts', p.shorts);
+    if (p.alert) root.setProperty('--k-alert', p.alert);
+    if (p.error) root.setProperty('--k-error', p.error);
+    if (p.ink) root.setProperty('--k-ink', p.ink);
+    if (p.crystal) root.setProperty('--k-accent', p.crystal);
+  }
+
+  function createShardSvg(variant) {
+    const dev = isDevVariant();
+    const isAlert = variant === 'alert';
+    const isError = variant === 'error';
+    const isHappy = variant === 'happy';
+
+    const mainFill = isAlert
+      ? '#F5A641'
+      : isHappy
+        ? (dev ? '#D8A9FF' : '#A6F4F7')
+        : (dev ? '#B86CFF' : '#3FB8C1');
+    const darkFill = isAlert
+      ? '#C97518'
+      : isHappy
+        ? (dev ? '#7F77DD' : '#57C9D1')
+        : (dev ? '#7F77DD' : '#267B88');
+    const lightFill = isAlert ? '#FFE1A3' : (dev ? '#4DA3FF' : '#DCFBFB');
+    const stroke = dev ? '#2A2240' : '#252B36';
+
+    const svg = svgEl('svg', { viewBox: '0 0 64 64', fill: 'none' });
+    if (dev) {
+      // Fragmento triangular facetado estilo Kakera Dev
+      svgEl('polygon', {
+        points: '18,8 56,32 18,56',
+        fill: mainFill,
+        stroke: stroke,
+        'stroke-width': '3',
+        'stroke-linejoin': 'round'
+      }, svg);
+      svgEl('polygon', { points: '18,8 56,32 30,32', fill: lightFill, opacity: '0.88' }, svg);
+      svgEl('polygon', { points: '30,32 56,32 18,56', fill: darkFill, opacity: '0.82' }, svg);
+      svgEl('polygon', { points: '24,20 42,32 24,44', fill: '#F5F5FF', opacity: '0.68' }, svg);
+    } else {
+      svgEl('polygon', {
+        points: '32,5 50,24 32,59 14,24',
+        fill: mainFill,
+        stroke: stroke,
+        'stroke-width': '3',
+        'stroke-linejoin': 'round'
+      }, svg);
+      svgEl('polygon', { points: '32,5 50,24 32,27', fill: lightFill, opacity: '0.9' }, svg);
+      svgEl('polygon', { points: '32,27 50,24 32,59', fill: darkFill, opacity: '0.78' }, svg);
+      svgEl('polygon', { points: '32,5 14,24 32,27', fill: lightFill, opacity: '0.52' }, svg);
+    }
+    if (isError) {
+      svgEl('path', {
+        d: 'M24 19 L34 31 L27 39 L37 50',
+        stroke: stroke,
+        'stroke-width': '2.6',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      }, svg);
+    }
+    return svg;
+  }
+
+  function createDevCharacterSvg(state) {
+    const svg = svgEl('svg', { viewBox: '0 0 240 240', fill: 'none' });
+    const hair = '#2A2240';
+    const hairTip = '#4DA3FF';
+    const violet = '#B86CFF';
+    const indigo = '#7F77DD';
+    const hoodie = '#F5F5FF';
+    const skin = '#FFEAE4';
+    const blush = '#F5AFC4';
+    const ink = '#2A2240';
+
+    // Pelo trasero oscuro con puntas azul eléctrico y violeta
+    svgEl('path', {
+      d: 'M62 94 C56 126, 52 148, 60 158 L76 144 L86 158 L154 158 L164 144 L180 158 C188 148, 184 126, 178 94 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    svgEl('path', { d: 'M59 156 L66 136 L77 148 L72 158 Z', fill: hairTip, stroke: ink, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M78 158 L84 139 L95 149 L90 160 Z', fill: violet, stroke: ink, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M162 158 L156 139 L145 149 L150 160 Z', fill: violet, stroke: ink, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M181 156 L174 136 L163 148 L168 158 Z', fill: hairTip, stroke: ink, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, svg);
+
+    // Piernas y zapatillas blancas/violeta
+    svgEl('rect', { x: '98', y: '188', width: '16', height: '24', rx: '7', fill: skin, stroke: ink, 'stroke-width': '3.5' }, svg);
+    svgEl('rect', { x: '126', y: '188', width: '16', height: '24', rx: '7', fill: skin, stroke: ink, 'stroke-width': '3.5' }, svg);
+    [94, 124].forEach((x) => {
+      svgEl('rect', { x: String(x), y: '207', width: '24', height: '14', rx: '6', fill: hoodie, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('rect', { x: String(x + 2), y: '215', width: '20', height: '5', rx: '2.5', fill: indigo }, svg);
+      svgEl('rect', { x: String(x + 6), y: '209', width: '12', height: '4', rx: '2', fill: violet }, svg);
+    });
+
+    // Short / pollera oscura
+    svgEl('path', {
+      d: 'M90 174 H150 L154 193 H86 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '3.5',
+      'stroke-linejoin': 'round'
+    }, svg);
+
+    // Buzo oversize blanco lavanda con rayas violeta y </>
+    svgEl('path', {
+      d: 'M86 134 C80 146, 78 162, 80 180 H160 C162 162, 160 146, 154 134 Z',
+      fill: hoodie,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    svgEl('rect', { x: '94', y: '136', width: '6', height: '42', rx: '3', fill: indigo }, svg);
+    svgEl('rect', { x: '140', y: '136', width: '6', height: '42', rx: '3', fill: indigo }, svg);
+    const codeText = svgEl('text', {
+      x: '120',
+      y: '166',
+      'text-anchor': 'middle',
+      fill: indigo,
+      'font-family': 'monospace',
+      'font-size': '15',
+      'font-weight': '800'
+    }, svg);
+    codeText.textContent = '</>';
+
+    // Brazos según estado
+    if (state === 'error') {
+      svgEl('path', { d: 'M84 144 C62 134, 60 104, 76 90', stroke: hoodie, 'stroke-width': '16', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { d: 'M84 144 C62 134, 60 104, 76 90', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none', opacity: '0.85' }, svg);
+      svgEl('circle', { cx: '76', cy: '89', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M156 144 C178 134, 180 104, 164 90', stroke: hoodie, 'stroke-width': '16', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { d: 'M156 144 C178 134, 180 104, 164 90', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none', opacity: '0.85' }, svg);
+      svgEl('circle', { cx: '164', cy: '89', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    } else if (state === 'greeting' || state === 'needs_you') {
+      svgEl('path', { d: 'M84 144 L69 168', stroke: hoodie, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '68', cy: '170', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M156 144 C172 132, 182 116, 178 102', stroke: hoodie, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '178', cy: '100', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    } else {
+      svgEl('path', { d: 'M84 144 L71 169', stroke: hoodie, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '70', cy: '171', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M156 144 L169 169', stroke: hoodie, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '170', cy: '171', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    }
+
+    // Cabeza
+    svgEl('circle', { cx: '120', cy: '88', r: '47', fill: skin, stroke: ink, 'stroke-width': '4' }, svg);
+    svgEl('ellipse', { cx: '92', cy: '105', rx: '7', ry: '4', fill: blush, opacity: '0.62' }, svg);
+    svgEl('ellipse', { cx: '148', cy: '105', rx: '7', ry: '4', fill: blush, opacity: '0.62' }, svg);
+
+    // Ojos violeta brillantes
+    if (state === 'sleep') {
+      svgEl('path', { d: 'M90 96 Q99 102 108 96', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M132 96 Q141 102 150 96', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else if (state === 'error') {
+      svgEl('circle', { cx: '99', cy: '94', r: '10', fill: '#FFFFFF', stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('circle', { cx: '141', cy: '94', r: '10', fill: '#FFFFFF', stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('circle', { cx: '99', cy: '94', r: '3.5', fill: indigo }, svg);
+      svgEl('circle', { cx: '141', cy: '94', r: '3.5', fill: indigo }, svg);
+    } else if (state === 'happy' || state === 'celebrate') {
+      svgEl('path', { d: 'M89 96 Q99 84 109 96', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M131 96 Q141 84 151 96', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else {
+      const drawEye = (cx) => {
+        svgEl('ellipse', { cx: String(cx), cy: '95', rx: '9', ry: '10.5', fill: hair, stroke: ink, 'stroke-width': '2.5' }, svg);
+        svgEl('ellipse', { cx: String(cx), cy: '97', rx: '7.5', ry: '7.5', fill: violet }, svg);
+        svgEl('circle', { cx: String(cx - 2.5), cy: '91', r: '3.2', fill: '#FFFFFF' }, svg);
+        svgEl('circle', { cx: String(cx + 3.2), cy: '100', r: '2.2', fill: '#E6D9FF' }, svg);
+      };
+      drawEye(99);
+      if (state === 'greeting') {
+        svgEl('path', { d: 'M132 95 Q141 88 150 95', stroke: ink, 'stroke-width': '3.6', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      } else {
+        drawEye(141);
+      }
+    }
+
+    // Boca
+    if (state === 'error') {
+      svgEl('ellipse', { cx: '120', cy: '115', rx: '9', ry: '7', fill: '#D16D78', stroke: ink, 'stroke-width': '2.6' }, svg);
+    } else if (state === 'happy' || state === 'celebrate' || state === 'greeting') {
+      svgEl('path', { d: 'M111 111 Q120 124 129 111 Z', fill: '#E8838F', stroke: ink, 'stroke-width': '2.6', 'stroke-linejoin': 'round' }, svg);
+    } else if (state === 'thinking' || state === 'searching') {
+      svgEl('path', { d: 'M115 113 Q120 111 125 114', stroke: ink, 'stroke-width': '3', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else if (state === 'sleep') {
+      svgEl('circle', { cx: '121', cy: '114', r: '3.2', fill: '#E8838F', stroke: ink, 'stroke-width': '2' }, svg);
+    } else if (state === 'needs_you') {
+      svgEl('circle', { cx: '120', cy: '113', r: '4.5', fill: '#E8838F', stroke: ink, 'stroke-width': '2.4' }, svg);
+    } else {
+      svgEl('path', { d: 'M113 111 Q120 118 127 111', stroke: ink, 'stroke-width': '3', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    }
+
+    // Flequillo oscuro
+    svgEl('path', {
+      d: 'M70 84 C70 46, 170 46, 170 84 C162 72, 152 68, 146 80 C138 66, 128 66, 122 83 C114 66, 102 66, 94 82 C88 70, 78 72, 70 84 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+
+    // Vincha y auriculares blancos con triángulo violeta
+    svgEl('path', {
+      d: 'M69 92 C66 34, 174 34, 171 92',
+      stroke: hoodie,
+      'stroke-width': '11',
+      'stroke-linecap': 'round',
+      fill: 'none'
+    }, svg);
+    svgEl('path', {
+      d: 'M69 92 C66 34, 174 34, 171 92',
+      stroke: ink,
+      'stroke-width': '3.4',
+      'stroke-linecap': 'round',
+      fill: 'none'
+    }, svg);
+    // Copa izquierda
+    svgEl('ellipse', { cx: '66', cy: '94', rx: '12', ry: '17', fill: hoodie, stroke: ink, 'stroke-width': '3.5' }, svg);
+    svgEl('polygon', { points: '61,88 71,94 61,100', fill: violet, stroke: ink, 'stroke-width': '1.6', 'stroke-linejoin': 'round' }, svg);
+    // Copa derecha
+    svgEl('ellipse', { cx: '174', cy: '94', rx: '12', ry: '17', fill: hoodie, stroke: ink, 'stroke-width': '3.5' }, svg);
+    svgEl('polygon', { points: '179,88 169,94 179,100', fill: violet, stroke: ink, 'stroke-width': '1.6', 'stroke-linejoin': 'round' }, svg);
+
+    // Hebilla triangular azul eléctrico
+    svgEl('polygon', {
+      points: '149,59 162,67 148,73',
+      fill: hairTip,
+      stroke: ink,
+      'stroke-width': '2.4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    svgEl('polygon', { points: '151,63 157,67 151,70', fill: '#E6F4FF', opacity: '0.85' }, svg);
+
+    return svg;
+  }
+
+  function createPlaceholderCharacterSvg(state) {
+    if (isDevVariant()) {
+      return createDevCharacterSvg(state);
+    }
+    const svg = svgEl('svg', { viewBox: '0 0 240 240', fill: 'none' });
+    const hair = '#35455E';
+    const crystal = '#3FB8C1';
+    const crystalDark = '#267B88';
+    const crystalLight = '#B9F3F4';
+    const jacket = '#F5EFE1';
+    const shorts = '#2F3542';
+    const skin = '#FFE8DC';
+    const blush = '#F7B7B2';
+    const ink = '#252B36';
+
+    // Pelo trasero (corte corto con puntas de cristal)
+    svgEl('path', {
+      d: 'M66 96 C62 126, 56 144, 62 152 L75 138 L81 156 L92 140 L148 140 L159 156 L165 138 L178 152 C184 144, 178 126, 174 96 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    // Puntas de cristal turquesa
+    svgEl('path', { d: 'M62 152 L69 135 L77 146 L70 156 Z', fill: crystal, stroke: ink, 'stroke-width': '2.5', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M81 156 L86 138 L94 146 L89 156 Z', fill: crystalLight, stroke: ink, 'stroke-width': '2.5', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M159 156 L154 138 L146 146 L151 156 Z', fill: crystalLight, stroke: ink, 'stroke-width': '2.5', 'stroke-linejoin': 'round' }, svg);
+    svgEl('path', { d: 'M178 152 L171 135 L163 146 L170 156 Z', fill: crystal, stroke: ink, 'stroke-width': '2.5', 'stroke-linejoin': 'round' }, svg);
+
+    // Piernas
+    svgEl('rect', { x: '98', y: '188', width: '16', height: '24', rx: '7', fill: skin, stroke: ink, 'stroke-width': '3.5' }, svg);
+    svgEl('rect', { x: '126', y: '188', width: '16', height: '24', rx: '7', fill: skin, stroke: ink, 'stroke-width': '3.5' }, svg);
+
+    // Zapatillas (crema + oscuro + turquesa)
+    [94, 124].forEach((x) => {
+      svgEl('rect', { x: String(x), y: '207', width: '24', height: '14', rx: '6', fill: jacket, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('rect', { x: String(x + 2), y: '215', width: '20', height: '5', rx: '2.5', fill: crystalDark }, svg);
+      svgEl('rect', { x: String(x + 6), y: '209', width: '12', height: '4', rx: '2', fill: crystal }, svg);
+    });
+
+    // Short oscuro
+    svgEl('path', {
+      d: 'M92 174 H148 L151 193 H124 L120 185 L116 193 H89 Z',
+      fill: shorts,
+      stroke: ink,
+      'stroke-width': '3.5',
+      'stroke-linejoin': 'round'
+    }, svg);
+
+    // Campera oversize crema
+    svgEl('path', {
+      d: 'M88 134 C82 146, 80 162, 82 180 H158 C160 162, 158 146, 152 134 Z',
+      fill: jacket,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    // Costuras y cierre turquesa
+    svgEl('line', { x1: '120', y1: '136', x2: '120', y2: '179', stroke: crystalDark, 'stroke-width': '3' }, svg);
+    svgEl('line', { x1: '93', y1: '143', x2: '90', y2: '177', stroke: crystal, 'stroke-width': '2', 'stroke-dasharray': '4 4' }, svg);
+    svgEl('line', { x1: '147', y1: '143', x2: '150', y2: '177', stroke: crystal, 'stroke-width': '2', 'stroke-dasharray': '4 4' }, svg);
+    // Dije cristal en el cierre
+    svgEl('polygon', { points: '120,136 126,144 120,154 114,144', fill: crystal, stroke: ink, 'stroke-width': '2' }, svg);
+
+    // Brazos según el estado
+    if (state === 'error') {
+      // Se agarra la cabeza dramáticamente
+      svgEl('path', { d: 'M86 144 C64 134, 62 104, 78 90', stroke: jacket, 'stroke-width': '16', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { d: 'M86 144 C64 134, 62 104, 78 90', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none', opacity: '0.85' }, svg);
+      svgEl('circle', { cx: '78', cy: '89', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M154 144 C176 134, 178 104, 162 90', stroke: jacket, 'stroke-width': '16', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { d: 'M154 144 C176 134, 178 104, 162 90', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none', opacity: '0.85' }, svg);
+      svgEl('circle', { cx: '162', cy: '89', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    } else if (state === 'greeting' || state === 'needs_you') {
+      // Mano izquierda abajo, derecha levantada saludando / haciendo señas
+      svgEl('path', { d: 'M86 144 L70 168', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '69', cy: '170', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M154 144 C170 132, 180 116, 176 102', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '176', cy: '100', r: '7', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    } else {
+      svgEl('path', { d: 'M86 144 L72 169', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '71', cy: '171', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('path', { d: 'M154 144 L168 169', stroke: jacket, 'stroke-width': '14', 'stroke-linecap': 'round' }, svg);
+      svgEl('circle', { cx: '169', cy: '171', r: '6', fill: skin, stroke: ink, 'stroke-width': '3' }, svg);
+    }
+
+    // Cabeza (proporción chibi 1:2)
+    svgEl('circle', { cx: '120', cy: '88', r: '48', fill: skin, stroke: ink, 'stroke-width': '4' }, svg);
+
+    // Mejillas
+    svgEl('ellipse', { cx: '92', cy: '105', rx: '7', ry: '4', fill: blush, opacity: '0.6' }, svg);
+    svgEl('ellipse', { cx: '148', cy: '105', rx: '7', ry: '4', fill: blush, opacity: '0.6' }, svg);
+
+    // Ojos facetados turquesa según expresión
+    if (state === 'sleep') {
+      svgEl('path', { d: 'M90 96 Q99 102 108 96', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M132 96 Q141 102 150 96', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else if (state === 'error') {
+      svgEl('circle', { cx: '99', cy: '94', r: '10', fill: '#FFFFFF', stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('circle', { cx: '141', cy: '94', r: '10', fill: '#FFFFFF', stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('circle', { cx: '99', cy: '94', r: '3.5', fill: crystalDark }, svg);
+      svgEl('circle', { cx: '141', cy: '94', r: '3.5', fill: crystalDark }, svg);
+    } else if (state === 'happy' || state === 'celebrate') {
+      svgEl('path', { d: 'M89 96 Q99 84 109 96', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M131 96 Q141 84 151 96', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else {
+      const winkRight = state === 'greeting';
+      const drawEye = (cx) => {
+        svgEl('ellipse', { cx: String(cx), cy: '95', rx: '9', ry: '10.5', fill: crystalDark, stroke: ink, 'stroke-width': '2.5' }, svg);
+        svgEl('ellipse', { cx: String(cx), cy: '97', rx: '7.5', ry: '7.5', fill: crystal }, svg);
+        // Brillo facetado
+        svgEl('polygon', { points: `${cx - 3},88 ${cx + 2},91 ${cx - 1},95 ${cx - 5},92`, fill: '#FFFFFF' }, svg);
+        svgEl('circle', { cx: String(cx + 3.5), cy: '100', r: '2.2', fill: crystalLight }, svg);
+      };
+      drawEye(99);
+      if (winkRight) {
+        svgEl('path', { d: 'M132 95 Q141 88 150 95', stroke: ink, 'stroke-width': '3.6', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      } else {
+        drawEye(141);
+      }
+    }
+
+    // Boca según estado
+    if (state === 'error') {
+      svgEl('ellipse', { cx: '120', cy: '115', rx: '9', ry: '7', fill: '#D16D78', stroke: ink, 'stroke-width': '2.6' }, svg);
+    } else if (state === 'happy' || state === 'celebrate' || state === 'greeting') {
+      svgEl('path', { d: 'M111 111 Q120 124 129 111 Z', fill: '#E8838F', stroke: ink, 'stroke-width': '2.6', 'stroke-linejoin': 'round' }, svg);
+    } else if (state === 'thinking' || state === 'searching') {
+      svgEl('path', { d: 'M115 113 Q120 111 125 114', stroke: ink, 'stroke-width': '3', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else if (state === 'sleep') {
+      svgEl('circle', { cx: '121', cy: '114', r: '3.2', fill: '#E8838F', stroke: ink, 'stroke-width': '2' }, svg);
+    } else if (state === 'needs_you') {
+      svgEl('circle', { cx: '120', cy: '113', r: '4.5', fill: '#E8838F', stroke: ink, 'stroke-width': '2.4' }, svg);
+    } else {
+      svgEl('path', { d: 'M113 111 Q120 118 127 111', stroke: ink, 'stroke-width': '3', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    }
+
+    // Flequillo azul noche
+    svgEl('path', {
+      d: 'M70 84 C70 46, 170 46, 170 84 C162 72, 152 68, 146 80 C138 66, 128 66, 122 83 C114 66, 102 66, 94 82 C88 70, 78 72, 70 84 Z',
+      fill: hair,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+
+    // Hebilla de fragmento de cristal
+    svgEl('polygon', {
+      points: '153,61 167,56 164,69 150,72',
+      fill: crystal,
+      stroke: ink,
+      'stroke-width': '2.5',
+      'stroke-linejoin': 'round'
+    }, svg);
+    svgEl('polygon', { points: '154,62 164,59 160,65', fill: crystalLight, opacity: '0.9' }, svg);
+
+    return svg;
+  }
+
+  function buildFxProps() {
+    clearEl(fxLayer);
+    const dev = isDevVariant();
+    const cMain = dev ? '#B86CFF' : '#3FB8C1';
+    const cDark = dev ? '#7F77DD' : '#267B88';
+    const cLight = dev ? '#E6D9FF' : '#DCFBFB';
+    const cSoft = dev ? '#4DA3FF' : '#B9F3F4';
+    const cStroke = dev ? '#2A2240' : '#252B36';
+    const cCel = dev ? '#D49BFF' : '#8EF2F5';
+
+    // Teclado de cristal (coding)
+    const coding = document.createElement('div');
+    coding.className = 'fx-prop fx-coding';
+    const codingSvg = svgEl('svg', { viewBox: '0 0 120 38', fill: 'none' });
+    svgEl('rect', { x: '6', y: '8', width: '108', height: '24', rx: '6', fill: cMain, 'fill-opacity': '0.9', stroke: cStroke, 'stroke-width': '2.5' }, codingSvg);
+    for (let i = 0; i < 6; i++) {
+      svgEl('rect', { x: String(14 + i * 15), y: '14', width: '11', height: '5', rx: '1.5', fill: cLight }, codingSvg);
+    }
+    svgEl('rect', { x: '26', y: '22', width: '68', height: '5', rx: '1.5', fill: cLight }, codingSvg);
+    coding.appendChild(codingSvg);
+    fxLayer.appendChild(coding);
+
+    // Página de cristal (reading)
+    const reading = document.createElement('div');
+    reading.className = 'fx-prop fx-reading';
+    const readingSvg = svgEl('svg', { viewBox: '0 0 64 78', fill: 'none' });
+    svgEl('path', { d: 'M10 8 H42 L54 20 V70 H10 Z', fill: cLight, stroke: cStroke, 'stroke-width': '2.8', 'stroke-linejoin': 'round' }, readingSvg);
+    svgEl('path', { d: 'M42 8 V20 H54', fill: cMain, stroke: cStroke, 'stroke-width': '2.4', 'stroke-linejoin': 'round' }, readingSvg);
+    svgEl('line', { x1: '19', y1: '32', x2: '45', y2: '32', stroke: cDark, 'stroke-width': '3', 'stroke-linecap': 'round' }, readingSvg);
+    svgEl('line', { x1: '19', y1: '44', x2: '45', y2: '44', stroke: cDark, 'stroke-width': '3', 'stroke-linecap': 'round' }, readingSvg);
+    svgEl('line', { x1: '19', y1: '56', x2: '36', y2: '56', stroke: cDark, 'stroke-width': '3', 'stroke-linecap': 'round' }, readingSvg);
+    reading.appendChild(readingSvg);
+    fxLayer.appendChild(reading);
+
+    // Ventanita de consola (terminal)
+    const terminal = document.createElement('div');
+    terminal.className = 'fx-prop fx-terminal';
+    const termSvg = svgEl('svg', { viewBox: '0 0 80 56', fill: 'none' });
+    svgEl('rect', { x: '4', y: '6', width: '72', height: '44', rx: '7', fill: cStroke, stroke: cMain, 'stroke-width': '3' }, termSvg);
+    svgEl('path', { d: 'M17 22 L28 30 L17 38', stroke: cSoft, 'stroke-width': '3.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, termSvg);
+    svgEl('line', { x1: '34', y1: '38', x2: '52', y2: '38', stroke: cMain, 'stroke-width': '3.5', 'stroke-linecap': 'round' }, termSvg);
+    terminal.appendChild(termSvg);
+    fxLayer.appendChild(terminal);
+
+    // Lupa (searching)
+    const searching = document.createElement('div');
+    searching.className = 'fx-prop fx-searching';
+    const searchSvg = svgEl('svg', { viewBox: '0 0 64 64', fill: 'none' });
+    svgEl('circle', { cx: '26', cy: '26', r: '15', fill: cSoft, 'fill-opacity': '0.68', stroke: cStroke, 'stroke-width': '4' }, searchSvg);
+    svgEl('line', { x1: '37', y1: '37', x2: '54', y2: '54', stroke: cDark, 'stroke-width': '7', 'stroke-linecap': 'round' }, searchSvg);
+    svgEl('line', { x1: '37', y1: '37', x2: '54', y2: '54', stroke: cStroke, 'stroke-width': '2.2', 'stroke-linecap': 'round' }, searchSvg);
+    searching.appendChild(searchSvg);
+    fxLayer.appendChild(searching);
+
+    // Signo "!" ámbar (needs_you)
+    const needs = document.createElement('div');
+    needs.className = 'fx-prop fx-needs';
+    const needsSvg = svgEl('svg', { viewBox: '0 0 48 72', fill: 'none' });
+    svgEl('polygon', { points: '24,4 35,16 29,46 19,46 13,16', fill: '#F5A641', stroke: cStroke, 'stroke-width': '3', 'stroke-linejoin': 'round' }, needsSvg);
+    svgEl('polygon', { points: '24,52 32,60 24,68 16,60', fill: '#F5A641', stroke: cStroke, 'stroke-width': '3', 'stroke-linejoin': 'round' }, needsSvg);
+    needs.appendChild(needsSvg);
+    fxLayer.appendChild(needs);
+
+    // Cristal completo + destellos (celebrate)
+    const celebrate = document.createElement('div');
+    celebrate.className = 'fx-prop fx-celebrate';
+    const celSvg = svgEl('svg', { viewBox: '0 0 80 80', fill: 'none' });
+    svgEl('polygon', { points: '40,8 60,34 40,72 20,34', fill: cCel, stroke: cStroke, 'stroke-width': '3', 'stroke-linejoin': 'round' }, celSvg);
+    svgEl('polygon', { points: '40,8 60,34 40,36', fill: '#FFFFFF', opacity: '0.85' }, celSvg);
+    svgEl('path', { d: 'M12 18 L14 24 L20 26 L14 28 L12 34 L10 28 L4 26 L10 24 Z', fill: '#FFE1A3' }, celSvg);
+    svgEl('path', { d: 'M68 14 L70 19 L75 21 L70 23 L68 28 L66 23 L61 21 L66 19 Z', fill: cLight }, celSvg);
+    svgEl('path', { d: 'M65 50 L67 54 L71 56 L67 58 L65 62 L63 58 L59 56 L63 54 Z', fill: '#FFE1A3' }, celSvg);
+    celebrate.appendChild(celSvg);
+    fxLayer.appendChild(celebrate);
+
+    // Destellos happy
+    const happy = document.createElement('div');
+    happy.className = 'fx-prop fx-happy';
+    const happySvg = svgEl('svg', { viewBox: '0 0 200 200', fill: 'none' });
+    svgEl('path', { d: 'M32 48 L35 55 L42 58 L35 61 L32 68 L29 61 L22 58 L29 55 Z', fill: cSoft }, happySvg);
+    svgEl('path', { d: 'M168 38 L171 45 L178 48 L171 51 L168 58 L165 51 L158 48 L165 45 Z', fill: '#FFE1A3' }, happySvg);
+    svgEl('path', { d: 'M158 106 L160 111 L165 113 L160 115 L158 120 L156 115 L151 113 L156 111 Z', fill: cLight }, happySvg);
+    happy.appendChild(happySvg);
+    fxLayer.appendChild(happy);
+
+    // Zzz (sleep)
+    const sleep = document.createElement('div');
+    sleep.className = 'fx-prop fx-sleep';
+    const sleepSvg = svgEl('svg', { viewBox: '0 0 60 60', fill: 'none' });
+    const t1 = svgEl('text', { x: '6', y: '44', fill: '#8FA3B8', 'font-size': '16', 'font-weight': '700' }, sleepSvg);
+    t1.textContent = 'z';
+    const t2 = svgEl('text', { x: '22', y: '30', fill: '#8FA3B8', 'font-size': '20', 'font-weight': '700' }, sleepSvg);
+    t2.textContent = 'Z';
+    const t3 = svgEl('text', { x: '40', y: '18', fill: '#8FA3B8', 'font-size': '14', 'font-weight': '700' }, sleepSvg);
+    t3.textContent = 'z';
+    sleep.appendChild(sleepSvg);
+    fxLayer.appendChild(sleep);
+  }
+
+  function renderCharacter(state) {
+    clearEl(charLayer);
+    if (character && character.renderMode === 'sprites' && character.poseUrls[state]) {
+      const img = document.createElement('img');
+      img.src = character.poseUrls[state];
+      img.alt = character.name + ' - ' + state;
+      charLayer.appendChild(img);
+      appEl.setAttribute('data-render', 'sprites');
+      return;
+    }
+    appEl.setAttribute('data-render', 'placeholder');
+    charLayer.appendChild(createPlaceholderCharacterSvg(state));
+  }
+
+  function renderShards(state) {
+    clearEl(shardLayer);
+    const variant =
+      state === 'error'
+        ? 'error'
+        : state === 'happy' || state === 'celebrate'
+          ? 'happy'
+          : state === 'needs_you'
+            ? 'alert'
+            : 'default';
+
+    for (let i = 0; i < 3; i++) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'shard shard-' + i;
+      if (character && character.renderMode === 'sprites') {
+        const variantUrl =
+          variant !== 'default' && character.shardVariantUrls
+            ? character.shardVariantUrls[variant]
+            : null;
+        const src = variantUrl || character.shardUrls[i] || character.shardUrls[0];
+        if (src) {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          wrapper.appendChild(img);
+          shardLayer.appendChild(wrapper);
+          continue;
+        }
+      }
+      wrapper.appendChild(createShardSvg(variant));
+      shardLayer.appendChild(wrapper);
+    }
+  }
+
+  function showBubble(text, showSpeechBubbles) {
+    if (bubbleTimer) {
+      clearTimeout(bubbleTimer);
+      bubbleTimer = null;
+    }
+    if (!showSpeechBubbles || !text) {
+      bubbleEl.hidden = true;
+      return;
+    }
+    speechTextEl.textContent = text;
+    bubbleEl.hidden = false;
+    bubbleTimer = setTimeout(() => {
+      bubbleEl.hidden = true;
+      bubbleTimer = null;
+    }, 5200);
+  }
+
+  function applySnapshot(snapshot, showSpeechBubbles, busRole, serverPort) {
+    const state = snapshot.state || 'idle';
+    appEl.setAttribute('data-state', state);
+    renderCharacter(state);
+    renderShards(state);
+
+    stateLabelEl.textContent = snapshot.label || state;
+
+    const parts = [];
+    if (snapshot.activeToolName) {
+      parts.push(snapshot.activeToolName);
+    }
+    if (snapshot.sessionCount > 0) {
+      parts.push(
+        snapshot.sessionCount === 1
+          ? '1 sesión'
+          : snapshot.sessionCount + ' sesiones'
+      );
+    }
+    if (character && character.renderMode === 'placeholder') {
+      parts.push('placeholder');
+    }
+    if (busRole === 'follower') {
+      parts.push('sincronizada');
+    } else if (busRole === 'hub') {
+      parts.push(':' + serverPort);
+    }
+    metaLineEl.textContent = parts.join(' · ');
+
+    if (snapshot.clickNonce > lastClickNonce) {
+      lastClickNonce = snapshot.clickNonce;
+      stageEl.classList.remove('is-clicked');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('is-clicked');
+    }
+
+    showBubble(snapshot.phrase, showSpeechBubbles);
+  }
+
+  stageEl.addEventListener('click', () => {
+    vscode.postMessage({ type: 'click' });
+  });
+
+  window.addEventListener('message', (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') {
+      return;
+    }
+    if (msg.type === 'init') {
+      character = msg.character;
+      applyPaletteVars();
+      buildFxProps();
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.busRole, msg.serverPort);
+    } else if (msg.type === 'state') {
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.busRole, msg.serverPort);
+    }
+  });
+
+  vscode.postMessage({ type: 'ready' });
+})();

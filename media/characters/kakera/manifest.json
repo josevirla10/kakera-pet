@@ -1,0 +1,51 @@
+{
+  "id": "kakera",
+  "name": "Kakera",
+  "japaneseName": "欠片",
+  "studio": "Kakera Labs",
+  "version": "1.0.0",
+  "description": "Chica hecha en parte de fragmentos de cristal que arma y desarma ideas como si fueran piezas.",
+  "renderMode": "placeholder",
+  "palette": {
+    "hair": "#35455E",
+    "crystal": "#3FB8C1",
+    "crystalShadow": "#267B88",
+    "crystalHighlight": "#B9F3F4",
+    "jacket": "#F5EFE1",
+    "shorts": "#2F3542",
+    "alert": "#F5A641",
+    "error": "#E2606B",
+    "ink": "#252B36"
+  },
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "baselineY": 232
+  },
+  "poses": {
+    "idle": { "image": "poses/idle.png", "label": "En espera", "animation": "breathe" },
+    "thinking": { "image": "poses/thinking.png", "label": "Pensando", "animation": "sway" },
+    "coding": { "image": "poses/coding.png", "label": "Escribiendo código", "animation": "type" },
+    "reading": { "image": "poses/reading.png", "label": "Leyendo", "animation": "nod" },
+    "terminal": { "image": "poses/terminal.png", "label": "En la terminal", "animation": "type" },
+    "searching": { "image": "poses/searching.png", "label": "Buscando", "animation": "peek" },
+    "needs_you": { "image": "poses/needs_you.png", "label": "Te necesita", "animation": "beckon" },
+    "error": { "image": "poses/error.png", "label": "Ups, error", "animation": "shake" },
+    "happy": { "image": "poses/happy.png", "label": "Contenta", "animation": "bounce" },
+    "celebrate": { "image": "poses/celebrate.png", "label": "¡Logrado!", "animation": "jump" },
+    "sleep": { "image": "poses/sleep.png", "label": "Durmiendo", "animation": "sleep" },
+    "greeting": { "image": "poses/greeting.png", "label": "Saludando", "animation": "wave" }
+  },
+  "shards": {
+    "default": [
+      "shards/shard-large.png",
+      "shards/shard-medium.png",
+      "shards/shard-small.png"
+    ],
+    "variants": {
+      "happy": "shards/shard-happy.png",
+      "error": "shards/shard-error.png",
+      "alert": "shards/shard-alert.png"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "kakera-pet",
+  "displayName": "Kakera Pet for Claude Code",
+  "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
+  "version": "0.1.0",
+  "publisher": "kakeralabs",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "pet",
+    "mascot",
+    "kakera",
+    "animation"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kakeraPetContainer",
+          "title": "Kakera Pet",
+          "icon": "media/icons/kakera-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "kakeraPetContainer": [
+        {
+          "type": "webview",
+          "id": "kakeraPet.view",
+          "name": "Kakera",
+          "contextualTitle": "Kakera Pet"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kakeraPet.simulateEvent",
+        "category": "Kakera Pet",
+        "title": "Simular evento"
+      },
+      {
+        "command": "kakeraPet.installHooks",
+        "category": "Kakera Pet",
+        "title": "Instalar hooks"
+      },
+      {
+        "command": "kakeraPet.uninstallHooks",
+        "category": "Kakera Pet",
+        "title": "Quitar hooks"
+      },
+      {
+        "command": "kakeraPet.switchCharacter",
+        "category": "Kakera Pet",
+        "title": "Cambiar personaje"
+      },
+      {
+        "command": "kakeraPet.resetState",
+        "category": "Kakera Pet",
+        "title": "Reiniciar estado"
+      }
+    ],
+    "configuration": {
+      "title": "Kakera Pet",
+      "properties": {
+        "kakeraPet.port": {
+          "type": "number",
+          "default": 47831,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Puerto local (solo 127.0.0.1) donde escucha el servidor de eventos de Kakera Pet."
+        },
+        "kakeraPet.character": {
+          "type": "string",
+          "default": "kakera-dev",
+          "enum": [
+            "kakera",
+            "kakera-dev"
+          ],
+          "enumDescriptions": [
+            "Kakera original: cristal turquesa, pelo azul noche y campera crema.",
+            "Kakera Dev: estilo violeta y azul eléctrico, auriculares blancos y buzo </>."
+          ],
+          "description": "ID del personaje a cargar desde media/characters/<id>/manifest.json."
+        },
+        "kakeraPet.showSpeechBubbles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Muestra globos con frases cortas en español rioplatense."
+        },
+        "kakeraPet.sleepTimeoutMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Minutos sin actividad antes de que Kakera se quede dormida."
+        },
+        "kakeraPet.scopeToWorkspace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Si está activo, prioriza únicamente las sesiones cuyo cwd coincida con la carpeta abierta en esta ventana."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc -p ./ --noEmit",
+    "test": "npm run build && node --test test/*.test.js",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.0"
+  }
+}

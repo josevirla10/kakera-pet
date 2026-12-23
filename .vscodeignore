@@ -1,0 +1,13 @@
+.vscode/
+.vscode-test/
+src/
+test/
+tools/
+node_modules/
+media/characters/*/reference-sheet.png
+CONTEXT.md
+tsconfig.json
+*.map
+*.ts
+*.vsix
+.gitignore

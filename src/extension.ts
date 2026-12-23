@@ -1,0 +1,348 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import * as vscode from 'vscode';
+import { KAKERA_BRIDGE_FILENAME } from './adapters/claudeCode/hookConfig';
+import {
+  getDefaultClaudeSettingsPath,
+  installHooksToFile,
+  uninstallHooksFromFile
+} from './adapters/claudeCode/settingsMerger';
+import { createDefaultAdapterRegistry } from './adapters/registry';
+import { listAvailableCharacters, loadCharacterManifest } from './core/characterLoader';
+import { PetStateMachine } from './core/stateMachine';
+import { InstanceBus } from './server/instanceBus';
+import { getKakeraConfigDir } from './server/runtimeInfo';
+import { PetViewProvider } from './webview/PetViewProvider';
+
+interface SimulationItem extends vscode.QuickPickItem {
+  action: 'event' | 'sleep' | 'tour';
+  payload?: Record<string, unknown>;
+}
+
+let activeBus: InstanceBus | null = null;
+let activeMachine: PetStateMachine | null = null;
+let tourTimer: ReturnType<typeof setTimeout> | null = null;
+
+function readConfig() {
+  const cfg = vscode.workspace.getConfiguration('kakeraPet');
+  const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
+  return {
+    port: cfg.get<number>('port', 47831),
+    character: cfg.get<string>('character', 'kakera'),
+    showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),
+    sleepTimeoutMinutes: cfg.get<number>('sleepTimeoutMinutes', 5),
+    scopeToWorkspace: cfg.get<boolean>('scopeToWorkspace', false),
+    preferredCwd: workspaceFolder
+  };
+}
+
+function buildSimulationItems(cwd?: string): SimulationItem[] {
+  const baseCwd = cwd ?? process.cwd();
+  const simSession = 'sim-session-1';
+  const make = (
+    label: string,
+    description: string,
+    payload: Record<string, unknown>
+  ): SimulationItem => ({
+    label,
+    description,
+    action: 'event',
+    payload: {
+      session_id: simSession,
+      cwd: baseCwd,
+      ...payload
+    }
+  });
+
+  return [
+    {
+      label: '$(play) Recorrer todos los estados (demo)',
+      description: 'Muestra los 12 estados seguidos (~2.5 s cada uno)',
+      action: 'tour'
+    },
+    make('$(hand) SessionStart', '→ greeting', { hook_event_name: 'SessionStart', source: 'startup' }),
+    make('$(comment-discussion) UserPromptSubmit', '→ thinking', { hook_event_name: 'UserPromptSubmit' }),
+    make('$(edit) PreToolUse: Edit', '→ coding (teclado)', { hook_event_name: 'PreToolUse', tool_name: 'Edit' }),
+    make('$(new-file) PreToolUse: Write', '→ coding (teclado)', { hook_event_name: 'PreToolUse', tool_name: 'Write' }),
+    make('$(book) PreToolUse: Read', '→ reading (página)', { hook_event_name: 'PreToolUse', tool_name: 'Read' }),
+    make('$(search) PreToolUse: Grep / Glob', '→ reading (página)', { hook_event_name: 'PreToolUse', tool_name: 'Grep' }),
+    make('$(terminal) PreToolUse: Bash', '→ terminal (consola)', { hook_event_name: 'PreToolUse', tool_name: 'Bash' }),
+    make('$(terminal-powershell) PreToolUse: PowerShell', '→ terminal (consola)', { hook_event_name: 'PreToolUse', tool_name: 'PowerShell' }),
+    make('$(globe) PreToolUse: WebSearch', '→ searching (lupa)', { hook_event_name: 'PreToolUse', tool_name: 'WebSearch' }),
+    make('$(tools) PreToolUse: otra herramienta', '→ thinking', { hook_event_name: 'PreToolUse', tool_name: 'CustomTool' }),
+    make('$(check) PostToolUse', '→ thinking', { hook_event_name: 'PostToolUse', tool_name: 'Edit' }),
+    make('$(warning) PermissionRequest', '→ needs_you (! ámbar, fijo)', { hook_event_name: 'PermissionRequest', tool_name: 'Bash' }),
+    make('$(circle-slash) PermissionDenied', '→ resuelve needs_you a thinking', { hook_event_name: 'PermissionDenied', tool_name: 'Bash' }),
+    make('$(error) PostToolUseFailure', '→ error (3 s)', { hook_event_name: 'PostToolUseFailure', tool_name: 'Bash' }),
+    make('$(flame) StopFailure', '→ error (3 s)', { hook_event_name: 'StopFailure', error: 'rate_limit' }),
+    make('$(smiley) Stop (turno corto ≤ 20 s)', '→ happy → idle', {
+      hook_event_name: 'Stop',
+      _kakera_simulated_turn_ms: 8_000
+    }),
+    make('$(sparkle) Stop (turno largo > 20 s)', '→ celebrate → idle', {
+      hook_event_name: 'Stop',
+      _kakera_simulated_turn_ms: 35_000
+    }),
+    make('$(debug-stop) Interrupt', '→ idle', { hook_event_name: 'Interrupt', source: 'user', reason: 'stop' }),
+    {
+      label: '$(watch) 5 min sin actividad',
+      description: '→ sleep',
+      action: 'sleep'
+    },
+    make('$(sign-out) SessionEnd', '→ despedida + sleep', { hook_event_name: 'SessionEnd', reason: 'prompt_input_exit' })
+  ];
+}
+
+function stopTour(): void {
+  if (tourTimer) {
+    clearTimeout(tourTimer);
+    tourTimer = null;
+  }
+}
+
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
+  const cfg = readConfig();
+  const adapters = createDefaultAdapterRegistry();
+  const claudeAdapter = adapters.getDefault();
+  const character = loadCharacterManifest(context.extensionPath, cfg.character);
+
+  const stateMachine = new PetStateMachine({
+    sleepTimeoutMs: cfg.sleepTimeoutMinutes * 60 * 1_000,
+    scopeToWorkspace: cfg.scopeToWorkspace,
+    preferredCwd: cfg.preferredCwd
+  });
+  activeMachine = stateMachine;
+
+  const provider = new PetViewProvider(
+    context.extensionUri,
+    character,
+    stateMachine.getSnapshot(),
+    cfg.showSpeechBubbles,
+    () => {
+      stateMachine.triggerClick();
+    }
+  );
+
+  const bus = new InstanceBus({
+    port: cfg.port,
+    adapters,
+    onEvent: (event) => {
+      stateMachine.handleEvent(event);
+    },
+    onRoleChange: (role, port) => {
+      provider.updateBusStatus(role, port);
+    }
+  });
+  activeBus = bus;
+
+  const unsubState = stateMachine.onChange((snapshot) => {
+    provider.updateSnapshot(snapshot);
+  });
+
+  context.subscriptions.push(
+    vscode.window.registerWebviewViewProvider(PetViewProvider.viewId, provider, {
+      webviewOptions: { retainContextWhenHidden: true }
+    }),
+    {
+      dispose: () => {
+        stopTour();
+        unsubState();
+        stateMachine.dispose();
+        void bus.dispose();
+      }
+    }
+  );
+
+  // Comando: Simular evento (pasa por el adaptador real de Claude Code -> máquina de estados)
+  context.subscriptions.push(
+    vscode.commands.registerCommand('kakeraPet.simulateEvent', async () => {
+      stopTour();
+      const items = buildSimulationItems(readConfig().preferredCwd);
+      const selected = await vscode.window.showQuickPick(items, {
+        title: 'Kakera Pet: Simular evento de Claude Code',
+        placeHolder: 'Elegí un evento o iniciá el recorrido de los 12 estados'
+      });
+      if (!selected) {
+        return;
+      }
+
+      if (selected.action === 'sleep') {
+        stateMachine.forceSleepForSimulation();
+        return;
+      }
+
+      if (selected.action === 'tour') {
+        const steps: Array<() => void> = [
+          () => runSimPayload({ hook_event_name: 'SessionStart', source: 'startup' }),
+          () => runSimPayload({ hook_event_name: 'UserPromptSubmit' }),
+          () => runSimPayload({ hook_event_name: 'PreToolUse', tool_name: 'Edit' }),
+          () => runSimPayload({ hook_event_name: 'PreToolUse', tool_name: 'Read' }),
+          () => runSimPayload({ hook_event_name: 'PreToolUse', tool_name: 'Bash' }),
+          () => runSimPayload({ hook_event_name: 'PreToolUse', tool_name: 'WebSearch' }),
+          () => runSimPayload({ hook_event_name: 'PermissionRequest', tool_name: 'Bash' }),
+          () => runSimPayload({ hook_event_name: 'PostToolUseFailure', tool_name: 'Bash' }),
+          () => runSimPayload({ hook_event_name: 'Stop', _kakera_simulated_turn_ms: 8_000 }),
+          () => runSimPayload({ hook_event_name: 'Stop', _kakera_simulated_turn_ms: 35_000 }),
+          () => runSimPayload({ hook_event_name: 'Interrupt', source: 'user', reason: 'stop' }),
+          () => stateMachine.forceSleepForSimulation()
+        ];
+
+        const runStep = (idx: number) => {
+          if (idx >= steps.length) {
+            tourTimer = null;
+            return;
+          }
+          steps[idx]();
+          const delay = idx === 7 ? 3_200 : 2_600;
+          tourTimer = setTimeout(() => runStep(idx + 1), delay);
+        };
+        runStep(0);
+        return;
+      }
+
+      if (selected.payload) {
+        const normalized = claudeAdapter.normalize(selected.payload);
+        if (normalized) {
+          stateMachine.handleEvent(normalized);
+        }
+      }
+    }),
+    vscode.commands.registerCommand('kakeraPet.installHooks', async () => {
+      const settingsPath = getDefaultClaudeSettingsPath();
+      const confirm = await vscode.window.showInformationMessage(
+        `¿Instalar los hooks de Kakera Pet en "${settingsPath}"? Se hará un backup automático antes de modificarlo y se conservarán tus ajustes existentes.`,
+        { modal: true },
+        'Instalar'
+      );
+      if (confirm !== 'Instalar') {
+        return;
+      }
+
+      try {
+        const configDir = getKakeraConfigDir();
+        fs.mkdirSync(configDir, { recursive: true, mode: 0o700 });
+        const bridgeSource = path.join(context.extensionPath, 'dist', 'server', 'sessionStartBridge.js');
+        const bridgeDest = path.join(configDir, KAKERA_BRIDGE_FILENAME);
+        fs.copyFileSync(bridgeSource, bridgeDest);
+
+        const result = installHooksToFile(settingsPath, {
+          port: bus.getPort(),
+          token: bus.getToken(),
+          bridgeScriptPath: bridgeDest
+        });
+
+        const backupMsg = result.backupPath ? ` Backup: ${path.basename(result.backupPath)}.` : '';
+        vscode.window.showInformationMessage(
+          result.changed
+            ? `Kakera Pet instaló ${result.eventsUpdated} hooks en Claude Code.${backupMsg}`
+            : 'Los hooks de Kakera Pet ya estaban actualizados.'
+        );
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        vscode.window.showErrorMessage(`Kakera Pet: error al instalar hooks — ${message}`);
+      }
+    }),
+    vscode.commands.registerCommand('kakeraPet.uninstallHooks', async () => {
+      const settingsPath = getDefaultClaudeSettingsPath();
+      const confirm = await vscode.window.showInformationMessage(
+        `¿Quitar únicamente los hooks de Kakera Pet de "${settingsPath}"? Se hará un backup automático y se conservarán todos tus demás hooks y ajustes.`,
+        { modal: true },
+        'Quitar'
+      );
+      if (confirm !== 'Quitar') {
+        return;
+      }
+
+      try {
+        const result = uninstallHooksFromFile(settingsPath);
+        const bridgePath = path.join(getKakeraConfigDir(), KAKERA_BRIDGE_FILENAME);
+        if (fs.existsSync(bridgePath)) {
+          fs.unlinkSync(bridgePath);
+        }
+
+        if (!result.changed) {
+          vscode.window.showInformationMessage('No se encontraron hooks de Kakera Pet para quitar.');
+          return;
+        }
+        const backupMsg = result.backupPath ? ` Backup: ${path.basename(result.backupPath)}.` : '';
+        vscode.window.showInformationMessage(
+          `Kakera Pet quitó ${result.eventsUpdated} hooks de Claude Code.${backupMsg}`
+        );
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        vscode.window.showErrorMessage(`Kakera Pet: error al quitar hooks — ${message}`);
+      }
+    }),
+    vscode.commands.registerCommand('kakeraPet.switchCharacter', async () => {
+      const available = listAvailableCharacters(context.extensionPath);
+      if (available.length === 0) {
+        vscode.window.showWarningMessage('No se encontraron personajes en media/characters/.');
+        return;
+      }
+      const currentId = readConfig().character;
+      const items = available.map((c) => ({
+        label: c.name,
+        description: c.id === currentId ? '(activo)' : c.id,
+        detail: c.description,
+        characterId: c.id
+      }));
+      const picked = await vscode.window.showQuickPick(items, {
+        title: 'Kakera Pet: Cambiar personaje',
+        placeHolder: 'Elegí el estilo de Kakera'
+      });
+      if (!picked) {
+        return;
+      }
+      await vscode.workspace
+        .getConfiguration('kakeraPet')
+        .update('character', picked.characterId, vscode.ConfigurationTarget.Global);
+    }),
+    vscode.commands.registerCommand('kakeraPet.resetState', () => {
+      stopTour();
+      stateMachine.reset();
+    }),
+    vscode.workspace.onDidChangeConfiguration(async (e) => {
+      if (!e.affectsConfiguration('kakeraPet')) {
+        return;
+      }
+      const next = readConfig();
+      stateMachine.updateConfig({
+        sleepTimeoutMs: next.sleepTimeoutMinutes * 60 * 1_000,
+        scopeToWorkspace: next.scopeToWorkspace,
+        preferredCwd: next.preferredCwd
+      });
+      provider.updateShowSpeechBubbles(next.showSpeechBubbles);
+      if (e.affectsConfiguration('kakeraPet.character')) {
+        provider.updateCharacter(loadCharacterManifest(context.extensionPath, next.character));
+      }
+      if (e.affectsConfiguration('kakeraPet.port')) {
+        await bus.restart(next.port);
+      }
+    })
+  );
+
+  function runSimPayload(payload: Record<string, unknown>): void {
+    const normalized = claudeAdapter.normalize({
+      session_id: 'sim-tour',
+      cwd: readConfig().preferredCwd ?? process.cwd(),
+      ...payload
+    });
+    if (normalized) {
+      stateMachine.handleEvent(normalized);
+    }
+  }
+
+  await bus.start();
+}
+
+export async function deactivate(): Promise<void> {
+  stopTour();
+  if (activeMachine) {
+    activeMachine.dispose();
+    activeMachine = null;
+  }
+  if (activeBus) {
+    await activeBus.dispose();
+    activeBus = null;
+  }
+}
