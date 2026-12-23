@@ -1,4 +1,8 @@
-# Kakera Pet for Claude Code
+<p align="center">
+  <img src="media/icons/kakera-logo.png" width="144" alt="Kakera Pet Logo" />
+</p>
+
+<h1 align="center">Kakera Pet for Claude Code</h1>
 
 > **Proyecto no oficial**: *Kakera Pet* es una extensión independiente creada por **Kakera Labs**. **No tiene afiliación, patrocinio ni respaldo de Anthropic.**
 
@@ -86,7 +90,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.0.vsix
+code --install-extension kakera-pet-0.2.1.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
