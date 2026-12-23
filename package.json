@@ -5,6 +5,10 @@
   "version": "0.2.1",
   "publisher": "kakeralabs",
   "icon": "media/icons/kakera-logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/josevirla10/kakera-pet.git"
+  },
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
