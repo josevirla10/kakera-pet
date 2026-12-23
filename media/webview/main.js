@@ -755,6 +755,60 @@
     svgEl('rect', { x: '18', y: '36', width: '16', height: '14', rx: '2.5', fill: cSoft, stroke: cStroke, 'stroke-width': '2' }, dockerSvg);
     svgEl('rect', { x: '37', y: '36', width: '16', height: '14', rx: '2.5', fill: cMain, stroke: cStroke, 'stroke-width': '2' }, dockerSvg);
     svgEl('rect', { x: '27', y: '20', width: '16', height: '14', rx: '2.5', fill: cLight, stroke: cStroke, 'stroke-width': '2' }, dockerSvg);
+
+    // PreCompact: flechas comprimiendo un núcleo
+    const compactSvg = makeBadge('fx-compact');
+    svgEl('circle', { cx: '36', cy: '36', r: '7', fill: cSoft, stroke: '#FFFFFF', 'stroke-width': '2' }, compactSvg);
+    const compArrows = svgEl('g', { class: 'fx-compact-arrows' }, compactSvg);
+    svgEl('path', { d: 'M16 18 L27 29 M27 21 V29 H19', stroke: cLight, 'stroke-width': '3.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, compArrows);
+    svgEl('path', { d: 'M56 18 L45 29 M45 21 V29 H53', stroke: cLight, 'stroke-width': '3.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, compArrows);
+    svgEl('path', { d: 'M16 54 L27 43 M27 51 V43 H19', stroke: cLight, 'stroke-width': '3.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, compArrows);
+    svgEl('path', { d: 'M56 54 L45 43 M45 51 V43 H53', stroke: cLight, 'stroke-width': '3.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, compArrows);
+
+    // PostCompact: memoria despejada con check
+    const compactDoneSvg = makeBadge('fx-compact-done');
+    svgEl('circle', { cx: '36', cy: '36', r: '16', fill: cMain, opacity: '0.28', stroke: cSoft, 'stroke-width': '3.2' }, compactDoneSvg);
+    svgEl('path', { d: 'M27 36 L33 42 L46 29', stroke: '#4ADE80', 'stroke-width': '4.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, compactDoneSvg);
+    svgEl('path', { d: 'M52 17 L53.5 21 L57.5 22.5 L53.5 24 L52 28 L50.5 24 L46.5 22.5 L50.5 21 Z', fill: '#FDE68A' }, compactDoneSvg);
+
+    // SubagentStart: dos nodos orbitando
+    const subStartSvg = makeBadge('fx-subagent-start');
+    svgEl('circle', { cx: '36', cy: '36', r: '16', stroke: cMain, 'stroke-width': '2', 'stroke-dasharray': '4 4', fill: 'none', opacity: '0.65' }, subStartSvg);
+    svgEl('circle', { cx: '36', cy: '36', r: '5', fill: cLight }, subStartSvg);
+    const duo = svgEl('g', { class: 'fx-orbit-duo' }, subStartSvg);
+    svgEl('circle', { cx: '20', cy: '36', r: '6', fill: cSoft, stroke: '#FFFFFF', 'stroke-width': '2' }, duo);
+    svgEl('circle', { cx: '52', cy: '36', r: '6', fill: cMain, stroke: '#FFFFFF', 'stroke-width': '2' }, duo);
+
+    // SubagentStop: nodos unidos con check
+    const subDoneSvg = makeBadge('fx-subagent-done');
+    svgEl('circle', { cx: '27', cy: '30', r: '6.5', fill: cSoft, stroke: '#FFFFFF', 'stroke-width': '2' }, subDoneSvg);
+    svgEl('circle', { cx: '45', cy: '30', r: '6.5', fill: cMain, stroke: '#FFFFFF', 'stroke-width': '2' }, subDoneSvg);
+    svgEl('path', { d: 'M25 46 L33 53 L49 38', stroke: '#4ADE80', 'stroke-width': '4.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, subDoneSvg);
+
+    // TaskCompleted: checklist con check brillante
+    const taskSvg = makeBadge('fx-task-done');
+    svgEl('rect', { x: '20', y: '18', width: '32', height: '36', rx: '6', fill: cLight, 'fill-opacity': '0.18', stroke: cSoft, 'stroke-width': '3' }, taskSvg);
+    svgEl('line', { x1: '27', y1: '29', x2: '45', y2: '29', stroke: cLight, 'stroke-width': '3', 'stroke-linecap': 'round', opacity: '0.75' }, taskSvg);
+    svgEl('path', { d: 'M27 42 L33 48 L46 35', stroke: '#4ADE80', 'stroke-width': '4.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, taskSvg);
+
+    // Elicitation: signo "?" ámbar distintivo
+    const elicSvg = document.createElement('div');
+    elicSvg.className = 'fx-prop fx-hint-badge fx-elicitation';
+    const eSvg = svgEl('svg', { viewBox: '0 0 72 72', fill: 'none' });
+    svgEl('rect', { x: '6', y: '6', width: '60', height: '60', rx: '14', fill: cStroke, stroke: '#F5A641', 'stroke-width': '3.5' }, eSvg);
+    const qText = svgEl('text', { x: '36', y: '49', 'text-anchor': 'middle', fill: '#F5A641', 'font-size': '38', 'font-weight': '800' }, eSvg);
+    qText.textContent = '?';
+    elicSvg.appendChild(eSvg);
+    fxLayer.appendChild(elicSvg);
+
+    // Error: marca "×" carmesí clara
+    const errDiv = document.createElement('div');
+    errDiv.className = 'fx-prop fx-error';
+    const errSvg = svgEl('svg', { viewBox: '0 0 48 48', fill: 'none' });
+    svgEl('circle', { cx: '24', cy: '24', r: '18', fill: '#E2606B', stroke: cStroke, 'stroke-width': '3' }, errSvg);
+    svgEl('path', { d: 'M16 16 L32 32 M32 16 L16 32', stroke: '#FFFFFF', 'stroke-width': '4.5', 'stroke-linecap': 'round' }, errSvg);
+    errDiv.appendChild(errSvg);
+    fxLayer.appendChild(errDiv);
   }
 
   function renderCharacter(state) {

@@ -257,7 +257,14 @@ body.vscode-high-contrast .ground-shadow {
 .app[data-shards="off"] .fx-test,
 .app[data-shards="off"] .fx-build,
 .app[data-shards="off"] .fx-install,
-.app[data-shards="off"] .fx-docker {
+.app[data-shards="off"] .fx-docker,
+.app[data-shards="off"] .fx-compact,
+.app[data-shards="off"] .fx-compact-done,
+.app[data-shards="off"] .fx-subagent-start,
+.app[data-shards="off"] .fx-subagent-done,
+.app[data-shards="off"] .fx-task-done,
+.app[data-shards="off"] .fx-elicitation,
+.app[data-shards="off"] .fx-error {
   display: none !important;
 }
 
@@ -485,10 +492,49 @@ body.vscode-high-contrast .ground-shadow {
 .app[data-hint="test"] .fx-test,
 .app[data-hint="build"] .fx-build,
 .app[data-hint="install"] .fx-install,
-.app[data-hint="docker"] .fx-docker {
+.app[data-hint="docker"] .fx-docker,
+.app[data-hint="compact"] .fx-compact,
+.app[data-hint="compact_done"] .fx-compact-done,
+.app[data-hint="subagent_start"] .fx-subagent-start,
+.app[data-hint="subagent_done"] .fx-subagent-done,
+.app[data-hint="task_done"] .fx-task-done,
+.app[data-hint="elicitation"] .fx-elicitation {
   opacity: 1;
   transform: scale(1);
   animation: propFloat 1.6s ease-in-out infinite;
+}
+
+/* Cuando es Elicitation (?), ocultamos el (!) de needs_you para diferenciarlos */
+.app[data-hint="elicitation"] .fx-needs {
+  opacity: 0 !important;
+}
+
+/* Micro-acento de error (×) en esquina superior derecha */
+.fx-error {
+  right: 8%;
+  top: 10%;
+  width: 26%;
+  transform: scale(0.75);
+}
+.app[data-state="error"] .fx-error {
+  opacity: 1;
+  transform: scale(1);
+  animation: alertPulse 0.5s ease-in-out 4;
+}
+
+.app[data-hint="compact"] .fx-compact-arrows {
+  transform-origin: 36px 36px;
+  animation: squeezeIn 1.1s ease-in-out infinite;
+}
+
+.app[data-hint="subagent_start"] .fx-orbit-duo {
+  transform-origin: 36px 36px;
+  animation: spinSlow 3.2s linear infinite;
+}
+
+@keyframes squeezeIn {
+  0%, 100% { transform: scale(1.06); }
+  50% { transform: scale(0.84); }
 }
 
 .app[data-hint="git_push"] .fx-arrow-up {
