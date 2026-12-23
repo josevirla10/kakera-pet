@@ -2,7 +2,7 @@
   "name": "kakera-pet",
   "displayName": "Kakera Pet for Claude Code",
   "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "kakeralabs",
   "license": "MIT",
   "engines": {
@@ -65,6 +65,16 @@
         "title": "Cambiar personaje"
       },
       {
+        "command": "kakeraPet.toggleShards",
+        "category": "Kakera Pet",
+        "title": "Mostrar/ocultar cristales"
+      },
+      {
+        "command": "kakeraPet.switchLanguage",
+        "category": "Kakera Pet",
+        "title": "Cambiar idioma"
+      },
+      {
         "command": "kakeraPet.resetState",
         "category": "Kakera Pet",
         "title": "Reiniciar estado"
@@ -93,10 +103,28 @@
           ],
           "description": "ID del personaje a cargar desde media/characters/<id>/manifest.json."
         },
+        "kakeraPet.language": {
+          "type": "string",
+          "default": "es",
+          "enum": [
+            "es",
+            "en"
+          ],
+          "enumDescriptions": [
+            "Español (Latino neutro).",
+            "English."
+          ],
+          "description": "Idioma de frases y etiquetas. También puedes agregar archivos JSON en media/locales/<codigo>.json."
+        },
+        "kakeraPet.showShards": {
+          "type": "boolean",
+          "default": true,
+          "description": "Muestra u oculta los cristales flotantes y sus formaciones."
+        },
         "kakeraPet.showSpeechBubbles": {
           "type": "boolean",
           "default": true,
-          "description": "Muestra globos con frases cortas en español rioplatense."
+          "description": "Muestra globos con frases cortas."
         },
         "kakeraPet.sleepTimeoutMinutes": {
           "type": "number",

@@ -25,7 +25,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - [x] **Fase 2**: Extensión compilando y funcionando en Extension Host (`F5`), servidor HTTP `127.0.0.1`, bus multi-ventana (hub + SSE follower), máquina de estados completa, frases rioplatenses, clic, `Kakera Pet: Simular evento` (incluye recorrido demo), `Kakera Pet: Cambiar personaje`, `Kakera Pet: Reiniciar estado`.
 - [x] **Fase 3**: Bridge `SessionStart` (`src/server/sessionStartBridge.ts`), `hookConfig.ts`, `settingsMerger.ts` (backup + merge/unmerge idempotente en Windows/Linux), comandos `Kakera Pet: Instalar hooks` y `Kakera Pet: Quitar hooks`. Verificado contra un `settings.json` temporal (`PHASE3_VERIFY_OK`, nunca se tocó el real).
 - [x] **Fase 4 (`kakera-dev` completa)**: `kakera-dev` tiene las **12/12 poses PNG únicas** + 3 fragmentos y 3 variantes (`happy`, `error`, `alert`), todos con alfa real y `green_leak=0`. *(Opcional: generar las 12 poses de `kakera` original turquesa).*
-- [x] **Fase 5**: Tests unitarios (`node:test`, 17/17 OK), `README.md`, y paquete **`kakera-pet-0.1.0.vsix`** (68 archivos, 2.72 MB, publisher `kakeralabs`). *(Pendiente solo prueba manual con Claude Code real `2.1.138+`; nota: `Interrupt` requiere `v2.1.335+`).*
+- [x] **Fase 5**: Tests unitarios (`node:test`, 21/21 OK), `README.md`, `LICENSE`, i18n (`media/locales/es.json` latino neutro + `en.json`), toggle de cristales (`kakeraPet.showShards`) y paquete **`kakera-pet-0.1.1.vsix`** instalado en VS Code (publisher `kakeralabs`). *(Pendiente solo prueba manual con Claude Code real `2.1.138+`; nota: `Interrupt` requiere `v2.1.335+`).*
 
 ## Inventario de personajes (`media/characters/`)
 

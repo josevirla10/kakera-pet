@@ -1,5 +1,6 @@
-import { FAREWELL_PHRASES, CLICK_PHRASES, STATE_PHRASES, pickPhrase } from './phrases';
-import { NormalizedAgentEvent, PetSnapshot, PetState, STATE_LABELS } from './types';
+import { LocalePack, getDefaultLocalePack } from './i18n';
+import { pickPhrase } from './phrases';
+import { NormalizedAgentEvent, PetSnapshot, PetState } from './types';
 
 export interface StateMachineOptions {
   minDwellMs?: number;
@@ -14,6 +15,7 @@ export interface StateMachineOptions {
   cancelTimer?: (handle: unknown) => void;
   scopeToWorkspace?: boolean;
   preferredCwd?: string;
+  locale?: LocalePack;
 }
 
 interface SessionRecord {
@@ -109,13 +111,14 @@ export class PetStateMachine {
   private readonly cancelTimerFn: (handle: unknown) => void;
   private scopeToWorkspace: boolean;
   private preferredCwd?: string;
+  private locale: LocalePack;
 
   private readonly sessions = new Map<string, SessionRecord>();
   private readonly listeners = new Set<(snapshot: PetSnapshot) => void>();
 
   private displayState: PetState = 'idle';
   private displaySessionId: string | null = null;
-  private displayPhrase: string = STATE_PHRASES.idle[0];
+  private displayPhrase: string;
   private displayIsFarewell = false;
   private lastTransitionAt = 0;
   private lastGlobalActivityAt = 0;
@@ -136,9 +139,19 @@ export class PetStateMachine {
     this.cancelTimerFn = options.cancelTimer ?? ((handle) => clearTimeout(handle as ReturnType<typeof setTimeout>));
     this.scopeToWorkspace = options.scopeToWorkspace ?? false;
     this.preferredCwd = options.preferredCwd;
+    this.locale = options.locale ?? getDefaultLocalePack();
+    this.displayPhrase = pickPhrase(this.locale.phrases.idle, 0);
     this.lastGlobalActivityAt = this.now();
     this.lastTransitionAt = this.lastGlobalActivityAt - this.minDwellMs;
     this.rescheduleNextTimer();
+  }
+
+  public setLocale(locale: LocalePack): void {
+    this.locale = locale;
+    this.displayPhrase = this.displayIsFarewell
+      ? pickPhrase(this.locale.farewell)
+      : pickPhrase(this.locale.phrases[this.displayState]);
+    this.emit();
   }
 
   public onChange(listener: (snapshot: PetSnapshot) => void): () => void {
@@ -173,7 +186,7 @@ export class PetStateMachine {
 
     return {
       state: this.displayState,
-      label: STATE_LABELS[this.displayState],
+      label: this.locale.labels[this.displayState],
       phrase: this.displayPhrase,
       activeSessionId: this.displaySessionId,
       activeAgentId: selected?.agentId ?? null,
@@ -336,7 +349,7 @@ export class PetStateMachine {
         session.isFarewell = true;
         session.state = 'sleep';
         session.expiresAt = null;
-        customPhrase = pickPhrase(FAREWELL_PHRASES);
+        customPhrase = pickPhrase(this.locale.farewell);
         immediate = true;
         break;
       }
@@ -351,7 +364,7 @@ export class PetStateMachine {
     this.clickNonce += 1;
     // No pisamos la prioridad ni las alertas críticas; solo actualizamos el globo si no es needs_you/error
     if (this.displayState !== 'needs_you' && this.displayState !== 'error') {
-      this.displayPhrase = pickPhrase(CLICK_PHRASES);
+      this.displayPhrase = pickPhrase(this.locale.click);
       if (this.displayState === 'sleep') {
         const ts = this.now();
         this.lastGlobalActivityAt = ts;
@@ -386,7 +399,7 @@ export class PetStateMachine {
     this.displayState = 'idle';
     this.displaySessionId = null;
     this.displayIsFarewell = false;
-    this.displayPhrase = pickPhrase(STATE_PHRASES.idle);
+    this.displayPhrase = pickPhrase(this.locale.phrases.idle);
     this.rescheduleNextTimer();
     this.emit();
   }
@@ -562,7 +575,7 @@ export class PetStateMachine {
     this.displaySessionId = sessionId;
     this.displayIsFarewell = isFarewell;
     this.lastTransitionAt = ts;
-    this.displayPhrase = customPhrase ?? pickPhrase(STATE_PHRASES[state]);
+    this.displayPhrase = customPhrase ?? pickPhrase(this.locale.phrases[state]);
     this.emit();
   }
 

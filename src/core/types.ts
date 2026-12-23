@@ -102,7 +102,7 @@ export const ALL_PET_STATES: readonly PetState[] = [
 export const STATE_LABELS: Record<PetState, string> = {
   idle: 'En espera',
   thinking: 'Pensando',
-  coding: 'Codeando',
+  coding: 'Programando',
   reading: 'Leyendo',
   terminal: 'En la terminal',
   searching: 'Buscando',

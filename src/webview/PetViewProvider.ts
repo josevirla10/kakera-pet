@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { LoadedCharacter, poseFilesExist } from '../core/characterLoader';
+import { LocaleUiStrings } from '../core/i18n';
 import { PetSnapshot, PetState } from '../core/types';
 import { BusRole } from '../server/instanceBus';
 import { buildPetWebviewHtml } from './htmlBuilder';
@@ -24,6 +25,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
   private lastSnapshot: PetSnapshot;
   private character: LoadedCharacter;
   private showSpeechBubbles: boolean;
+  private showShards: boolean;
+  private uiStrings: LocaleUiStrings;
   private busRole: BusRole = 'stopped';
   private serverPort = 47831;
   private readonly onClick: () => void;
@@ -33,11 +36,15 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     character: LoadedCharacter,
     initialSnapshot: PetSnapshot,
     showSpeechBubbles: boolean,
+    showShards: boolean,
+    uiStrings: LocaleUiStrings,
     onClick: () => void
   ) {
     this.character = character;
     this.lastSnapshot = initialSnapshot;
     this.showSpeechBubbles = showSpeechBubbles;
+    this.showShards = showShards;
+    this.uiStrings = uiStrings;
     this.onClick = onClick;
   }
 
@@ -78,6 +85,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       type: 'state',
       snapshot,
       showSpeechBubbles: this.showSpeechBubbles,
+      showShards: this.showShards,
+      uiStrings: this.uiStrings,
       busRole: this.busRole,
       serverPort: this.serverPort
     });
@@ -90,6 +99,16 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
 
   public updateShowSpeechBubbles(enabled: boolean): void {
     this.showSpeechBubbles = enabled;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
+  public updateShowShards(enabled: boolean): void {
+    this.showShards = enabled;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
+  public updateUiStrings(uiStrings: LocaleUiStrings): void {
+    this.uiStrings = uiStrings;
     this.updateSnapshot(this.lastSnapshot);
   }
 
@@ -150,6 +169,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       character: payload,
       snapshot: this.lastSnapshot,
       showSpeechBubbles: this.showSpeechBubbles,
+      showShards: this.showShards,
+      uiStrings: this.uiStrings,
       busRole: this.busRole,
       serverPort: this.serverPort
     });

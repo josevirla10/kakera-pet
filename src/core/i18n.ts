@@ -1,0 +1,104 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import { PetState, STATE_LABELS } from './types';
+import { CLICK_PHRASES, FAREWELL_PHRASES, STATE_PHRASES } from './phrases';
+
+export interface LocaleUiStrings {
+  stageAriaLabel: string;
+  sessionSingular: string;
+  sessionPlural: string;
+  synced: string;
+  placeholder: string;
+}
+
+export interface LocalePack {
+  code: string;
+  name: string;
+  labels: Record<PetState, string>;
+  phrases: Record<PetState, readonly string[]>;
+  farewell: readonly string[];
+  click: readonly string[];
+  ui: LocaleUiStrings;
+}
+
+const FALLBACK_UI: LocaleUiStrings = {
+  stageAriaLabel: 'Kakera, haz clic para saludar',
+  sessionSingular: '1 sesión',
+  sessionPlural: '{count} sesiones',
+  synced: 'sincronizada',
+  placeholder: 'placeholder'
+};
+
+export function getDefaultLocalePack(): LocalePack {
+  return {
+    code: 'es',
+    name: 'Español (Latino neutro)',
+    labels: { ...STATE_LABELS },
+    phrases: { ...STATE_PHRASES },
+    farewell: [...FAREWELL_PHRASES],
+    click: [...CLICK_PHRASES],
+    ui: { ...FALLBACK_UI }
+  };
+}
+
+function normalizeLocalePack(raw: Partial<LocalePack>, fallbackCode: string): LocalePack {
+  const base = getDefaultLocalePack();
+  return {
+    code: typeof raw.code === 'string' && raw.code.trim().length > 0 ? raw.code.trim() : fallbackCode,
+    name: typeof raw.name === 'string' && raw.name.trim().length > 0 ? raw.name.trim() : fallbackCode,
+    labels: { ...base.labels, ...(raw.labels ?? {}) },
+    phrases: { ...base.phrases, ...(raw.phrases ?? {}) },
+    farewell: Array.isArray(raw.farewell) && raw.farewell.length > 0 ? raw.farewell : base.farewell,
+    click: Array.isArray(raw.click) && raw.click.length > 0 ? raw.click : base.click,
+    ui: { ...base.ui, ...(raw.ui ?? {}) }
+  };
+}
+
+/**
+ * Carga un paquete de idioma desde `media/locales/<code >.json`.
+ * Agregar un idioma nuevo solo requiere añadir un archivo JSON allí.
+ */
+export function loadLocale(extensionPath: string, languageCode: string): LocalePack {
+  const safeCode = languageCode.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase() || 'es';
+  const candidates = [safeCode, 'es', 'en'];
+
+  for (const code of candidates) {
+    const filePath = path.join(extensionPath, 'media', 'locales', `${code}.json`);
+    if (fs.existsSync(filePath)) {
+      try {
+        const raw = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Partial<LocalePack>;
+        return normalizeLocalePack(raw, code);
+      } catch {
+        // continuar con el siguiente fallback
+      }
+    }
+  }
+
+  return getDefaultLocalePack();
+}
+
+export function listAvailableLocales(extensionPath: string): Array<{ code: string; name: string }> {
+  const localesDir = path.join(extensionPath, 'media', 'locales');
+  if (!fs.existsSync(localesDir)) {
+    return [{ code: 'es', name: 'Español (Latino neutro)' }];
+  }
+
+  const result: Array<{ code: string; name: string }> = [];
+  for (const entry of fs.readdirSync(localesDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.json')) {
+      continue;
+    }
+    const code = entry.name.slice(0, -5);
+    try {
+      const parsed = JSON.parse(fs.readFileSync(path.join(localesDir, entry.name), 'utf8')) as Partial<LocalePack>;
+      result.push({
+        code: typeof parsed.code === 'string' && parsed.code.trim().length > 0 ? parsed.code.trim() : code,
+        name: typeof parsed.name === 'string' && parsed.name.trim().length > 0 ? parsed.name.trim() : code
+      });
+    } catch {
+      // ignorar archivos JSON inválidos
+    }
+  }
+
+  return result.sort((a, b) => a.code.localeCompare(b.code));
+}

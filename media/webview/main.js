@@ -612,11 +612,26 @@
     }, 5200);
   }
 
-  function applySnapshot(snapshot, showSpeechBubbles, busRole, serverPort) {
+  function applySnapshot(snapshot, showSpeechBubbles, showShards, uiStrings, busRole, serverPort) {
     const state = snapshot.state || 'idle';
+    const shardsEnabled = showShards !== false;
+    const ui = uiStrings || {
+      stageAriaLabel: 'Kakera, haz clic para saludar',
+      sessionSingular: '1 sesión',
+      sessionPlural: '{count} sesiones',
+      synced: 'sincronizada',
+      placeholder: 'placeholder'
+    };
+
     appEl.setAttribute('data-state', state);
+    appEl.setAttribute('data-shards', shardsEnabled ? 'on' : 'off');
+    stageEl.setAttribute('aria-label', ui.stageAriaLabel);
     renderCharacter(state);
-    renderShards(state);
+    if (shardsEnabled) {
+      renderShards(state);
+    } else {
+      clearEl(shardLayer);
+    }
 
     stateLabelEl.textContent = snapshot.label || state;
 
@@ -627,15 +642,15 @@
     if (snapshot.sessionCount > 0) {
       parts.push(
         snapshot.sessionCount === 1
-          ? '1 sesión'
-          : snapshot.sessionCount + ' sesiones'
+          ? ui.sessionSingular
+          : String(ui.sessionPlural).replace('{count}', String(snapshot.sessionCount))
       );
     }
     if (character && character.renderMode === 'placeholder') {
-      parts.push('placeholder');
+      parts.push(ui.placeholder);
     }
     if (busRole === 'follower') {
-      parts.push('sincronizada');
+      parts.push(ui.synced);
     } else if (busRole === 'hub') {
       parts.push(':' + serverPort);
     }
@@ -664,9 +679,9 @@
       character = msg.character;
       applyPaletteVars();
       buildFxProps();
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.uiStrings, msg.busRole, msg.serverPort);
     } else if (msg.type === 'state') {
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.uiStrings, msg.busRole, msg.serverPort);
     }
   });
 

@@ -1,81 +1,84 @@
 import { PetState } from './types';
 
+/**
+ * Frases por defecto en español latino neutro (fallback si no se carga `media/locales/*.json`).
+ */
 export const STATE_PHRASES: Record<PetState, readonly string[]> = {
   idle: [
-    'Acá estoy, lista para armar algo.',
-    '¿Qué construimos hoy, che?',
-    'Los fragmentos están tranquilos por ahora.'
+    'Aquí estoy, lista para empezar.',
+    '¿Qué construimos hoy?',
+    'Todo tranquilo por ahora.'
   ],
   thinking: [
     'Mmm... buscando cómo encaja esto.',
     'A ver, déjame ordenar las piezas.',
-    'Pensando la mejor vuelta...'
+    'Pensando la mejor opción...'
   ],
   coding: [
-    '¡Escribiendo código prolijo!',
-    'Encajando líneas de a una.',
-    '¡Ojo con los detalles!'
+    '¡Escribiendo código limpio!',
+    'Encajando líneas una por una.',
+    '¡Cuidando cada detalle!'
   ],
   reading: [
-    'Leyendo todo con lupa.',
-    'Revisando archivos, bancame.',
+    'Leyendo todo con atención.',
+    'Revisando archivos, un momento.',
     'Tomando nota de cada pieza.'
   ],
   terminal: [
-    'Tirando comandos en la consola.',
-    '¡Crucemos los dedos con este comando!',
-    'A ver qué responde la terminal...'
+    'Ejecutando comandos en la consola.',
+    '¡Veamos qué responde la terminal!',
+    'Corriendo procesos...'
   ],
   searching: [
-    'Rastreando pistas por todos lados.',
-    'Buscando esa pieza que falta.',
+    'Buscando pistas por todos lados.',
+    'Encontrando la pieza que falta.',
     '¡Explorando resultados!'
   ],
   needs_you: [
-    '¡Che! Necesito tu permiso acá.',
-    '¡Ey! Mirá esto antes de seguir.',
-    'Frené por vos, ¿le damos OK?'
+    '¡Oye! Necesito tu permiso aquí.',
+    '¡Mira esto antes de continuar!',
+    'Me detuve por ti, ¿continuamos?'
   ],
   error: [
-    '¡Ay no! Se me rajó un cristal.',
-    '¡Ups! Algo se rompió mal.',
-    'Drama momentáneo... ¡ya lo miramos!'
+    '¡Oh no! Algo salió mal.',
+    '¡Ups! Parece que algo falló.',
+    'Pequeño drama... ¡ya lo revisamos!'
   ],
   happy: [
-    '¡Joyita! Quedó bárbaro.',
-    '¡Listo el pollo!',
-    'Todo encajó re bien.'
+    '¡Genial! Quedó excelente.',
+    '¡Listo!',
+    'Todo encajó muy bien.'
   ],
   celebrate: [
-    '¡Espectacular! ¡Lo sacamos adelante!',
-    '¡Qué turno épico, che!',
-    '¡Cristal completo y mil chispas!'
+    '¡Increíble! ¡Lo logramos!',
+    '¡Qué gran turno!',
+    '¡Todo completo y funcionando!'
   ],
   sleep: [
-    'Zzz... avisame si me necesitás.',
-    'Descansando los fragmentos...',
+    'Zzz... avísame si me necesitas.',
+    'Descansando un poco...',
     'En modo siesta hasta la próxima.'
   ],
   greeting: [
-    '¡Hola! ¿Arrancamos?',
-    '¡Qué bueno verte por acá!',
-    '¡Presente! Fragmentos en posición.'
+    '¡Hola! ¿Empezamos?',
+    '¡Qué bueno verte por aquí!',
+    '¡Lista para ayudarte!'
   ]
 };
 
 export const FAREWELL_PHRASES: readonly string[] = [
-  '¡Nos vemos! Guardé los fragmentos.',
-  'Chau por ahora, ¡descansá!',
+  '¡Nos vemos! Guardé todo por hoy.',
+  'Hasta luego, ¡descansa!',
   'Sesión cerrada. ¡Hasta la próxima!'
 ];
 
 export const CLICK_PHRASES: readonly string[] = [
-  '¿Todo bien, che?',
-  '¡Ey! No me despeines los cristales.',
-  '¡Presente! ¿Necesitás una mano?',
-  '¡Basta que me da cosquillas!',
-  'Acá firme, observando cada pieza.',
-  '¡Dale que sale hoy!'
+  '¿Todo bien?',
+  '¡Oye! No me despeines.',
+  '¡Presente! ¿Necesitas una mano?',
+  '¡Eso hace cosquillas!',
+  'Aquí sigo, atenta a cada detalle.',
+  '¡Vamos que hoy sale!'
 ];
 
 export function pickPhrase(list: readonly string[], seed?: number): string {

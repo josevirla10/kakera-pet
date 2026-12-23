@@ -30,12 +30,12 @@ export function buildPetWebviewHtml(
   <link rel="stylesheet" href="${stylesUri}" />
 </head>
 <body>
-  <main id="app" class="app" data-state="idle" data-render="placeholder">
+  <main id="app" class="app" data-state="idle" data-render="placeholder" data-shards="on">
     <div id="speech-bubble" class="speech-bubble" role="status" aria-live="polite" hidden>
       <span id="speech-text"></span>
     </div>
 
-    <button id="pet-stage" class="pet-stage" type="button" aria-label="Kakera, hacé clic para saludar">
+    <button id="pet-stage" class="pet-stage" type="button" aria-label="Kakera, haz clic para saludar">
       <div class="ambient-glow" aria-hidden="true"></div>
       <div id="character-layer" class="character-layer"></div>
       <div id="shard-layer" class="shard-layer" aria-hidden="true"></div>

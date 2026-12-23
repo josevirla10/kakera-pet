@@ -1,0 +1,100 @@
+{
+  "code": "en",
+  "name": "English",
+  "labels": {
+    "idle": "Idle",
+    "thinking": "Thinking",
+    "coding": "Coding",
+    "reading": "Reading",
+    "terminal": "In terminal",
+    "searching": "Searching",
+    "needs_you": "Needs you!",
+    "error": "Oops, error",
+    "happy": "Happy",
+    "celebrate": "Awesome!",
+    "sleep": "Sleeping",
+    "greeting": "Greeting"
+  },
+  "phrases": {
+    "idle": [
+      "I'm here, ready to build.",
+      "What are we making today?",
+      "All quiet for now."
+    ],
+    "thinking": [
+      "Hmm... figuring out how this fits.",
+      "Let me organize the pieces.",
+      "Thinking of the best approach..."
+    ],
+    "coding": [
+      "Writing clean code!",
+      "Putting the lines together.",
+      "Watching every detail!"
+    ],
+    "reading": [
+      "Reading closely.",
+      "Checking files, one moment.",
+      "Taking notes on each piece."
+    ],
+    "terminal": [
+      "Running commands in the console.",
+      "Let's see what the terminal says!",
+      "Running tasks..."
+    ],
+    "searching": [
+      "Looking for clues.",
+      "Hunting for the missing piece.",
+      "Exploring results!"
+    ],
+    "needs_you": [
+      "Hey! I need your permission here.",
+      "Take a look before continuing!",
+      "Paused for you—shall we proceed?"
+    ],
+    "error": [
+      "Oh no! Something broke.",
+      "Oops! Something went wrong.",
+      "Tiny crisis... let's check it out!"
+    ],
+    "happy": [
+      "Nice! Turned out great.",
+      "All done!",
+      "Everything clicked together."
+    ],
+    "celebrate": [
+      "Amazing! We nailed it!",
+      "What a great turn!",
+      "All complete and sparkling!"
+    ],
+    "sleep": [
+      "Zzz... let me know if you need me.",
+      "Resting for a bit...",
+      "Nap mode until next time."
+    ],
+    "greeting": [
+      "Hi! Ready to start?",
+      "Great to see you!",
+      "Present and ready!"
+    ]
+  },
+  "farewell": [
+    "See you! I packed everything up.",
+    "Bye for now, take a break!",
+    "Session closed. Catch you later!"
+  ],
+  "click": [
+    "All good?",
+    "Hey! Watch the hair!",
+    "Here! Need a hand?",
+    "That tickles!",
+    "Still watching every detail.",
+    "Let's ship it today!"
+  ],
+  "ui": {
+    "stageAriaLabel": "Kakera, click to say hi",
+    "sessionSingular": "1 session",
+    "sessionPlural": "{count} sessions",
+    "synced": "synced",
+    "placeholder": "placeholder"
+  }
+}

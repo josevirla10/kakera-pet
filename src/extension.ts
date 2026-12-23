@@ -9,6 +9,7 @@ import {
 } from './adapters/claudeCode/settingsMerger';
 import { createDefaultAdapterRegistry } from './adapters/registry';
 import { listAvailableCharacters, loadCharacterManifest } from './core/characterLoader';
+import { listAvailableLocales, loadLocale } from './core/i18n';
 import { PetStateMachine } from './core/stateMachine';
 import { InstanceBus } from './server/instanceBus';
 import { getKakeraConfigDir } from './server/runtimeInfo';
@@ -28,7 +29,9 @@ function readConfig() {
   const workspaceFolder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
   return {
     port: cfg.get<number>('port', 47831),
-    character: cfg.get<string>('character', 'kakera'),
+    character: cfg.get<string>('character', 'kakera-dev'),
+    language: cfg.get<string>('language', 'es'),
+    showShards: cfg.get<boolean>('showShards', true),
     showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),
     sleepTimeoutMinutes: cfg.get<number>('sleepTimeoutMinutes', 5),
     scopeToWorkspace: cfg.get<boolean>('scopeToWorkspace', false),
@@ -105,11 +108,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const adapters = createDefaultAdapterRegistry();
   const claudeAdapter = adapters.getDefault();
   const character = loadCharacterManifest(context.extensionPath, cfg.character);
+  const initialLocale = loadLocale(context.extensionPath, cfg.language);
 
   const stateMachine = new PetStateMachine({
     sleepTimeoutMs: cfg.sleepTimeoutMinutes * 60 * 1_000,
     scopeToWorkspace: cfg.scopeToWorkspace,
-    preferredCwd: cfg.preferredCwd
+    preferredCwd: cfg.preferredCwd,
+    locale: initialLocale
   });
   activeMachine = stateMachine;
 
@@ -118,6 +123,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     character,
     stateMachine.getSnapshot(),
     cfg.showSpeechBubbles,
+    cfg.showShards,
+    initialLocale.ui,
     () => {
       stateMachine.triggerClick();
     }
@@ -297,6 +304,31 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         .getConfiguration('kakeraPet')
         .update('character', picked.characterId, vscode.ConfigurationTarget.Global);
     }),
+    vscode.commands.registerCommand('kakeraPet.toggleShards', async () => {
+      const current = readConfig().showShards;
+      await vscode.workspace
+        .getConfiguration('kakeraPet')
+        .update('showShards', !current, vscode.ConfigurationTarget.Global);
+    }),
+    vscode.commands.registerCommand('kakeraPet.switchLanguage', async () => {
+      const locales = listAvailableLocales(context.extensionPath);
+      const currentLang = readConfig().language;
+      const items = locales.map((loc) => ({
+        label: loc.name,
+        description: loc.code === currentLang ? `${loc.code} (activo)` : loc.code,
+        code: loc.code
+      }));
+      const picked = await vscode.window.showQuickPick(items, {
+        title: 'Kakera Pet: Cambiar idioma',
+        placeHolder: 'Elige un idioma de media/locales/'
+      });
+      if (!picked) {
+        return;
+      }
+      await vscode.workspace
+        .getConfiguration('kakeraPet')
+        .update('language', picked.code, vscode.ConfigurationTarget.Global);
+    }),
     vscode.commands.registerCommand('kakeraPet.resetState', () => {
       stopTour();
       stateMachine.reset();
@@ -312,6 +344,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         preferredCwd: next.preferredCwd
       });
       provider.updateShowSpeechBubbles(next.showSpeechBubbles);
+      provider.updateShowShards(next.showShards);
+      if (e.affectsConfiguration('kakeraPet.language')) {
+        const nextLocale = loadLocale(context.extensionPath, next.language);
+        provider.updateUiStrings(nextLocale.ui);
+        stateMachine.setLocale(nextLocale);
+      }
       if (e.affectsConfiguration('kakeraPet.character')) {
         provider.updateCharacter(loadCharacterManifest(context.extensionPath, next.character));
       }

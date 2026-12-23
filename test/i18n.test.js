@@ -1,0 +1,47 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { listAvailableLocales, loadLocale } = require('../dist/core/i18n');
+const { PetStateMachine } = require('../dist/core/stateMachine');
+const { ALL_PET_STATES } = require('../dist/core/types');
+
+test('listAvailableLocales finds es and en packs', () => {
+  const locales = listAvailableLocales(process.cwd());
+  const codes = locales.map((l) => l.code);
+  assert.ok(codes.includes('es'));
+  assert.ok(codes.includes('en'));
+});
+
+test('es locale uses neutral Latin American Spanish with all 12 states', () => {
+  const es = loadLocale(process.cwd(), 'es');
+  assert.equal(es.code, 'es');
+  for (const state of ALL_PET_STATES) {
+    assert.ok(es.labels[state] && es.labels[state].length > 0, `Missing label for ${state}`);
+    assert.ok(Array.isArray(es.phrases[state]) && es.phrases[state].length > 0, `Missing phrases for ${state}`);
+  }
+  const allText = JSON.stringify(es).toLowerCase();
+  assert.equal(/\b(che|boludo|joyita|despeinás|avisame|bancame|mirá|frené|podés|necesitás)\b/.test(allText), false);
+});
+
+test('en locale loads cleanly and updates PetStateMachine live', () => {
+  const en = loadLocale(process.cwd(), 'en');
+  assert.equal(en.code, 'en');
+  assert.equal(en.labels.idle, 'Idle');
+
+  const sm = new PetStateMachine({
+    locale: loadLocale(process.cwd(), 'es'),
+    scheduleTimer: () => null,
+    cancelTimer: () => {}
+  });
+  assert.equal(sm.getSnapshot().label, 'En espera');
+
+  sm.setLocale(en);
+  assert.equal(sm.getSnapshot().label, 'Idle');
+  assert.ok(en.phrases.idle.includes(sm.getSnapshot().phrase));
+});
+
+test('unknown locale falls back cleanly to es', () => {
+  const fallback = loadLocale(process.cwd(), 'xx-unknown');
+  assert.equal(fallback.code, 'es');
+});

@@ -38,7 +38,7 @@ Claude Code ──► hooks ──► servidor HTTP local (127.0.0.1 + token) �
 | 5 min sin actividad | `sleep` | Se apagan y se apoyan a su lado |
 | `SessionEnd` | `sleep` | Se despide con globo y descansa |
 
-Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell time mínimo anti-parpadeo, globos con frases en español rioplatense, reacción al hacer clic y soporte para `prefers-reduced-motion`.
+Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell time mínimo anti-parpadeo, globos con frases en **español latino neutro** o **inglés**, opción para ocultar los cristales, reacción al hacer clic y soporte para `prefers-reduced-motion`.
 
 ## Personajes incluidos (`media/characters/`)
 
@@ -46,6 +46,13 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 - **`kakera`**: diseño original en cristal turquesa, pelo azul noche y campera oversize crema *(actualmente en modo placeholder SVG con su hoja de referencia lista)*.
 
 Podés agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
+
+## Idiomas (`media/locales/`)
+
+- **`es`** *(por defecto)*: español latino neutro.
+- **`en`**: inglés.
+
+Para agregar un idioma nuevo sin tocar código: copia `media/locales/en.json` a `media/locales/<codigo>.json` (por ejemplo `pt.json`), traduce los textos y el comando **`Kakera Pet: Cambiar idioma`** lo detectará automáticamente.
 
 ## Comandos
 
@@ -55,6 +62,8 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 - **Kakera Pet: Instalar hooks** — hace backup de `~/.claude/settings.json` y agrega los hooks de Kakera Pet conservando tus ajustes existentes (Windows y Linux).
 - **Kakera Pet: Quitar hooks** — elimina únicamente los hooks de Kakera Pet (con backup previo) y deja intacta tu configuración.
 - **Kakera Pet: Cambiar personaje** — alterna entre los personajes en `media/characters/`.
+- **Kakera Pet: Mostrar/ocultar cristales** — activa o desactiva los cristales flotantes y sus formaciones.
+- **Kakera Pet: Cambiar idioma** — elige entre los idiomas disponibles en `media/locales/`.
 - **Kakera Pet: Reiniciar estado** — limpia las sesiones activas y vuelve a `idle`.
 
 > **Nota sobre hooks**: `SessionStart` usa un hook `command` (`node` + `~/.kakera-pet/kakera-session-start.js`, `async: true`) porque Claude Code no admite `http` en `SessionStart`. El resto usa hooks `http` en `http://127.0.0.1:<puerto>/event?agent=claude-code&client=kakera-pet` con el header `X-Kakera-Token`.
@@ -65,14 +74,16 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 |---|---|---|
 | `kakeraPet.port` | `47831` | Puerto local en `127.0.0.1` |
 | `kakeraPet.character` | `"kakera-dev"` | Personaje activo (`kakera-dev` o `kakera`) |
-| `kakeraPet.showSpeechBubbles` | `true` | Muestra globos en español rioplatense |
+| `kakeraPet.language` | `"es"` | Idioma (`es`, `en` o cualquier archivo en `media/locales/`) |
+| `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
+| `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
 | `kakeraPet.sleepTimeoutMinutes` | `5` | Minutos sin actividad antes de dormir |
 | `kakeraPet.scopeToWorkspace` | `false` | Prioriza sesiones cuyo `cwd` coincida con la carpeta abierta |
 
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.1.0.vsix
+code --install-extension kakera-pet-0.1.1.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
