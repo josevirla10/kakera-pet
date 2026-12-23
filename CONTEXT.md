@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-23 00:46` (UTC-3) · Último commit local: `57eee18` (`main`, sin remoto) · Instalada: `kakeralabs.kakera-pet@0.2.0`
+Última actualización: `2026-12-23 01:06` (UTC-3) · Último commit local: `cb37e3d` (`main`, sin remoto) · Instalada: `kakeralabs.kakera-pet@0.2.0`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -63,6 +63,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - `npm test` (`tsc -p ./` + `node --test test/*.test.js`): **17/17 pasaron** (`82 ms`).
 - Fix incluido en `src/core/stateMachine.ts`: `PermissionDenied` libera `needs_you` de inmediato cuando la sesión estaba esperando permiso.
 - `node --check media/webview/main.js`: OK.
+- Verificación en vivo en VS Code (`v0.2.0`): `kakera` renderiza sus sprites reales en la barra lateral, recibe sesiones en `:47831`, y pasó sola a `Durmiendo` (`sleep`) con `Zzz` y cristales apagados al cumplirse los 5 min sin actividad.
 - Smoke test `LocalEventServer` + `ClaudeCodeAdapter` + `PetStateMachine`: `SMOKE_OK { port: 54000, events: 6 }`.
 - Verificación Fase 3 contra `settings.json` temporal y `sessionStartBridge.js` (abierto y cerrado): `PHASE3_VERIFY_OK { events: 11, backupCreated: true, bridgeOpenOk: true, bridgeClosedOk: true }`.
 - `poseFilesExist` para `kakera-dev`: `true`.
