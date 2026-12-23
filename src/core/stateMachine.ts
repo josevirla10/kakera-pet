@@ -1,6 +1,6 @@
 import { LocalePack, getDefaultLocalePack } from './i18n';
 import { pickPhrase } from './phrases';
-import { NormalizedAgentEvent, PetSnapshot, PetState } from './types';
+import { ActivityHint, NormalizedAgentEvent, PetSnapshot, PetState } from './types';
 
 export interface StateMachineOptions {
   minDwellMs?: number;
@@ -24,6 +24,7 @@ interface SessionRecord {
   cwd?: string;
   state: PetState;
   lastToolName: string | null;
+  activeHint: ActivityHint | null;
   turnStartedAt: number | null;
   inTurn: boolean;
   waitingPermission: boolean;
@@ -78,6 +79,7 @@ export function mapToolToPetState(toolName?: string): PetState {
   switch (toolName) {
     case 'Edit':
     case 'Write':
+    case 'NotebookEdit':
       return 'coding';
     case 'Read':
     case 'Grep':
@@ -191,6 +193,7 @@ export class PetStateMachine {
       activeSessionId: this.displaySessionId,
       activeAgentId: selected?.agentId ?? null,
       activeToolName: selected?.lastToolName ?? null,
+      activeHint: selected?.activeHint ?? null,
       sessionCount: activeSessions.length,
       waitingCount,
       timestamp: this.now(),
@@ -224,6 +227,7 @@ export class PetStateMachine {
         session.inTurn = false;
         session.turnStartedAt = null;
         session.lastToolName = null;
+        session.activeHint = null;
         session.state = 'greeting';
         session.expiresAt = ts + this.greetingDurationMs;
         session.nextStateAfterExpiry = 'idle';
@@ -236,6 +240,7 @@ export class PetStateMachine {
         session.inTurn = true;
         session.turnStartedAt = ts;
         session.lastToolName = null;
+        session.activeHint = null;
         session.state = 'thinking';
         session.expiresAt = null;
         break;
@@ -249,8 +254,15 @@ export class PetStateMachine {
           session.turnStartedAt = ts;
         }
         session.lastToolName = event.toolName ?? null;
+        session.activeHint = event.activityHint ?? null;
         session.state = mapToolToPetState(event.toolName);
         session.expiresAt = null;
+        if (session.activeHint) {
+          const hintPhrases = this.locale.hints[session.activeHint];
+          if (hintPhrases && hintPhrases.length > 0) {
+            customPhrase = pickPhrase(hintPhrases);
+          }
+        }
         break;
       }
       case 'tool_end': {
@@ -258,6 +270,7 @@ export class PetStateMachine {
         session.isFarewell = false;
         session.waitingPermission = false;
         session.lastToolName = event.toolName ?? session.lastToolName;
+        session.activeHint = null;
         session.state = session.inTurn ? 'thinking' : 'idle';
         session.expiresAt = null;
         break;
@@ -267,14 +280,75 @@ export class PetStateMachine {
         session.isFarewell = false;
         session.waitingPermission = true;
         session.lastToolName = event.toolName ?? session.lastToolName;
+        session.activeHint = null;
         session.state = 'needs_you';
         session.expiresAt = null;
         immediate = true;
         break;
       }
+      case 'elicitation': {
+        session.ended = false;
+        session.isFarewell = false;
+        session.waitingPermission = true;
+        session.activeHint = 'elicitation';
+        session.state = 'needs_you';
+        session.expiresAt = null;
+        customPhrase = pickPhrase(this.locale.hints.elicitation ?? this.locale.phrases.needs_you);
+        immediate = true;
+        break;
+      }
+      case 'pre_compact': {
+        session.ended = false;
+        session.isFarewell = false;
+        session.activeHint = 'compact';
+        session.state = 'thinking';
+        session.expiresAt = null;
+        customPhrase = pickPhrase(this.locale.hints.compact ?? this.locale.phrases.thinking);
+        break;
+      }
+      case 'post_compact': {
+        session.ended = false;
+        session.isFarewell = false;
+        session.activeHint = 'compact_done';
+        session.state = 'happy';
+        session.expiresAt = ts + this.happyDurationMs;
+        session.nextStateAfterExpiry = session.inTurn ? 'thinking' : 'idle';
+        customPhrase = pickPhrase(this.locale.hints.compact_done ?? this.locale.phrases.happy);
+        break;
+      }
+      case 'subagent_start': {
+        session.ended = false;
+        session.isFarewell = false;
+        session.activeHint = 'subagent_start';
+        session.state = 'thinking';
+        session.expiresAt = null;
+        customPhrase = pickPhrase(this.locale.hints.subagent_start ?? this.locale.phrases.thinking);
+        break;
+      }
+      case 'subagent_stop': {
+        session.ended = false;
+        session.isFarewell = false;
+        session.activeHint = 'subagent_done';
+        session.state = 'happy';
+        session.expiresAt = ts + 1_800;
+        session.nextStateAfterExpiry = session.inTurn ? 'thinking' : 'idle';
+        customPhrase = pickPhrase(this.locale.hints.subagent_done ?? this.locale.phrases.happy);
+        break;
+      }
+      case 'task_completed': {
+        session.ended = false;
+        session.isFarewell = false;
+        session.activeHint = 'task_done';
+        session.state = 'happy';
+        session.expiresAt = ts + 1_800;
+        session.nextStateAfterExpiry = session.inTurn ? 'thinking' : 'idle';
+        customPhrase = pickPhrase(this.locale.hints.task_done ?? this.locale.phrases.happy);
+        break;
+      }
       case 'permission_denied': {
         const wasWaiting = session.waitingPermission;
         session.waitingPermission = false;
+        session.activeHint = null;
         session.state = session.inTurn ? 'thinking' : 'idle';
         session.expiresAt = null;
         if (wasWaiting) {
@@ -287,6 +361,7 @@ export class PetStateMachine {
         session.isFarewell = false;
         session.waitingPermission = false;
         session.lastToolName = event.toolName ?? session.lastToolName;
+        session.activeHint = null;
         session.state = 'error';
         session.expiresAt = ts + this.errorDurationMs;
         session.nextStateAfterExpiry = session.inTurn ? 'thinking' : 'idle';
@@ -300,6 +375,7 @@ export class PetStateMachine {
         session.inTurn = false;
         session.turnStartedAt = null;
         session.lastToolName = null;
+        session.activeHint = null;
         session.state = 'error';
         session.expiresAt = ts + this.errorDurationMs;
         session.nextStateAfterExpiry = 'idle';
@@ -317,6 +393,7 @@ export class PetStateMachine {
         session.inTurn = false;
         session.turnStartedAt = null;
         session.lastToolName = null;
+        session.activeHint = null;
         session.isFarewell = false;
 
         if (turnDuration > this.celebrateThresholdMs) {
@@ -334,6 +411,7 @@ export class PetStateMachine {
         session.inTurn = false;
         session.turnStartedAt = null;
         session.lastToolName = null;
+        session.activeHint = null;
         session.isFarewell = false;
         session.state = 'idle';
         session.expiresAt = null;
@@ -345,6 +423,7 @@ export class PetStateMachine {
         session.inTurn = false;
         session.turnStartedAt = null;
         session.lastToolName = null;
+        session.activeHint = null;
         session.ended = true;
         session.isFarewell = true;
         session.state = 'sleep';
@@ -443,6 +522,7 @@ export class PetStateMachine {
       cwd: event.cwd,
       state: 'idle',
       lastToolName: null,
+      activeHint: null,
       turnStartedAt: null,
       inTurn: false,
       waitingPermission: false,
@@ -463,6 +543,7 @@ export class PetStateMachine {
         session.expiresAt = null;
         if (session.state === 'idle') {
           session.lastToolName = null;
+          session.activeHint = null;
         }
       }
     }
@@ -543,6 +624,10 @@ export class PetStateMachine {
 
     if (!changed) {
       this.pendingDisplay = null;
+      if (customPhrase) {
+        this.displayPhrase = customPhrase;
+        this.emit();
+      }
       return;
     }
 

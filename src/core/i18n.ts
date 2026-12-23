@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { PetState, STATE_LABELS } from './types';
+import { ActivityHint, PetState, STATE_LABELS } from './types';
 import { CLICK_PHRASES, FAREWELL_PHRASES, STATE_PHRASES } from './phrases';
 
 export interface LocaleUiStrings {
@@ -16,10 +16,28 @@ export interface LocalePack {
   name: string;
   labels: Record<PetState, string>;
   phrases: Record<PetState, readonly string[]>;
+  hints: Partial<Record<ActivityHint, readonly string[]>>;
   farewell: readonly string[];
   click: readonly string[];
   ui: LocaleUiStrings;
 }
+
+const FALLBACK_HINTS: Partial<Record<ActivityHint, readonly string[]>> = {
+  git_commit: ['¡Guardando cambios en Git!'],
+  git_push: ['¡Subiendo cambios al repositorio!'],
+  git_pull: ['Actualizando desde el remoto...'],
+  git: ['Trabajando con Git.'],
+  test: ['Corriendo pruebas...'],
+  build: ['Compilando el proyecto...'],
+  install: ['Instalando dependencias...'],
+  docker: ['Gestionando contenedores...'],
+  compact: ['Compactando la memoria...'],
+  compact_done: ['¡Memoria despejada!'],
+  subagent_start: ['¡Llamando un refuerzo!'],
+  subagent_done: ['¡Refuerzo completado!'],
+  task_done: ['¡Tarea completada!'],
+  elicitation: ['Una herramienta necesita tu respuesta.']
+};
 
 const FALLBACK_UI: LocaleUiStrings = {
   stageAriaLabel: 'Kakera, haz clic para saludar',
@@ -35,6 +53,7 @@ export function getDefaultLocalePack(): LocalePack {
     name: 'Español (Latino neutro)',
     labels: { ...STATE_LABELS },
     phrases: { ...STATE_PHRASES },
+    hints: { ...FALLBACK_HINTS },
     farewell: [...FAREWELL_PHRASES],
     click: [...CLICK_PHRASES],
     ui: { ...FALLBACK_UI }
@@ -48,6 +67,7 @@ function normalizeLocalePack(raw: Partial<LocalePack>, fallbackCode: string): Lo
     name: typeof raw.name === 'string' && raw.name.trim().length > 0 ? raw.name.trim() : fallbackCode,
     labels: { ...base.labels, ...(raw.labels ?? {}) },
     phrases: { ...base.phrases, ...(raw.phrases ?? {}) },
+    hints: { ...base.hints, ...(raw.hints ?? {}) },
     farewell: Array.isArray(raw.farewell) && raw.farewell.length > 0 ? raw.farewell : base.farewell,
     click: Array.isArray(raw.click) && raw.click.length > 0 ? raw.click : base.click,
     ui: { ...base.ui, ...(raw.ui ?? {}) }

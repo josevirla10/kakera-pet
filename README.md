@@ -27,14 +27,16 @@ Claude Code ──► hooks ──► servidor HTTP local (127.0.0.1 + token) �
 |---|---|---|
 | `SessionStart` | `greeting` | Aparecen de a uno mientras saluda |
 | `UserPromptSubmit` | `thinking` | Giran sobre su cabeza buscando encajar |
-| `PreToolUse: Edit, Write` | `coding` | Forman un teclado |
+| `PreToolUse: Edit, Write, NotebookEdit` | `coding` | Forman un teclado |
 | `PreToolUse: Read, Grep, Glob` | `reading` | Forman una página |
-| `PreToolUse: Bash, PowerShell` | `terminal` | Forman una ventanita de consola |
+| `PreToolUse: Bash, PowerShell` | `terminal` | Forman una ventanita de consola *(detecta `git`, `test`, `build`, `install`, `docker` solo en memoria sin guardar comandos)* |
 | `PreToolUse: WebSearch, WebFetch` | `searching` | Forman una lupa |
 | `PreToolUse: otra herramienta` | `thinking` | Giran sobre su cabeza |
 | `PostToolUse` | `thinking` | Hasta el próximo evento |
-| `PermissionRequest` | `needs_you` | Forman un `!` ámbar y hace señas (fijo hasta resolverse) |
+| `PermissionRequest`, `Elicitation` | `needs_you` | Forman un `!` ámbar y hace señas (fijo hasta resolverse) |
 | `PermissionDenied` | `thinking` / `idle` | Libera `needs_you` |
+| `PreCompact`, `SubagentStart` | `thinking` | Frase contextual (compactando memoria / iniciando subagente) |
+| `PostCompact`, `SubagentStop`, `TaskCompleted` | `happy` | Brillo rápido y frase contextual |
 | `PostToolUseFailure`, `StopFailure` | `error` (3 s) | Se agrietan y caen |
 | `Stop` (turno `≤ 20 s`) | `happy` | Brillan, luego `idle` |
 | `Stop` (turno `> 20 s`) | `celebrate` | Se unen en un cristal completo y destellan, luego `idle` |
@@ -90,7 +92,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.1.vsix
+code --install-extension kakera-pet-0.2.2.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

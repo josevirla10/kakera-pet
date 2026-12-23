@@ -77,6 +77,64 @@
       "¡Lista para ayudarte!"
     ]
   },
+  "hints": {
+    "git_commit": [
+      "¡Guardando cambios en Git!",
+      "Haciendo commit con cuidado."
+    ],
+    "git_push": [
+      "¡Subiendo cambios al repositorio!",
+      "Enviando al remoto..."
+    ],
+    "git_pull": [
+      "Actualizando desde el remoto...",
+      "Trayendo los últimos cambios."
+    ],
+    "git": [
+      "Trabajando con Git.",
+      "Revisando el historial del repo."
+    ],
+    "test": [
+      "Corriendo pruebas...",
+      "¡Veamos si pasan todos los tests!"
+    ],
+    "build": [
+      "Compilando el proyecto...",
+      "Armando el build."
+    ],
+    "install": [
+      "Instalando dependencias...",
+      "Trayendo paquetes necesarios."
+    ],
+    "docker": [
+      "Gestionando contenedores...",
+      "Moviendo cosas en Docker."
+    ],
+    "compact": [
+      "Compactando la memoria...",
+      "Ordenando el contexto para seguir ligero."
+    ],
+    "compact_done": [
+      "¡Memoria despejada!",
+      "¡Contexto compacto y listo!"
+    ],
+    "subagent_start": [
+      "¡Llamando un refuerzo!",
+      "Iniciando subagente en paralelo."
+    ],
+    "subagent_done": [
+      "¡Refuerzo completado!",
+      "¡Un subagente terminó su parte!"
+    ],
+    "task_done": [
+      "¡Tarea completada!",
+      "¡Una menos en la lista!"
+    ],
+    "elicitation": [
+      "Una herramienta necesita tu respuesta.",
+      "¡Oye! Falta un dato tuyo para seguir."
+    ]
+  },
   "farewell": [
     "¡Nos vemos! Guardé todo por hoy.",
     "Hasta luego, ¡descansa!",

@@ -77,6 +77,64 @@
       "Present and ready!"
     ]
   },
+  "hints": {
+    "git_commit": [
+      "Committing changes to Git!",
+      "Saving a clean snapshot."
+    ],
+    "git_push": [
+      "Pushing changes to the repo!",
+      "Sending updates to remote..."
+    ],
+    "git_pull": [
+      "Pulling updates from remote...",
+      "Syncing latest changes."
+    ],
+    "git": [
+      "Working with Git.",
+      "Checking repository state."
+    ],
+    "test": [
+      "Running tests...",
+      "Let's see if everything passes!"
+    ],
+    "build": [
+      "Building the project...",
+      "Putting the build together."
+    ],
+    "install": [
+      "Installing dependencies...",
+      "Fetching required packages."
+    ],
+    "docker": [
+      "Managing containers...",
+      "Working with Docker."
+    ],
+    "compact": [
+      "Compacting memory...",
+      "Tidying up context."
+    ],
+    "compact_done": [
+      "Memory cleared and tidy!",
+      "Context compacted!"
+    ],
+    "subagent_start": [
+      "Calling in backup!",
+      "Starting a parallel subagent."
+    ],
+    "subagent_done": [
+      "Backup finished!",
+      "A subagent wrapped up!"
+    ],
+    "task_done": [
+      "Task completed!",
+      "One less item on the list!"
+    ],
+    "elicitation": [
+      "A tool needs your input.",
+      "Hey! A quick answer is needed."
+    ]
+  },
   "farewell": [
     "See you! I packed everything up.",
     "Bye for now, take a break!",

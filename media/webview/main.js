@@ -784,7 +784,9 @@
     stateLabelEl.textContent = snapshot.label || state;
 
     const parts = [];
-    if (snapshot.activeToolName) {
+    if (snapshot.activeHint) {
+      parts.push(String(snapshot.activeHint).replace(/_/g, ' '));
+    } else if (snapshot.activeToolName) {
       parts.push(snapshot.activeToolName);
     }
     if (snapshot.sessionCount > 0) {

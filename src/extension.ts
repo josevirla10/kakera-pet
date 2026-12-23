@@ -70,12 +70,37 @@ function buildSimulationItems(cwd?: string): SimulationItem[] {
     make('$(book) PreToolUse: Read', '→ reading (página)', { hook_event_name: 'PreToolUse', tool_name: 'Read' }),
     make('$(search) PreToolUse: Grep / Glob', '→ reading (página)', { hook_event_name: 'PreToolUse', tool_name: 'Grep' }),
     make('$(terminal) PreToolUse: Bash', '→ terminal (consola)', { hook_event_name: 'PreToolUse', tool_name: 'Bash' }),
+    make('$(git-commit) PreToolUse: git commit', '→ terminal + globo Git', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'git commit -m "demo"' }
+    }),
+    make('$(repo-push) PreToolUse: git push', '→ terminal + globo Git push', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'git push origin main' }
+    }),
+    make('$(beaker) PreToolUse: npm test', '→ terminal + globo pruebas', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'npm test' }
+    }),
+    make('$(package) PreToolUse: npm run build', '→ terminal + globo build', {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'npm run build' }
+    }),
     make('$(terminal-powershell) PreToolUse: PowerShell', '→ terminal (consola)', { hook_event_name: 'PreToolUse', tool_name: 'PowerShell' }),
     make('$(globe) PreToolUse: WebSearch', '→ searching (lupa)', { hook_event_name: 'PreToolUse', tool_name: 'WebSearch' }),
     make('$(tools) PreToolUse: otra herramienta', '→ thinking', { hook_event_name: 'PreToolUse', tool_name: 'CustomTool' }),
     make('$(check) PostToolUse', '→ thinking', { hook_event_name: 'PostToolUse', tool_name: 'Edit' }),
     make('$(warning) PermissionRequest', '→ needs_you (! ámbar, fijo)', { hook_event_name: 'PermissionRequest', tool_name: 'Bash' }),
+    make('$(question) Elicitation', '→ needs_you (MCP pide respuesta)', { hook_event_name: 'Elicitation' }),
     make('$(circle-slash) PermissionDenied', '→ resuelve needs_you a thinking', { hook_event_name: 'PermissionDenied', tool_name: 'Bash' }),
+    make('$(archive) PreCompact', '→ thinking (compactando memoria)', { hook_event_name: 'PreCompact' }),
+    make('$(sparkle) PostCompact', '→ happy (memoria despejada)', { hook_event_name: 'PostCompact' }),
+    make('$(organization) SubagentStart', '→ thinking (refuerzo iniciado)', { hook_event_name: 'SubagentStart' }),
+    make('$(pass) TaskCompleted', '→ happy (tarea completada)', { hook_event_name: 'TaskCompleted' }),
     make('$(error) PostToolUseFailure', '→ error (3 s)', { hook_event_name: 'PostToolUseFailure', tool_name: 'Bash' }),
     make('$(flame) StopFailure', '→ error (3 s)', { hook_event_name: 'StopFailure', error: 'rate_limit' }),
     make('$(smiley) Stop (turno corto ≤ 20 s)', '→ happy → idle', {

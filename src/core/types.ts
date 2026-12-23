@@ -20,13 +20,35 @@ export type NormalizedEventKind =
   | 'tool_failure'
   | 'permission_request'
   | 'permission_denied'
+  | 'elicitation'
+  | 'pre_compact'
+  | 'post_compact'
+  | 'subagent_start'
+  | 'subagent_stop'
+  | 'task_completed'
   | 'turn_stop'
   | 'turn_error'
   | 'interrupt'
   | 'session_end';
 
+export type ActivityHint =
+  | 'git_commit'
+  | 'git_push'
+  | 'git_pull'
+  | 'git'
+  | 'test'
+  | 'build'
+  | 'install'
+  | 'docker'
+  | 'compact'
+  | 'compact_done'
+  | 'subagent_start'
+  | 'subagent_done'
+  | 'task_done'
+  | 'elicitation';
+
 /**
- * Evento agnóstico al agente. Nunca contiene prompts, código ni salidas de herramientas.
+ * Evento agnóstico al agente. Nunca contiene prompts, código, comandos ni salidas de herramientas.
  */
 export interface NormalizedAgentEvent {
   agentId: string;
@@ -35,6 +57,7 @@ export interface NormalizedAgentEvent {
   timestamp: number;
   cwd?: string;
   toolName?: string;
+  activityHint?: ActivityHint;
   source?: string;
   reason?: string;
   isInterrupt?: boolean;
@@ -49,6 +72,7 @@ export interface PetSnapshot {
   activeSessionId: string | null;
   activeAgentId: string | null;
   activeToolName: string | null;
+  activeHint: ActivityHint | null;
   sessionCount: number;
   waitingCount: number;
   timestamp: number;
