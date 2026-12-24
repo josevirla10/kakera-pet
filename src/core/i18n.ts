@@ -11,6 +11,13 @@ export interface LocaleUiStrings {
   placeholder: string;
 }
 
+export interface CharacterLocaleOverrides {
+  phrases?: Partial<Record<PetState, readonly string[]>>;
+  hints?: Partial<Record<ActivityHint, readonly string[]>>;
+  farewell?: readonly string[];
+  click?: readonly string[];
+}
+
 export interface LocalePack {
   code: string;
   name: string;
@@ -20,6 +27,7 @@ export interface LocalePack {
   farewell: readonly string[];
   click: readonly string[];
   ui: LocaleUiStrings;
+  characters?: Record<string, CharacterLocaleOverrides>;
 }
 
 const FALLBACK_HINTS: Partial<Record<ActivityHint, readonly string[]>> = {
@@ -70,7 +78,27 @@ function normalizeLocalePack(raw: Partial<LocalePack>, fallbackCode: string): Lo
     hints: { ...base.hints, ...(raw.hints ?? {}) },
     farewell: Array.isArray(raw.farewell) && raw.farewell.length > 0 ? raw.farewell : base.farewell,
     click: Array.isArray(raw.click) && raw.click.length > 0 ? raw.click : base.click,
-    ui: { ...base.ui, ...(raw.ui ?? {}) }
+    ui: { ...base.ui, ...(raw.ui ?? {}) },
+    characters: raw.characters && typeof raw.characters === 'object' ? raw.characters : {}
+  };
+}
+
+/**
+ * Aplica la voz/personalidad del personaje activo sobre el paquete de idioma,
+ * manteniendo el fallback general para cualquier estado no personalizado.
+ */
+export function resolveCharacterLocale(pack: LocalePack, characterId: string): LocalePack {
+  const safeId = characterId.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
+  const overrides = pack.characters?.[safeId];
+  if (!overrides) {
+    return pack;
+  }
+  return {
+    ...pack,
+    phrases: { ...pack.phrases, ...(overrides.phrases ?? {}) },
+    hints: { ...pack.hints, ...(overrides.hints ?? {}) },
+    farewell: Array.isArray(overrides.farewell) && overrides.farewell.length > 0 ? overrides.farewell : pack.farewell,
+    click: Array.isArray(overrides.click) && overrides.click.length > 0 ? overrides.click : pack.click
   };
 }
 

@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { listAvailableLocales, loadLocale } = require('../dist/core/i18n');
+const { listAvailableLocales, loadLocale, resolveCharacterLocale } = require('../dist/core/i18n');
 const { PetStateMachine } = require('../dist/core/stateMachine');
 const { ALL_PET_STATES } = require('../dist/core/types');
 
@@ -44,4 +44,23 @@ test('en locale loads cleanly and updates PetStateMachine live', () => {
 test('unknown locale falls back cleanly to es', () => {
   const fallback = loadLocale(process.cwd(), 'xx-unknown');
   assert.equal(fallback.code, 'es');
+});
+
+test('all 6 characters have custom voices in both es and en with neutral Spanish', () => {
+  const es = loadLocale(process.cwd(), 'es');
+  const en = loadLocale(process.cwd(), 'en');
+  const ids = ['kakera', 'aoi', 'haru', 'sora', 'rin', 'toto'];
+
+  for (const id of ids) {
+    const esChar = resolveCharacterLocale(es, id);
+    const enChar = resolveCharacterLocale(en, id);
+    assert.ok(esChar.phrases.idle !== es.phrases.idle, `Missing es override for ${id}`);
+    assert.ok(enChar.phrases.idle !== en.phrases.idle, `Missing en override for ${id}`);
+    assert.ok(esChar.click !== es.click, `Missing es click override for ${id}`);
+    assert.ok(enChar.click !== en.click, `Missing en click override for ${id}`);
+  }
+
+  // Fallback para personaje sin override
+  const unknown = resolveCharacterLocale(es, 'custom-new');
+  assert.deepEqual(unknown.phrases.idle, es.phrases.idle);
 });

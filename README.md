@@ -62,6 +62,8 @@ Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/`
 - **`es`** *(por defecto)*: español latino neutro.
 - **`en`**: inglés.
 
+Cada uno de los 6 personajes (`kakera`, `aoi`, `haru`, `sora`, `rin`, `toto`) tiene **su propia voz y frases** dentro de `characters.<id>` en cada archivo de idioma (con fallback automático a las frases generales si falta alguna).
+
 Para agregar un idioma nuevo sin tocar código: copia `media/locales/en.json` a `media/locales/<codigo>.json` (por ejemplo `pt.json`), traduce los textos y el comando **`Kakera Pet: Cambiar idioma`** lo detectará automáticamente.
 
 ## Comandos
@@ -93,7 +95,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.6.vsix
+code --install-extension kakera-pet-0.2.7.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

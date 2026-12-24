@@ -154,5 +154,126 @@
     "sessionPlural": "{count} sesiones",
     "synced": "sincronizada",
     "placeholder": "placeholder"
+  },
+  "characters": {
+    "kakera": {
+      "phrases": {
+        "idle": ["Lista para armar ideas pieza por pieza.", "Todo tranquilo en Kakera Labs.", "Los fragmentos están en calma."],
+        "thinking": ["A ver cómo encajan estas piezas...", "Ordenando los fragmentos de la idea."],
+        "coding": ["¡Ensamblando código limpio!", "Cuidando cada fragmento y detalle."],
+        "error": ["¡Oh no! Se me rajó un cristal.", "¡Pequeño drama! Algo se rompió."],
+        "celebrate": ["¡Cristal completo! ¡Qué gran turno!", "¡Todas las piezas encajaron perfecto!"]
+      },
+      "click": ["¡Oye! Cuidado con los cristales.", "¡Presente! ¿Qué armamos hoy?", "¡Eso hace cosquillas!"]
+    },
+    "aoi": {
+      "phrases": {
+        "idle": ["Sistemas estables. En espera.", "CPU tranquila. ¿Qué optimizamos?", "Tomando un café mientras superviso."],
+        "thinking": ["Analizando arquitectura y dependencias...", "Buscando el camino más eficiente."],
+        "coding": ["Implementando lógica limpia.", "Refactorizando con precisión."],
+        "reading": ["Inspeccionando el código fuente.", "Auditando cada línea."],
+        "terminal": ["Ejecutando diagnóstico en consola.", "Verificando estado del sistema."],
+        "needs_you": ["Confirmación requerida para continuar.", "Requiere revisión antes de ejecutar."],
+        "error": ["Excepción detectada. Manteniendo la calma.", "Error localizado. Revisemos el log."],
+        "happy": ["Compilación limpia. Buen trabajo.", "Todo en orden."],
+        "celebrate": ["Despliegue exitoso. Cero advertencias.", "¡Eficiencia al máximo!"],
+        "sleep": ["Entrando en suspensión...", "Zzz... monitoreo pasivo activo."],
+        "greeting": ["Hola. Sistemas listos.", "Aquí Aoi. ¿En qué trabajamos?"]
+      },
+      "hints": {
+        "git_commit": ["Registrando snapshot limpio en Git."],
+        "git_push": ["Sincronizando rama con el remoto."],
+        "test": ["Corriendo suite de verificación..."],
+        "build": ["Compilando artefactos..."]
+      },
+      "click": ["¿Necesitas revisar algo técnico?", "Todo nominal por aquí.", "No distraigas a la ingeniera."]
+    },
+    "haru": {
+      "phrases": {
+        "idle": ["¡Hola! ¿Creamos algo bonito hoy?", "Inspiración cargada al 100%.", "Pensando en colores nuevos..."],
+        "thinking": ["¡Ooh, tengo una idea visual!", "Bocetando posibilidades en mi mente..."],
+        "coding": ["¡Dándole estilo y vida a la interfaz!", "¡Qué bien está quedando esto!"],
+        "reading": ["Buscando inspiración en los archivos.", "Mirando cada detalle con ojo creativo."],
+        "terminal": ["¡Magia de consola en marcha!", "Apretando botoncitos mágicos..."],
+        "needs_you": ["¡Oye! ¿Me das tu visto bueno?", "¡Mira qué quedó listo para ti!"],
+        "error": ["¡Uy! Se me derramó la pintura.", "¡Ups! Un tachón, pero lo arreglamos."],
+        "happy": ["¡Quedó súper lindo!", "¡Me encanta el resultado!"],
+        "celebrate": ["¡Obra maestra terminada!", "¡Brillos y estrellas por todos lados!"],
+        "sleep": ["Zzz... soñando con paletas pastel...", "Siesta creativa..."],
+        "greeting": ["¡Hola, hola! ¡Lista para crear!", "¡Qué emoción verte hoy!"]
+      },
+      "hints": {
+        "git_commit": ["¡Guardando esta obra maestra en Git!"],
+        "git_push": ["¡Compartiendo el arte con el mundo!"]
+      },
+      "click": ["¡Ji ji! ¿Te gusta mi hebilla de estrella?", "¡Hagamos algo increíble!", "¡Choca esos cinco!"]
+    },
+    "sora": {
+      "phrases": {
+        "idle": ["¿Listos para el siguiente reto?", "Manteniendo el ritmo del equipo.", "En posición. Cuando quieras empezamos."],
+        "thinking": ["Planeando la estrategia ganadora...", "Decidiendo la jugada más rápida."],
+        "coding": ["¡A todo ritmo! Sin frenar.", "¡Directo al objetivo!"],
+        "reading": ["Revisando el tablero del proyecto.", "Evaluando el terreno."],
+        "terminal": ["¡Lanzando comandos sin dudar!", "Ejecutando la maniobra..."],
+        "needs_you": ["¡Hey! ¡Necesito tu autorización ya!", "¡Tu turno! Confirma para avanzar."],
+        "error": ["¡Oye! ¿Qué pasó ahí?", "¡No acepto este fallo! ¡A corregirlo!"],
+        "happy": ["¡Bien hecho! Sigamos así.", "¡Objetivo cumplido!"],
+        "celebrate": ["¡Victoria aplastante!", "¡Nadie nos detiene hoy!"],
+        "sleep": ["Descanso táctico... Zzz.", "Guardando energía para el próximo sprint..."],
+        "greeting": ["¡Llegué! ¿Qué proyecto conquistamos?", "¡En marcha, equipo!"]
+      },
+      "hints": {
+        "git_commit": ["¡Punto de control asegurado!"],
+        "git_push": ["¡Subiendo la victoria al remoto!"],
+        "test": ["¡A demostrar que todo pasa!"]
+      },
+      "click": ["¡Hey! ¡Estamos en horario productivo!", "¿Listo para otro reto?", "¡Vamos, no te distraigas!"]
+    },
+    "rin": {
+      "phrases": {
+        "idle": ["Escuchando lo-fi y revisando datos.", "Todo silencioso... me agrada.", "¿Hay algún patrón interesante hoy?"],
+        "thinking": ["Analizando variables en silencio...", "Mmm... los datos sugieren algo."],
+        "coding": ["Escribiendo la solución paso a paso.", "Comprobando hipótesis en código."],
+        "reading": ["Leyendo con calma cada archivo.", "Tomando notas metódicas."],
+        "terminal": ["Corriendo experimentos en consola.", "Midiendo resultados..."],
+        "needs_you": ["Disculpa... necesito que confirmes esto.", "Revisa esto cuando puedas."],
+        "error": ["Anomalía encontrada... qué fastidio.", "Hmm, esto no coincide con la teoría."],
+        "happy": ["N-no es que me alegre, pero quedó bien.", "Resultado consistente."],
+        "celebrate": ["Hipótesis confirmada. Excelente trabajo.", "Impecable... aunque no me sorprende."],
+        "sleep": ["Zzz... música baja y siesta...", "Cerrando los ojos un momento..."],
+        "greeting": ["Hola. ¿Qué investigamos hoy?", "Ah, ya llegaste. Empecemos."]
+      },
+      "hints": {
+        "test": ["Ejecutando verificación experimental..."],
+        "git_commit": ["Archivando resultados en Git."]
+      },
+      "click": ["¿Qué pasa? Estoy concentrada...", "N-no hagas eso de repente.", "¿Necesitas un análisis rápido?"]
+    },
+    "toto": {
+      "phrases": {
+        "idle": ["Supervisando con un buen mate.", "Miau... todo bajo control felino.", "¿Ya es hora de unas pepas?"],
+        "thinking": ["Hmm... sospechoso. Déjame olfatear esto.", "Mirando de reojo el problema..."],
+        "coding": ["Apretando teclas con las patitas.", "Supervisando cada línea desde la silla."],
+        "reading": ["Leyendo desde el solcito de la ventana.", "Revisando con mirada seria de gato."],
+        "terminal": ["Modo técnico activado. Ya lo arreglo.", "Tocando cables imaginarios... miau."],
+        "searching": ["Rastreando pistas como buen gato.", "¿Dónde se escondió ese bug?"],
+        "needs_you": ["¡Miau! ¡Aprueba esto que se enfría el mate!", "¡Oye humano! Necesito tu permiso."],
+        "error": ["¡Mrrrow! ¿Quién rompió esto?", "Pelo erizado. Esto requiere un alfajor de emergencia."],
+        "happy": ["*ronroneo suave* Quedó impecable.", "Aprobado por el supervisor general."],
+        "celebrate": ["¡Golazo! ¡A festejar con asado!", "¡Patitas arriba! ¡Gran turno!"],
+        "sleep": ["Zzz... hecho bolita hasta nuevo aviso.", "Siesta oficial de supervisión..."],
+        "greeting": ["Miau. Ya llegué con el mate.", "Buenas. ¿Qué supervisamos hoy?"]
+      },
+      "hints": {
+        "git_commit": ["¡Miau! Guardando snapshot antes del mate."],
+        "git_push": ["¡Subiendo cambios! Que sea con suerte."],
+        "git_pull": ["Trayendo novedades del remoto..."],
+        "test": ["Probando si esto aguanta un zarpazo..."],
+        "build": ["Armando todo como técnico oficial."],
+        "compact": ["Acomodando los cojines de la memoria..."]
+      },
+      "farewell": ["Miau... me voy a dormir la siesta.", "Hasta luego. Deja pepas para mañana."],
+      "click": ["*ronroneo* Buen rascado.", "Más respeto, soy el supervisor.", "¿Trajiste alfajor?"]
+    }
   }
 }

@@ -9,7 +9,7 @@ import {
 } from './adapters/claudeCode/settingsMerger';
 import { createDefaultAdapterRegistry } from './adapters/registry';
 import { listAvailableCharacters, loadCharacterManifest } from './core/characterLoader';
-import { listAvailableLocales, loadLocale } from './core/i18n';
+import { listAvailableLocales, loadLocale, resolveCharacterLocale } from './core/i18n';
 import { PetStateMachine } from './core/stateMachine';
 import { InstanceBus } from './server/instanceBus';
 import { getKakeraConfigDir } from './server/runtimeInfo';
@@ -155,7 +155,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const adapters = createDefaultAdapterRegistry();
   const claudeAdapter = adapters.getDefault();
   const character = loadCharacterManifest(context.extensionPath, cfg.character);
-  const initialLocale = loadLocale(context.extensionPath, cfg.language);
+  const initialLocale = resolveCharacterLocale(
+    loadLocale(context.extensionPath, cfg.language),
+    character.manifest.id
+  );
 
   const stateMachine = new PetStateMachine({
     sleepTimeoutMs: cfg.sleepTimeoutMinutes * 60 * 1_000,
@@ -392,13 +395,17 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       });
       provider.updateShowSpeechBubbles(next.showSpeechBubbles);
       provider.updateShowShards(next.showShards);
-      if (e.affectsConfiguration('kakeraPet.language')) {
-        const nextLocale = loadLocale(context.extensionPath, next.language);
+      if (e.affectsConfiguration('kakeraPet.language') || e.affectsConfiguration('kakeraPet.character')) {
+        const nextChar = loadCharacterManifest(context.extensionPath, next.character);
+        const nextLocale = resolveCharacterLocale(
+          loadLocale(context.extensionPath, next.language),
+          nextChar.manifest.id
+        );
         provider.updateUiStrings(nextLocale.ui);
         stateMachine.setLocale(nextLocale);
-      }
-      if (e.affectsConfiguration('kakeraPet.character')) {
-        provider.updateCharacter(loadCharacterManifest(context.extensionPath, next.character));
+        if (e.affectsConfiguration('kakeraPet.character')) {
+          provider.updateCharacter(nextChar);
+        }
       }
       if (e.affectsConfiguration('kakeraPet.port')) {
         await bus.restart(next.port);

@@ -154,5 +154,126 @@
     "sessionPlural": "{count} sessions",
     "synced": "synced",
     "placeholder": "placeholder"
+  },
+  "characters": {
+    "kakera": {
+      "phrases": {
+        "idle": ["Ready to piece ideas together.", "All quiet at Kakera Labs.", "The shards are calm for now."],
+        "thinking": ["Let's see how these pieces fit...", "Sorting the crystal fragments."],
+        "coding": ["Assembling clean code!", "Watching every shard and detail."],
+        "error": ["Oh no! I cracked a crystal.", "Tiny drama! Something broke."],
+        "celebrate": ["Complete crystal! What a turn!", "Every piece clicked perfectly!"]
+      },
+      "click": ["Hey! Mind the crystals.", "Present! What are we building?", "That tickles!"]
+    },
+    "aoi": {
+      "phrases": {
+        "idle": ["Systems stable. Standing by.", "CPU cool. What are we optimizing?", "Sipping coffee while monitoring."],
+        "thinking": ["Analyzing architecture and dependencies...", "Finding the cleanest path."],
+        "coding": ["Implementing clean logic.", "Refactoring with precision."],
+        "reading": ["Inspecting the source code.", "Auditing every line."],
+        "terminal": ["Running diagnostics in console.", "Checking system status."],
+        "needs_you": ["Confirmation required to proceed.", "Needs review before running."],
+        "error": ["Exception caught. Staying calm.", "Error located. Checking logs."],
+        "happy": ["Clean build. Nice work.", "Everything checks out."],
+        "celebrate": ["Deployment clean. Zero warnings.", "Peak efficiency achieved!"],
+        "sleep": ["Entering sleep mode...", "Zzz... passive monitoring active."],
+        "greeting": ["Hi. Systems ready.", "Aoi here. What are we building?"]
+      },
+      "hints": {
+        "git_commit": ["Recording a clean Git snapshot."],
+        "git_push": ["Syncing branch with remote."],
+        "test": ["Running verification suite..."],
+        "build": ["Compiling artifacts..."]
+      },
+      "click": ["Need a quick technical check?", "All nominal here.", "Let the engineer focus!"]
+    },
+    "haru": {
+      "phrases": {
+        "idle": ["Hi! Let's make something pretty!", "Inspiration at 100%.", "Thinking in new color palettes..."],
+        "thinking": ["Ooh, I got a visual idea!", "Sketching possibilities in my head..."],
+        "coding": ["Bringing the UI to life!", "This is looking so good!"],
+        "reading": ["Gathering inspiration from files.", "Checking every visual detail."],
+        "terminal": ["Console magic underway!", "Pressing sparkly buttons..."],
+        "needs_you": ["Hey! Can I get a quick OK?", "Look what's ready for your review!"],
+        "error": ["Oops! Spilled some paint.", "Tiny smudge—we'll fix it!"],
+        "happy": ["Turned out super cute!", "I love how it looks!"],
+        "celebrate": ["Masterpiece complete!", "Stars and sparkles everywhere!"],
+        "sleep": ["Zzz... dreaming in pastel...", "Creative power nap..."],
+        "greeting": ["Hi hi! Ready to create!", "So happy to see you!"]
+      },
+      "hints": {
+        "git_commit": ["Saving this masterpiece to Git!"],
+        "git_push": ["Sharing the art with the world!"]
+      },
+      "click": ["Hehe! Like my star hairclip?", "Let's make something awesome!", "High five!"]
+    },
+    "sora": {
+      "phrases": {
+        "idle": ["Ready for the next challenge?", "Keeping the team on pace.", "In position. Say the word."],
+        "thinking": ["Planning the winning strategy...", "Picking the sharpest move."],
+        "coding": ["Full speed ahead!", "Straight to the goal!"],
+        "reading": ["Checking the project board.", "Scouting the terrain."],
+        "terminal": ["Launching commands without hesitation!", "Executing the maneuver..."],
+        "needs_you": ["Hey! Need your sign-off now!", "Your move—confirm to proceed."],
+        "error": ["Hey! What happened there?", "Not accepting this bug! Fix time!"],
+        "happy": ["Nice! Keep it rolling.", "Objective complete!"],
+        "celebrate": ["Decisive victory!", "Nobody stops us today!"],
+        "sleep": ["Tactical rest... Zzz.", "Saving energy for the next sprint..."],
+        "greeting": ["I'm here! What are we conquering?", "Let's move, team!"]
+      },
+      "hints": {
+        "git_commit": ["Checkpoint secured!"],
+        "git_push": ["Pushing the win to remote!"],
+        "test": ["Time to prove everything passes!"]
+      },
+      "click": ["Hey! We're on the clock!", "Ready for another challenge?", "Stay sharp!"]
+    },
+    "rin": {
+      "phrases": {
+        "idle": ["Listening to lo-fi and scanning data.", "Nice and quiet... I like it.", "Any interesting patterns today?"],
+        "thinking": ["Analyzing variables quietly...", "Hmm... the data hints at something."],
+        "coding": ["Writing the solution step by step.", "Testing hypotheses in code."],
+        "reading": ["Reading each file carefully.", "Taking methodical notes."],
+        "terminal": ["Running experiments in console.", "Measuring results..."],
+        "needs_you": ["Excuse me... please confirm this.", "Check this when you have a moment."],
+        "error": ["Anomaly detected... annoying.", "Hmm, that doesn't match the model."],
+        "happy": ["N-not that I'm excited, but it worked.", "Consistent result."],
+        "celebrate": ["Hypothesis confirmed. Great work.", "Flawless... not that I'm surprised."],
+        "sleep": ["Zzz... soft lo-fi and a nap...", "Resting my eyes for a bit..."],
+        "greeting": ["Hi. What are we investigating?", "Oh, you're back. Let's start."]
+      },
+      "hints": {
+        "test": ["Running experimental verification..."],
+        "git_commit": ["Archiving results to Git."]
+      },
+      "click": ["What is it? I'm focusing...", "D-don't poke me out of nowhere.", "Need a quick analysis?"]
+    },
+    "toto": {
+      "phrases": {
+        "idle": ["Supervising with a warm mate.", "Meow... all under feline control.", "Is it snack time yet?"],
+        "thinking": ["Hmm... suspicious. Let me sniff this.", "Side-eyeing the problem..."],
+        "coding": ["Typing carefully with paws.", "Supervising every line from the chair."],
+        "reading": ["Reading from the sunny window spot.", "Inspecting with serious cat eyes."],
+        "terminal": ["Technician mode on. I'll fix it.", "Pawing at virtual cables... meow."],
+        "searching": ["Tracking clues like a true cat.", "Where is that bug hiding?"],
+        "needs_you": ["Meow! Approve this before my mate cools!", "Hey human! Permission needed."],
+        "error": ["Mrrrow! Who broke this?", "Fur standing up. Emergency cookie required."],
+        "happy": ["*soft purr* Turned out spotless.", "Approved by the head supervisor."],
+        "celebrate": ["What a win! Time to celebrate!", "Paws up! Awesome turn!"],
+        "sleep": ["Zzz... curled into a ball.", "Official supervisor nap..."],
+        "greeting": ["Meow. I brought the mate.", "Hey. What are we supervising today?"]
+      },
+      "hints": {
+        "git_commit": ["Meow! Saving a snapshot before mate."],
+        "git_push": ["Pushing updates! Fingers—er, paws—crossed."],
+        "git_pull": ["Pulling fresh updates from remote..."],
+        "test": ["Checking if this survives a paw swipe..."],
+        "build": ["Putting it together like a pro cat tech."],
+        "compact": ["Fluffing the memory cushions..."]
+      },
+      "farewell": ["Meow... off to take a nap.", "Bye. Leave cookies for tomorrow."],
+      "click": ["*purr* Good scritches.", "Respect please, I'm the supervisor.", "Did you bring cookies?"]
+    }
   }
 }
