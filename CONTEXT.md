@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-24 09:09` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.8`
+Última actualización: `2026-12-24 09:17` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` (`origin/main` en `a1ed3b4`) · Instalada: `kakeralabs.kakera-pet@0.2.8`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -77,7 +77,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - `tools/cutout_sprite.py` — extractor de fondo croma verde con flood-fill, despill, alineación de baseline y verificación alfa.
 
 ## Verificación realizada
-- `npm test` (`tsc -p ./` + `node --test test/*.test.js`): **17/17 pasaron** (`82 ms`).
+- `npm test` (`tsc -p ./` + `node --test test/*.test.js`): **26/26 pasaron** (`94 ms`).
 - Fix incluido en `src/core/stateMachine.ts`: `PermissionDenied` libera `needs_you` de inmediato cuando la sesión estaba esperando permiso.
 - `node --check media/webview/main.js`: OK.
 - Verificación en vivo en VS Code (`v0.2.0`): `kakera` renderiza sus sprites reales en la barra lateral, recibe sesiones en `:47831`, y pasó sola a `Durmiendo` (`sleep`) con `Zzz` y cristales apagados al cumplirse los 5 min sin actividad.
