@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-23 21:40` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.4`
+Última actualización: `2026-12-23 22:05` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.6`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -25,7 +25,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - [x] **Fase 2**: Extensión compilando y funcionando en Extension Host (`F5`), servidor HTTP `127.0.0.1`, bus multi-ventana (hub + SSE follower), máquina de estados completa, frases rioplatenses, clic, `Kakera Pet: Simular evento` (incluye recorrido demo), `Kakera Pet: Cambiar personaje`, `Kakera Pet: Reiniciar estado`.
 - [x] **Fase 3**: Bridge `SessionStart` (`src/server/sessionStartBridge.ts`), `hookConfig.ts`, `settingsMerger.ts` (backup + merge/unmerge idempotente en Windows/Linux), comandos `Kakera Pet: Instalar hooks` y `Kakera Pet: Quitar hooks`. Verificado contra un `settings.json` temporal (`PHASE3_VERIFY_OK`, nunca se tocó el real).
 - [x] **Fase 4 (`kakera-dev` completa)**: `kakera-dev` tiene las **12/12 poses PNG únicas** + 3 fragmentos y 3 variantes (`happy`, `error`, `alert`), todos con alfa real y `green_leak=0`. *(Opcional: generar las 12 poses de `kakera` original turquesa).*
-- [x] **Fase 5**: Tests unitarios (`node:test`, 25/25 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`), toggle de cristales (`kakeraPet.showShards`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`), íconos FX animados propios para todos ellos y `error`, 36 opciones en `Simular evento`, y paquete **`kakera-pet-0.2.4.vsix`** instalado en VS Code y pusheado a GitHub privado (`6893fd1`).
+- [x] **Fase 5**: Tests unitarios (`node:test`, 25/25 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`), toggle de cristales (`kakeraPet.showShards`), título dinámico del panel según personaje activo (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **Toto** agregado (placeholder felino) y paquete **`kakera-pet-0.2.6.vsix`** instalado en VS Code y pusheado a GitHub privado.
 
 ## Inventario de personajes (`media/characters/`)
 
@@ -88,5 +88,5 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. Después de las **`02:34 -03:00` (2026-12-24)** (reset de Nano Banana): completar las 7 poses faltantes de **`aoi`** (`terminal`, `searching`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`haru`**, **`sora`** y **`rin`** (cada una ya tiene `idle.png` listo!).
+2. Después de las **`02:34 -03:00` (2026-12-24)** (reset de Nano Banana): completar las 7 poses faltantes de **`aoi`** (`terminal`, `searching`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`haru`**, **`sora`**, **`rin`** (cada una ya tiene `idle.png` listo!) y **`toto`** (12 poses felinas sobre `#00FF00`).
 3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando se completen los sprites.
