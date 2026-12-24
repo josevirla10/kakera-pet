@@ -94,7 +94,7 @@ export interface CharacterManifest {
   version: string;
   description?: string;
   renderMode: 'placeholder' | 'sprites';
-  placeholderVariant?: 'crystal' | 'dev' | 'aoi' | 'haru' | 'sora' | 'rin';
+  placeholderVariant?: 'crystal' | 'dev' | 'aoi' | 'haru' | 'sora' | 'rin' | 'toto';
   palette: Record<string, string>;
   canvas: {
     width: number;

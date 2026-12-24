@@ -433,11 +433,116 @@
     return svg;
   }
 
+  function createTotoSvg(state) {
+    const svg = svgEl('svg', { viewBox: '0 0 240 240', fill: 'none' });
+    const orange = '#D6843A';
+    const cream = '#F7E9DC';
+    const amber = '#D4A14E';
+    const pink = '#E6A19B';
+    const ink = '#5B3A2E';
+
+    // Cola esponjosa naranja y crema
+    svgEl('path', {
+      d: 'M158 188 C196 184, 206 146, 184 134 C174 128, 168 140, 174 152 C180 166, 168 176, 152 178 Z',
+      fill: orange,
+      stroke: ink,
+      'stroke-width': '4',
+      'stroke-linejoin': 'round'
+    }, svg);
+    svgEl('path', {
+      d: 'M186 135 C178 131, 172 138, 174 146 C181 147, 188 142, 186 135 Z',
+      fill: cream
+    }, svg);
+
+    // Cuerpo rechoncho sentado
+    svgEl('ellipse', { cx: '120', cy: '166', rx: '56', ry: '48', fill: orange, stroke: ink, 'stroke-width': '4' }, svg);
+    // Rayas atigradas suaves en el costado
+    svgEl('path', { d: 'M72 152 Q84 156 80 166 M168 152 Q156 156 160 166', stroke: ink, 'stroke-width': '3.5', 'stroke-linecap': 'round', opacity: '0.5', fill: 'none' }, svg);
+    // Pechera blanca esponjosa
+    svgEl('path', {
+      d: 'M86 130 C76 148, 82 178, 120 186 C158 178, 164 148, 154 130 Z',
+      fill: cream,
+      stroke: ink,
+      'stroke-width': '3.2',
+      'stroke-linejoin': 'round'
+    }, svg);
+
+    // Patitas delanteras y traseras blancas
+    svgEl('ellipse', { cx: '78', cy: '204', rx: '16', ry: '11', fill: cream, stroke: ink, 'stroke-width': '3.5' }, svg);
+    svgEl('ellipse', { cx: '162', cy: '204', rx: '16', ry: '11', fill: cream, stroke: ink, 'stroke-width': '3.5' }, svg);
+    if (state === 'greeting' || state === 'needs_you') {
+      svgEl('ellipse', { cx: '102', cy: '208', rx: '13', ry: '10', fill: cream, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('ellipse', { cx: '158', cy: '126', rx: '13', ry: '18', transform: 'rotate(24 158 126)', fill: orange, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('circle', { cx: '163', cy: '114', r: '9', fill: cream, stroke: ink, 'stroke-width': '3' }, svg);
+    } else if (state === 'celebrate') {
+      svgEl('ellipse', { cx: '76', cy: '126', rx: '12', ry: '18', transform: 'rotate(-28 76 126)', fill: orange, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('circle', { cx: '69', cy: '113', r: '9', fill: cream, stroke: ink, 'stroke-width': '3' }, svg);
+      svgEl('ellipse', { cx: '164', cy: '126', rx: '12', ry: '18', transform: 'rotate(28 164 126)', fill: orange, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('circle', { cx: '171', cy: '113', r: '9', fill: cream, stroke: ink, 'stroke-width': '3' }, svg);
+    } else {
+      svgEl('ellipse', { cx: '102', cy: '208', rx: '13', ry: '10', fill: cream, stroke: ink, 'stroke-width': '3.5' }, svg);
+      svgEl('ellipse', { cx: '138', cy: '208', rx: '13', ry: '10', fill: cream, stroke: ink, 'stroke-width': '3.5' }, svg);
+    }
+
+    // Orejas triangulares con interior rosa
+    svgEl('polygon', { points: '68,78 76,34 106,62', fill: orange, stroke: ink, 'stroke-width': '4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('polygon', { points: '76,72 80,46 98,62', fill: pink }, svg);
+    svgEl('polygon', { points: '172,78 164,34 134,62', fill: orange, stroke: ink, 'stroke-width': '4', 'stroke-linejoin': 'round' }, svg);
+    svgEl('polygon', { points: '164,72 160,46 142,62', fill: pink }, svg);
+
+    // Cabeza redonda esponjosa
+    svgEl('ellipse', { cx: '120', cy: '96', rx: '56', ry: '46', fill: orange, stroke: ink, 'stroke-width': '4' }, svg);
+    // Zona crema del hocico y mejillas
+    svgEl('ellipse', { cx: '120', cy: '114', rx: '34', ry: '22', fill: cream }, svg);
+    // Marcas atigradas en la frente
+    svgEl('path', { d: 'M120 55 V73 M108 58 L112 73 M132 58 L128 73', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round' }, svg);
+
+    // Ojos ámbar de gato según estado
+    if (state === 'sleep') {
+      svgEl('path', { d: 'M88 100 Q98 106 108 100', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M132 100 Q142 106 152 100', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else if (state === 'happy' || state === 'celebrate') {
+      svgEl('path', { d: 'M88 102 Q98 90 108 102', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      svgEl('path', { d: 'M132 102 Q142 90 152 102', stroke: ink, 'stroke-width': '4', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    } else {
+      const drawCatEye = (cx) => {
+        svgEl('ellipse', { cx: String(cx), cy: '98', rx: '10', ry: '9', fill: amber, stroke: ink, 'stroke-width': '3' }, svg);
+        svgEl('ellipse', { cx: String(cx), cy: '98', rx: '4.5', ry: '6.5', fill: ink }, svg);
+        svgEl('circle', { cx: String(cx - 3), cy: '94', r: '2.5', fill: '#FFFFFF' }, svg);
+      };
+      drawCatEye(98);
+      if (state === 'greeting') {
+        svgEl('path', { d: 'M132 98 Q142 90 152 98', stroke: ink, 'stroke-width': '3.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+      } else {
+        drawCatEye(142);
+      }
+      if (state === 'error' || state === 'thinking') {
+        svgEl('path', { d: 'M86 86 L108 91 M154 86 L132 91', stroke: ink, 'stroke-width': '3.6', 'stroke-linecap': 'round' }, svg);
+      }
+    }
+
+    // Naricita rosa y boca de gato
+    svgEl('polygon', { points: '114,108 126,108 120,115', fill: pink, stroke: ink, 'stroke-width': '2', 'stroke-linejoin': 'round' }, svg);
+    if (state === 'error') {
+      svgEl('ellipse', { cx: '120', cy: '123', rx: '7', ry: '6', fill: '#C96868', stroke: ink, 'stroke-width': '2.4' }, svg);
+    } else {
+      svgEl('path', { d: 'M120 115 V120 M120 120 Q113 127 107 120 M120 120 Q127 127 133 120', stroke: ink, 'stroke-width': '2.8', 'stroke-linecap': 'round', fill: 'none' }, svg);
+    }
+
+    // Bigotes
+    svgEl('path', { d: 'M78 112 L52 108 M78 118 L50 120 M162 112 L188 108 M162 118 L190 120', stroke: ink, 'stroke-width': '2.2', 'stroke-linecap': 'round', opacity: '0.7' }, svg);
+
+    return svg;
+  }
+
   function createPlaceholderCharacterSvg(state) {
     if (isDevVariant()) {
       return createDevCharacterSvg(state);
     }
     const variant = character && character.placeholderVariant;
+    if (variant === 'toto') {
+      return createTotoSvg(state);
+    }
     if (variant === 'aoi' || variant === 'haru' || variant === 'sora' || variant === 'rin') {
       return createCrewCharacterSvg(state, variant);
     }

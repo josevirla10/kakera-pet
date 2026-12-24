@@ -55,6 +55,10 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
   - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
   - **Faltan**: 11 poses + 3 fragmentos.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\rin_idle_sprite_1798072466503.jpg`.
+- **`toto`** — Gato naranja atigrado y blanco, apoyo moral y supervisor general (`#D6843A`, `#F7E9DC`, `#D4A14E`, `#E6A19B`, `#5B3A2E`)
+  - **Referencia**: `media/characters/toto/reference-sheet.png` (`1536x1024`, chroma `#00FF00`).
+  - **Poses PNG listas**: `0/12` (placeholder SVG felino activo).
+  - **Plan de poses felinas**: `idle` (sentado digno / mate), `thinking` (sospechoso oreja ladeada), `coding` (patitas tecleando), `reading` (echado atento), `terminal` (modo técnico con gorra/llave o patitas), `searching` (curioso rastreando), `needs_you` (patita arriba maullando), `error` (erizado enojado), `happy` (ronroneando `^ ^`), `celebrate` (patitas arriba festejando), `sleep` (hecho bolita dormido), `greeting` (levantando la patita saludando). *(Revisar detalle de bufanda Boca si se publica en marketplace público).*
 
 ## Archivos clave
 - `package.json` — comandos, config (`kakeraPet.character` default: `"kakera-dev"`), `main: "./dist/extension.js"`.

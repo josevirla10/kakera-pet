@@ -52,7 +52,8 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 - **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — hoja de referencia lista, actualmente en modo placeholder hasta generar sus sprites PNG.
 - **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — hoja de referencia lista, placeholder hasta generar sprites PNG.
 - **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — hoja de referencia lista, placeholder hasta generar sprites PNG.
-- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, placeholder hasta generar sprites PNG.
+- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, sprites en progreso.
+- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, fan del mate y supervisor general) — hoja de referencia lista, placeholder hasta generar sprites PNG.
 
 Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
 
@@ -82,7 +83,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 | Setting | Default | Descripción |
 |---|---|---|
 | `kakeraPet.port` | `47831` | Puerto local en `127.0.0.1` |
-| `kakeraPet.character` | `"kakera"` | Personaje activo (`kakera`, `aoi`, `haru`, `sora`, `rin`) |
+| `kakeraPet.character` | `"kakera"` | Personaje activo (`kakera`, `aoi`, `haru`, `sora`, `rin`, `toto`) |
 | `kakeraPet.language` | `"es"` | Idioma (`es`, `en` o cualquier archivo en `media/locales/`) |
 | `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
 | `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
@@ -92,7 +93,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.4.vsix
+code --install-extension kakera-pet-0.2.5.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
