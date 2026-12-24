@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-23 01:55` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.4`
+Última actualización: `2026-12-23 21:40` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.4`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -37,11 +37,24 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - **Fragmentos PNG listos** (`192x192`, `green_leak=0`):
   `shard-large.png`, `shard-medium.png`, `shard-small.png`, `shard-happy.png`, `shard-error.png`, `shard-alert.png`.
 
-### Nuevos personajes de Kakera Labs (hojas individuales listas en `reference-sheet.png`, `renderMode: "placeholder"` hasta reset de Nano Banana ~`04:57 -03:00`)
-- **`aoi`** — Ingeniera de Sistemas (`#0F172A`, `#3B82F6`, `#06B6D4`, `#E0E7FF`, `#94A3B8`) · `media/characters/aoi/reference-sheet.png` (chroma `#00FF00`).
-- **`haru`** — Artista & Creadora (`#7F77DD`, `#EC4899`, `#FBBF24`, `#FDE68A`, `#F5F3FF`) · `media/characters/haru/reference-sheet.png` (chroma `#00FF00`).
-- **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) · `media/characters/sora/reference-sheet.png` (chroma `#00FF00`). *(Nota: la ficha indica inspiración en Evangelion/Asuka y parche `02` — revisar si se publica en marketplace público).*
-- **`rin`** — Analista de Datos (`#2A1D3F`, `#6A3FC9`, `#B388FF`, `#E9D8FF`, `#FFFFFF`) · `media/characters/rin/reference-sheet.png` (chroma `#00FF00`).
+### Nuevos personajes de Kakera Labs (chroma `#00FF00` · cuota Nano Banana reinicia aprox. `2026-12-24 02:34 -03:00`)
+- **`aoi`** — Ingeniera de Sistemas (`#0F172A`, `#3B82F6`, `#06B6D4`, `#E0E7FF`, `#94A3B8`)
+  - **Poses PNG listas (4/12, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`.
+  - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
+  - **Faltan (8)**: `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
+  - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\aoi_idle_1798072461873.jpg`.
+- **`haru`** — Artista & Creadora (`#7F77DD`, `#EC4899`, `#FBBF24`, `#FDE68A`, `#F5F3FF`)
+  - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
+  - **Faltan**: 11 poses + 3 fragmentos (`tools/make_shard_variants.py` para variantes).
+  - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\haru_idle_v2_1798072516530.jpg`.
+- **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) *(Nota: revisar referencia Evangelion/Asuka y parche `02` si algún día se publica en público).*
+  - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
+  - **Faltan**: 11 poses + 3 fragmentos.
+  - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\sora_idle_1798072471654.jpg`.
+- **`rin`** — Analista de Datos (`#2A1D3F`, `#6A3FC9`, `#B388FF`, `#E9D8FF`, `#FFFFFF`)
+  - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
+  - **Faltan**: 11 poses + 3 fragmentos.
+  - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\rin_idle_sprite_1798072466503.jpg`.
 
 ## Archivos clave
 - `package.json` — comandos, config (`kakeraPet.character` default: `"kakera-dev"`), `main: "./dist/extension.js"`.
@@ -71,5 +84,5 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. Después de las **`04:57 -03:00`** (reinicio de Nano Banana), generar los sprites PNG reales (`idle` primero → 11 poses + 3 fragmentos sobre `#00FF00`) para **`aoi`**, **`haru`**, **`sora`** y **`rin`**, recortarlos con `tools/cutout_sprite.py --chroma green` y pasar sus `manifest.json` a `renderMode: "sprites"`.
-3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando cada personaje quede completo. *(Nota sobre `sora`: revisar referencia a Evangelion/Asuka y parche `02` si algún día se publica en público).*
+2. Después de las **`02:34 -03:00` (2026-12-24)** (reset de Nano Banana): completar las 8 poses faltantes de **`aoi`** (`terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`haru`**, **`sora`** y **`rin`** (cada una ya tiene `idle.png` listo!).
+3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando se completen los sprites.
