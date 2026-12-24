@@ -39,9 +39,9 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ### Nuevos personajes de Kakera Labs (chroma `#00FF00` · cuota Nano Banana reinicia aprox. `2026-12-24 02:34 -03:00`)
 - **`aoi`** — Ingeniera de Sistemas (`#0F172A`, `#3B82F6`, `#06B6D4`, `#E0E7FF`, `#94A3B8`)
-  - **Poses PNG listas (4/12, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`.
+  - **Poses PNG listas (5/12, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `needs_you`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
-  - **Faltan (8)**: `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
+  - **Faltan (7)**: `terminal`, `searching`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\aoi_idle_1798072461873.jpg`.
 - **`haru`** — Artista & Creadora (`#7F77DD`, `#EC4899`, `#FBBF24`, `#FDE68A`, `#F5F3FF`)
   - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
@@ -84,5 +84,5 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. Después de las **`02:34 -03:00` (2026-12-24)** (reset de Nano Banana): completar las 8 poses faltantes de **`aoi`** (`terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`haru`**, **`sora`** y **`rin`** (cada una ya tiene `idle.png` listo!).
+2. Después de las **`02:34 -03:00` (2026-12-24)** (reset de Nano Banana): completar las 7 poses faltantes de **`aoi`** (`terminal`, `searching`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`haru`**, **`sora`** y **`rin`** (cada una ya tiene `idle.png` listo!).
 3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando se completen los sprites.
