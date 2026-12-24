@@ -4,7 +4,7 @@
   "studio": "Kakera Labs",
   "version": "1.0.0",
   "description": "Ingeniera de Sistemas: cabello plata con puntas cian/azul, capucha con orejas de gato, hebilla X cian y auriculares </>.",
-  "renderMode": "placeholder",
+  "renderMode": "sprites",
   "placeholderVariant": "aoi",
   "palette": {
     "hair": "#E0E7FF",

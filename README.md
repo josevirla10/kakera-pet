@@ -49,8 +49,8 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 ## Personajes incluidos (`media/characters/`)
 
 - **`kakera`** *(por defecto)*: asistente virtual principal de Kakera Labs (pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo `</>`). Incluye **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — hoja de referencia lista, actualmente en modo placeholder hasta generar sus sprites PNG.
-- **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — hoja de referencia lista, placeholder hasta generar sprites PNG.
+- **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
+- **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — hoja de referencia y fragmentos listos (`6/6`), sprites en progreso (`4/12`, placeholder hasta completar las 12 poses).
 - **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — hoja de referencia lista, placeholder hasta generar sprites PNG.
 - **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, sprites en progreso.
 - **`toto`**: Gato naranja atigrado y blanco (apoyo moral, fan del mate y supervisor general) — hoja de referencia lista, placeholder hasta generar sprites PNG.
@@ -95,7 +95,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.7.vsix
+code --install-extension kakera-pet-0.2.8.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
