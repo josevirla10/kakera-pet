@@ -50,6 +50,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
 
   public resolveWebviewView(webviewView: vscode.WebviewView): void {
     this.view = webviewView;
+    webviewView.title = this.character.manifest.name;
     webviewView.webview.options = {
       enableScripts: true,
       localResourceRoots: [vscode.Uri.joinPath(this.extensionUri, 'media')]
@@ -94,6 +95,9 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
 
   public updateCharacter(character: LoadedCharacter): void {
     this.character = character;
+    if (this.view) {
+      this.view.title = character.manifest.name;
+    }
     this.pushInit();
   }
 

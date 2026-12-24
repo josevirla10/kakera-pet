@@ -999,7 +999,8 @@
     } else {
       appEl.removeAttribute('data-hint');
     }
-    stageEl.setAttribute('aria-label', ui.stageAriaLabel);
+    const charName = (character && character.name) || 'Kakera';
+    stageEl.setAttribute('aria-label', String(ui.stageAriaLabel).replace(/Kakera/g, charName));
     renderCharacter(state);
     if (shardsEnabled) {
       renderShards(state);
