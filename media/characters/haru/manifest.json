@@ -4,7 +4,7 @@
   "studio": "Kakera Labs",
   "version": "1.0.0",
   "description": "Artista y Creadora: cabello rosa con dos moños, hebilla estrella amarilla, auriculares con estrella y paleta violeta/rosa.",
-  "renderMode": "placeholder",
+  "renderMode": "sprites",
   "placeholderVariant": "haru",
   "palette": {
     "hair": "#EC4899",

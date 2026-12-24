@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-24 09:17` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` (`origin/main` en `a1ed3b4`) · Instalada: `kakeralabs.kakera-pet@0.2.8`
+Última actualización: `2026-12-24 16:56` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.9`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -25,7 +25,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - [x] **Fase 2**: Extensión compilando y funcionando en Extension Host (`F5`), servidor HTTP `127.0.0.1`, bus multi-ventana (hub + SSE follower), máquina de estados completa, frases rioplatenses, clic, `Kakera Pet: Simular evento` (incluye recorrido demo), `Kakera Pet: Cambiar personaje`, `Kakera Pet: Reiniciar estado`.
 - [x] **Fase 3**: Bridge `SessionStart` (`src/server/sessionStartBridge.ts`), `hookConfig.ts`, `settingsMerger.ts` (backup + merge/unmerge idempotente en Windows/Linux), comandos `Kakera Pet: Instalar hooks` y `Kakera Pet: Quitar hooks`. Verificado contra un `settings.json` temporal (`PHASE3_VERIFY_OK`, nunca se tocó el real).
 - [x] **Fase 4 (`kakera-dev` completa)**: `kakera-dev` tiene las **12/12 poses PNG únicas** + 3 fragmentos y 3 variantes (`happy`, `error`, `alert`), todos con alfa real y `green_leak=0`. *(Opcional: generar las 12 poses de `kakera` original turquesa).*
-- [x] **Fase 5**: Tests unitarios (`node:test`, 26/26 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`) **con personalidad y frases propias para los 6 personajes**, toggle de cristales (`kakeraPet.showShards`), título dinámico del panel (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **Toto** agregado (placeholder felino), **`aoi` completa (12/12 + 6/6)**, `haru` avanzada (`4/12 + 6/6`), y paquete **`kakera-pet-0.2.8.vsix`** listo/instalado en VS Code y pusheado a GitHub privado.
+- [x] **Fase 5**: Tests unitarios (`node:test`, 26/26 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`) **con personalidad y frases propias para los 6 personajes**, toggle de cristales (`kakeraPet.showShards`), título dinámico del panel (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **Toto** agregado (placeholder felino), **`aoi` completa (12/12 + 6/6)**, **`haru` completa (12/12 + 6/6)**, `sora` avanzada (`3/12 + 6/6`), y paquete **`kakera-pet-0.2.9.vsix`** instalado en VS Code y pusheado a GitHub privado.
 
 ## Inventario de personajes (`media/characters/`)
 
@@ -37,19 +37,19 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - **Fragmentos PNG listos** (`192x192`, `green_leak=0`):
   `shard-large.png`, `shard-medium.png`, `shard-small.png`, `shard-happy.png`, `shard-error.png`, `shard-alert.png`.
 
-### Nuevos personajes de Kakera Labs (chroma `#00FF00` · cuota Nano Banana reinicia aprox. `2026-12-24 14:00 -03:00`)
+### Nuevos personajes de Kakera Labs (chroma `#00FF00` · cuota Nano Banana reinicia aprox. `2026-12-29 18:14 -03:00` — tope semanal `121h 19m`)
 - **`aoi`** — Ingeniera de Sistemas (`#0F172A`, `#3B82F6`, `#06B6D4`, `#E0E7FF`, `#94A3B8`) — **COMPLETA (`renderMode: "sprites"`)**
   - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\aoi_idle_1798072461873.jpg`.
-- **`haru`** — Artista & Creadora (`#7F77DD`, `#EC4899`, `#FBBF24`, `#FDE68A`, `#F5F3FF`)
-  - **Poses PNG listas (4/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`.
+- **`haru`** — Artista & Creadora (`#7F77DD`, `#EC4899`, `#FBBF24`, `#FDE68A`, `#F5F3FF`) — **COMPLETA (`renderMode: "sprites"`)**
+  - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
-  - **Faltan (8)**: `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\haru_idle_v2_1798072516530.jpg`.
 - **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) *(Nota: revisar referencia Evangelion/Asuka y parche `02` si algún día se publica en público).*
-  - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
-  - **Faltan**: 11 poses + 3 fragmentos.
+  - **Poses PNG listas (3/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `reading`.
+  - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
+  - **Faltan (9)**: `coding`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\sora_idle_1798072471654.jpg`.
 - **`rin`** — Analista de Datos (`#2A1D3F`, `#6A3FC9`, `#B388FF`, `#E9D8FF`, `#FFFFFF`)
   - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
@@ -88,5 +88,5 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. Después de las **`14:00 -03:00` (2026-12-24)** (reset de Nano Banana): completar las **8 poses faltantes de `haru`** (`terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Pedir **1 sola pasada sin reintentos de pulido** por subagente para rendir mejor la cuota. Luego continuar con **`sora`**, **`rin`** (cada una ya tiene `idle.png` listo!) y **`toto`** (12 poses felinas sobre `#00FF00`).
+2. Después de las **`18:14 -03:00` (2026-12-29)** (reset semanal de Nano Banana): completar las **9 poses faltantes de `sora`** (`coding`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`rin`** (`idle.png` lista, faltan 11 poses + cristales) y **`toto`** (12 poses felinas + cristales sobre `#00FF00`). Pedir **1 sola pasada sin reintentos de pulido** por subagente para rendir mejor la cuota.
 3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando se completen los sprites.
