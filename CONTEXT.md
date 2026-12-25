@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-24 16:56` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.9`
+Última actualización: `2026-12-25 00:10` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` (`origin/main` en `b4ce2a8`) · Instalada: `kakeralabs.kakera-pet@0.2.9`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -88,5 +88,10 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. Después de las **`18:14 -03:00` (2026-12-29)** (reset semanal de Nano Banana): completar las **9 poses faltantes de `sora`** (`coding`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`. Luego continuar con **`rin`** (`idle.png` lista, faltan 11 poses + cristales) y **`toto`** (12 poses felinas + cristales sobre `#00FF00`). Pedir **1 sola pasada sin reintentos de pulido** por subagente para rendir mejor la cuota.
+2. Después de las **`18:14 -03:00` (2026-12-29)** (reset semanal de Nano Banana — confirmado que en **`Google AI Pro · Trial`** el subagente no cae a los 500 créditos de IA, así que se espera el reset de Nano Banana en lugar de generar manual en `gemini.google.com`):
+   - **Prioridad 1 — `sora`**: completar las **9 poses faltantes** (`coding`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`.
+   - **Prioridad 2 — `toto`**: generar las **12 poses felinas** + hoja de cristales (`make_shard_variants.py`) sobre `#00FF00` y activar `renderMode: "sprites"`. *(Nota: en el prompt de `idle` usar sin mate o guardar versión con mate aparte si el usuario la quiere).*
+   - **Prioridad 3 — `rin`**: `idle.png` ya lista; faltan 11 poses + cristales.
+   - Pedir **1 sola pasada sin reintentos de pulido** por subagente para rendir mejor la cuota.
 3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando se completen los sprites.
+4. `raw_sprites/` está creado localmente e ignorado en `.gitignore` y `.vscodeignore`.
