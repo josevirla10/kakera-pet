@@ -46,10 +46,10 @@ test('unknown locale falls back cleanly to es', () => {
   assert.equal(fallback.code, 'es');
 });
 
-test('all 6 characters have custom voices in both es and en with neutral Spanish', () => {
+test('all 9 characters have custom voices in both es and en with neutral Spanish', () => {
   const es = loadLocale(process.cwd(), 'es');
   const en = loadLocale(process.cwd(), 'en');
-  const ids = ['kakera', 'aoi', 'haru', 'sora', 'rin', 'toto'];
+  const ids = ['kakera', 'aoi', 'haru', 'sora', 'rin', 'toto', 'lune', 'kira', 'hashi'];
 
   for (const id of ids) {
     const esChar = resolveCharacterLocale(es, id);
@@ -64,10 +64,12 @@ test('all 6 characters have custom voices in both es and en with neutral Spanish
   const unknown = resolveCharacterLocale(es, 'custom-new');
   assert.deepEqual(unknown.phrases.idle, es.phrases.idle);
 
-  // Género masculino en etiquetas para Toto y sin referencias al mate
+  // Género en etiquetas por personaje y sin referencias al mate en Toto
   const totoEs = resolveCharacterLocale(es, 'toto');
-  const totoEn = resolveCharacterLocale(en, 'toto');
   assert.equal(totoEs.labels.happy, 'Contento');
+  assert.equal(resolveCharacterLocale(es, 'hashi').labels.happy, 'Contento');
+  assert.equal(resolveCharacterLocale(es, 'lune').labels.happy, 'Contenta');
+  assert.equal(resolveCharacterLocale(es, 'kira').labels.happy, 'Contenta');
   assert.equal(resolveCharacterLocale(es, 'kakera').labels.happy, 'Contenta');
   assert.equal(/\bmate\b/i.test(JSON.stringify(es.characters.toto)), false);
   assert.equal(/\bmate\b/i.test(JSON.stringify(en.characters.toto)), false);

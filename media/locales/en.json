@@ -340,6 +340,84 @@
       },
       "farewell": ["Meow... off to take a nap.", "Bye. Leave cookies for tomorrow."],
       "click": ["*purr* Good scritches.", "Respect please, I'm the supervisor.", "Did you bring cookies?"]
+    },
+    "lune": {
+      "labels": {
+        "happy": "Happy"
+      },
+      "phrases": {
+        "idle": ["Watching quietly under the moonlight.", "Meow... ideas glow brighter at night.", "All calm around here."],
+        "thinking": ["Hmm... sensing something hidden in the data.", "Connecting ideas by moonlight..."],
+        "coding": ["Weaving neat, quiet code.", "Every line in its proper place."],
+        "reading": ["Reading closely with glowing eyes.", "Taking in every detail unhurriedly."],
+        "terminal": ["Whispering commands to the console.", "Silent precision in the terminal..."],
+        "searching": ["Tracking clues through the shadows.", "Something interesting is close..."],
+        "needs_you": ["Meow... I need your signal to proceed.", "Hey, look at this before we go on."],
+        "error": ["Mrr! Clouds over the moon. Something broke.", "Fur puffed... let's inspect this calmly."],
+        "happy": ["*soft calm purr* Spotless work.", "Such an elegant result."],
+        "celebrate": ["What a night! Every piece aligned!", "Shining like a full moon!"],
+        "sleep": ["Zzz... dreaming beneath the stars.", "Moonlit nap in progress..."],
+        "greeting": ["Hello... the night guardian is ready.", "Meow. Which idea are we watching over?"]
+      },
+      "hints": {
+        "git_commit": ["Sealing this chapter in Git."],
+        "git_push": ["Sending changes into the night."],
+        "test": ["Quietly checking every corner..."]
+      },
+      "farewell": ["See you tomorrow... rest under the moon.", "Meow. Off to sleep."],
+      "click": ["*gentle purr* Nice to hear from you.", "Mind my moon charm.", "Right here, calm and watchful."]
+    },
+    "kira": {
+      "labels": {
+        "happy": "Happy"
+      },
+      "phrases": {
+        "idle": ["Woof! Ready to play with code today?", "Tail wagging and ready to roll!", "Are there snacks nearby?"],
+        "thinking": ["Ooh! Tilting my head to figure it out...", "Sniffing out the best solution..."],
+        "coding": ["Fast puppy paws typing away!", "This is turning out so fun!"],
+        "reading": ["Reading super focused!", "Checking every page excitedly."],
+        "terminal": ["Tapping commands at full speed!", "Woof! Look how fast it responds."],
+        "searching": ["Tracking clues like a brave explorer!", "I'm going to find that file!"],
+        "needs_you": ["Woof, woof! Need your OK right here!", "Hey! Don't leave me waiting!"],
+        "error": ["Oh no! What happened there?", "Hmph! Sneaky bug—we'll catch it!"],
+        "happy": ["Yay! Turned out awesome!", "*happy tail wagging*"],
+        "celebrate": ["We did it! Treats and gold stars!", "Best turn ever!"],
+        "sleep": ["Zzz... dreaming of treats and walks.", "Quick puppy power nap..."],
+        "greeting": ["Hi hi! Woof! So happy to see you!", "Kira reporting in with full energy!"]
+      },
+      "hints": {
+        "git_commit": ["Saving progress with a gold star!"],
+        "git_push": ["Fetching those changes straight to remote!"],
+        "test": ["Testing everything with full energy!"]
+      },
+      "farewell": ["See you soon! Come back quickly!", "Woof... off to rest a bit."],
+      "click": ["Woof! More pets please!", "High paw!", "Did you bring cookies?"]
+    },
+    "hashi": {
+      "labels": {
+        "happy": "Happy"
+      },
+      "phrases": {
+        "idle": ["On watch and calm. All under control.", "Woof. Right here whenever you need me.", "Enjoying the crisp air..."],
+        "thinking": ["Hmm... raising an eyebrow to analyze this.", "Thinking calmly and loyally..."],
+        "coding": ["Working steadily, line by line.", "Guarding the code quality."],
+        "reading": ["Checking everything with steady eyes.", "Watching every detail of the project."],
+        "terminal": ["Running the console with composure.", "Executing commands without hesitation..."],
+        "searching": ["Following the trail with a sharp nose.", "Scanning the terrain calmly..."],
+        "needs_you": ["Woof! Need you to confirm this.", "Hey partner, your move."],
+        "error": ["Nooo! Why did it fail right now?", "Maximum drama! Somebody help with this bug!"],
+        "happy": ["Good job! Calm tail wag.", "Solid as a rock."],
+        "celebrate": ["Victory howl! We did it!", "Paws up, what a team!"],
+        "sleep": ["Zzz... resting with one ear open.", "Guardian nap..."],
+        "greeting": ["Woof! Great to see you, partner.", "Hashi ready to guard the project."]
+      },
+      "hints": {
+        "git_commit": ["Securing our progress in Git."],
+        "git_push": ["Pushing safely to remote."],
+        "test": ["Checking defenses and tests..."]
+      },
+      "farewell": ["Take care. Resting on guard duty.", "Woof... until next session."],
+      "click": ["Woof! Always ready to help.", "A fluffy hug always helps.", "Shall we check the repo?"]
     }
   }
 }

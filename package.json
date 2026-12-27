@@ -2,7 +2,7 @@
   "name": "kakera-pet",
   "displayName": "Kakera Pet for Claude Code",
   "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "publisher": "kakeralabs",
   "icon": "media/icons/kakera-logo.png",
   "repository": {
@@ -104,7 +104,10 @@
             "haru",
             "sora",
             "rin",
-            "toto"
+            "toto",
+            "lune",
+            "kira",
+            "hashi"
           ],
           "enumDescriptions": [
             "Kakera: asistente virtual principal de Kakera Labs (12 poses PNG reales).",
@@ -112,7 +115,10 @@
             "Haru: artista y creadora — cabello rosa con moños y estrellas (12 poses PNG reales).",
             "Sora: operadora de proyectos — coletas naranja rojizo y chaqueta roja (12 poses PNG reales).",
             "Rin: analista de datos — cabello violeta/lila con moños lo-fi (12 poses PNG reales).",
-            "Toto: gato naranja atigrado y blanco — supervisor general y apoyo moral (12 poses PNG reales)."
+            "Toto: gato naranja atigrado y blanco — supervisor general y apoyo moral (12 poses PNG reales).",
+            "Lune: gata negra esponjosa — guardiana nocturna con dije de luna (12 poses PNG reales).",
+            "Kira: perrita Shiba Inu / Corgi dorada y crema — alegre y enérgica (12 poses PNG reales).",
+            "Hashi: perro Husky / Akita gris azulado y blanco — leal y algo dramático (12 poses PNG reales)."
           ],
           "description": "ID del personaje a cargar desde media/characters/<id>/manifest.json."
         },

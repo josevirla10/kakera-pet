@@ -54,6 +54,9 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 - **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
 - **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos violeta/lila separados (`192×192`).
 - **`toto`**: Gato naranja atigrado y blanco (apoyo moral, experto en siestas y supervisor general) — **12 poses PNG felinas transparentes únicas** (`512×512`) y fragmentos ámbar separados (`192×192`).
+- **`lune`**: Gata negra esponjosa (guardiana nocturna de ideas, ojos celeste plateado y dije de media luna) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos lunares separados (`192×192`).
+- **`kira`**: Perrita Shiba Inu / Corgi dorada y crema (alegre, enérgica, pañuelo coral y estrella dorada) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos coral/oro separados (`192×192`).
+- **`hashi`**: Perro Husky / Akita gris azulado y blanco (leal, sereno y algo dramático, pañuelo azul cobalto) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos cobalto/hielo separados (`192×192`).
 
 Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
 
@@ -62,7 +65,7 @@ Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/`
 - **`es`** *(por defecto)*: español latino neutro.
 - **`en`**: inglés.
 
-Cada uno de los 6 personajes (`kakera`, `aoi`, `haru`, `sora`, `rin`, `toto`) tiene **su propia voz y frases** dentro de `characters.<id>` en cada archivo de idioma (con fallback automático a las frases generales si falta alguna).
+Cada uno de los 9 personajes (`kakera`, `aoi`, `haru`, `sora`, `rin`, `toto`, `lune`, `kira`, `hashi`) tiene **su propia voz, etiquetas de género y frases** dentro de `characters.<id>` en cada archivo de idioma (con fallback automático a las frases generales si falta alguna).
 
 Para agregar un idioma nuevo sin tocar código: copia `media/locales/en.json` a `media/locales/<codigo>.json` (por ejemplo `pt.json`), traduce los textos y el comando **`Kakera Pet: Cambiar idioma`** lo detectará automáticamente.
 
@@ -85,7 +88,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 | Setting | Default | Descripción |
 |---|---|---|
 | `kakeraPet.port` | `47831` | Puerto local en `127.0.0.1` |
-| `kakeraPet.character` | `"kakera"` | Personaje activo (`kakera`, `aoi`, `haru`, `sora`, `rin`, `toto`) |
+| `kakeraPet.character` | `"kakera"` | Personaje activo (`kakera`, `aoi`, `haru`, `sora`, `rin`, `toto`, `lune`, `kira`, `hashi`) |
 | `kakeraPet.language` | `"es"` | Idioma (`es`, `en` o cualquier archivo en `media/locales/`) |
 | `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
 | `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
@@ -96,7 +99,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.3.1.vsix
+code --install-extension kakera-pet-0.4.0.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

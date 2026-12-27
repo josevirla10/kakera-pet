@@ -145,6 +145,126 @@ CHARACTERS: dict[str, dict] = {
             "green gaps between all 3 shards so they can be split cleanly, zero touching, zero glow bleed, no text/shadow."
         ),
     },
+    "lune": {
+        "refs": [
+            ROOT / "media/characters/lune/reference-sheet.png",
+        ],
+        "lock": (
+            "Generate ONE single full-body cute anime/cartoon game sprite for the black female cat mascot 'Lune' matching "
+            "the EXACT design, fur shape, colors, line weight, and cel-shading style of the attached reference.\n"
+            "Character design lock (do NOT change anything): sleek yet fluffy jet-black/midnight-charcoal domestic cat "
+            "(#1E1E2B with cool indigo-slate highlights #3F4766), tiny soft inner-ear tufts, large luminous pale silver-blue "
+            "eyes (#9BD8FF), cute pink nose, thin indigo velvet collar with a small silver-gold crescent moon charm, fluffy black tail. "
+            "Clean crisp dark outlines. Zero neon green anywhere on her."
+        ),
+        "bg": (
+            "CRITICAL background & constraints: solid flat pure chroma-key GREEN (#00FF00), completely uniform, "
+            "NO gradient, NO ground shadow, NO vignette, NO floating crystal shards, NO text, NO labels, NO Zzz, "
+            "NO speech bubbles, NO exclamation marks, NO border. Vertical 9:16 composition with generous green "
+            "margin around the entire cat (do not crop ears, tail, paws, or whiskers)."
+        ),
+        "poses": {
+            "idle": "Graceful upright sitting cat pose facing forward, calm serene elegant gentle smile, front paws neatly side by side, fluffy black tail curled nicely to one side.",
+            "thinking": "Sitting upright facing forward, curious tilted head, one fluffy black paw resting thoughtfully under her chin, luminous eyes glancing slightly upward/sideways.",
+            "coding": "Sitting upright facing slightly forward, calmly focused expression, both front paws raised gently typing in mid-air as if on an invisible keyboard (NO keyboard or laptop).",
+            "reading": "Lying sphinx-style looking attentively down at a simple open indigo-violet hardcover book resting in front of her paws (NO legible text on pages).",
+            "terminal": "Sitting upright wearing a tiny dark-indigo headset/beret or neat focused pose, confident serene gaze, both front paws raised tapping invisible controls in front of her (NO screen or terminal window).",
+            "searching": "Sitting/leaning slightly forward facing front-right, wide curious luminous silver-blue eyes scanning ahead, ears perked up, alert whiskers (NO magnifying glass or question marks).",
+            "needs_you": "Sitting upright facing forward, expressive open mouth meowing softly for attention, one front paw raised high waving (showing cute pink paw pads, NO exclamation marks).",
+            "error": "Puffed-up startled flustered black cat fur, slightly arched posture, wide annoyed/surprised eyes, flattened ears, tiny open startled hiss/mew mouth, bristled tail.",
+            "happy": "Sitting upright purring contentedly, gently closed curved smiling eyes (^ ^), soft serene smile, light rosy blush.",
+            "celebrate": "Joyfully standing/hopping on hind legs with both front paws raised high cheering, sparkling bright silver-blue eyes, big happy open smile (NO confetti).",
+            "sleep": "Curled up tightly in a cozy black sleeping loaf ball facing slightly sideways, eyes peacefully closed, fluffy tail wrapped around her body (NO floating Zzz).",
+            "greeting": "Sitting upright facing forward with a warm graceful welcome expression, one front paw raised waving hello showing cute pink paw pads.",
+        },
+        "shards": (
+            "Same anime cel-shaded style with clean dark-indigo outlines (#1E1E2B). Horizontal 16:9 sprite sheet "
+            "containing EXACTLY 3 SEPARATE floating faceted moonlight silver-blue (#9BD8FF), indigo (#3F4766), and soft gold-glint (#FDE68A) "
+            "crystal shards arranged left to right in a single row: 1) left LARGE elongated diamond prism, 2) center MEDIUM "
+            "angled shard, 3) right SMALL compact fragment. Solid flat pure #00FF00 green background, WIDE empty green gaps "
+            "between all 3 shards so they can be split cleanly, zero touching, zero glow bleed, no text/shadow."
+        ),
+    },
+    "kira": {
+        "refs": [
+            ROOT / "media/characters/kira/reference-sheet.png",
+        ],
+        "lock": (
+            "Generate ONE single full-body cute anime/cartoon game sprite for the female Shiba Inu / Corgi puppy mascot 'Kira' matching "
+            "the EXACT design, fur markings, colors, line weight, and cel-shading style of the attached reference.\n"
+            "Character design lock (do NOT change anything): adorable golden-apricot puppy (#E09A48) with fluffy cream-white cheeks, "
+            "muzzle, chest ruff, belly, eyebrows, and paws (#FFF4E4), big pointy ears with soft pink insides, warm sparkling dark-brown "
+            "eyes (#6B4226), cute black nose, fluffy curled tail, neat coral-red bandana collar (#F26A63) with a small golden star tag. "
+            "Clean dark brown anime outlines (#5A3A28). Zero neon green anywhere on her."
+        ),
+        "bg": (
+            "CRITICAL background & constraints: solid flat pure chroma-key GREEN (#00FF00), completely uniform, "
+            "NO gradient, NO ground shadow, NO vignette, NO floating crystal shards, NO text, NO labels, NO Zzz, "
+            "NO speech bubbles, NO exclamation marks, NO border. Vertical 9:16 composition with generous green "
+            "margin around the entire puppy (do not crop ears, curled tail, or paws)."
+        ),
+        "poses": {
+            "idle": "Cheerful upright sitting puppy pose facing forward, bright happy open smile with tiny pink tongue peeking out, front paws neatly side by side, fluffy curled tail visible.",
+            "thinking": "Sitting upright facing forward, adorable confused head tilt, one ear flopped slightly, curious wide eyes looking slightly up, one front paw raised thoughtfully near her chin.",
+            "coding": "Sitting upright facing slightly forward, bright enthusiastic focused grin, both front paws raised energetically typing in mid-air as if on an invisible keyboard (NO keyboard or laptop).",
+            "reading": "Lying happily sphinx-style looking attentively down at a simple open coral-and-cream hardcover book resting in front of her paws (NO legible text on pages).",
+            "terminal": "Sitting upright facing slightly forward, excited determined puppy expression, both front paws raised tapping invisible controls in front of her (NO screen or terminal window).",
+            "searching": "Sitting/leaning alertly forward facing front-right, bright wide curious eyes scanning ahead, pointy ears perked high, excited tail perked (NO magnifying glass or question marks).",
+            "needs_you": "Sitting upright facing forward, excited happy bark/woof mouth wide open calling attention, one front paw raised high waving (showing cute pink paw pads, NO exclamation marks).",
+            "error": "Flustered surprised grumpy puppy pose, ears pinned back slightly, wide startled brown eyes, knitted brows, tiny wavy worried frown, front paws slightly lifted in comical surprise.",
+            "happy": "Sitting upright wagging cheerfully, gently closed curved smiling eyes (^ ^), big delighted open smile, rosy cheeks.",
+            "celebrate": "Joyfully hopping up on hind legs with both front paws raised high cheering, huge sparkling happy eyes, delighted open grin, coral bandana fluttering slightly (NO confetti).",
+            "sleep": "Curled up tightly in a cozy golden sleeping ball facing slightly sideways, eyes peacefully closed, paws tucked under chin, fluffy tail curled close (NO floating Zzz).",
+            "greeting": "Sitting upright facing forward with her bright adorable puppy grin, one front paw raised waving hello showing cute pink paw pads.",
+        },
+        "shards": (
+            "Same anime cel-shaded style with clean dark-brown outlines (#5A3A28). Horizontal 16:9 sprite sheet "
+            "containing EXACTLY 3 SEPARATE floating faceted coral-red (#F26A63), warm golden-yellow (#FFD166), and soft cream (#FFF4E4) "
+            "crystal shards arranged left to right in a single row: 1) left LARGE elongated diamond prism, 2) center MEDIUM "
+            "angled shard, 3) right SMALL compact fragment. Solid flat pure #00FF00 green background, WIDE empty green gaps "
+            "between all 3 shards so they can be split cleanly, zero touching, zero glow bleed, no text/shadow."
+        ),
+    },
+    "hashi": {
+        "refs": [
+            ROOT / "media/characters/hashi/reference-sheet.png",
+        ],
+        "lock": (
+            "Generate ONE single full-body cute anime/cartoon game sprite for the male Siberian Husky / Akita dog mascot 'Hashi' matching "
+            "the EXACT design, fur markings, colors, line weight, and cel-shading style of the attached reference.\n"
+            "Character design lock (do NOT change anything): loyal fluffy blue-grey and white Husky/Akita dog — slate blue-grey back, "
+            "ears, mask markings, and fluffy curled plumed tail (#5B6F8A / #364156); fluffy snow-white face, chest ruff, belly, brows, "
+            "and paws (#F5F7FA); bright sky-blue/ice-blue eyes (#6EC6FF); dark charcoal nose; cozy cobalt-blue bandana scarf (#3B62C4) "
+            "with a tiny silver diamond/crystal clasp. Clean dark slate outlines (#252F3F). Zero neon green anywhere on him."
+        ),
+        "bg": (
+            "CRITICAL background & constraints: solid flat pure chroma-key GREEN (#00FF00), completely uniform, "
+            "NO gradient, NO ground shadow, NO vignette, NO floating crystal shards, NO text, NO labels, NO Zzz, "
+            "NO speech bubbles, NO exclamation marks, NO border. Vertical 9:16 composition with generous green "
+            "margin around the entire dog (do not crop ears, curled tail, or paws)."
+        ),
+        "poses": {
+            "idle": "Calm loyal upright sitting dog pose facing forward, gentle relaxed friendly smile, front paws neatly side by side, fluffy plumed tail curled nicely behind him.",
+            "thinking": "Sitting upright facing forward, expressive quizzical eyebrow tilt, head cocked curiously to one side, one front paw resting thoughtfully near his muzzle.",
+            "coding": "Sitting upright facing slightly forward, calm determined focused expression, both front paws raised steadily typing in mid-air as if on an invisible keyboard (NO keyboard or laptop).",
+            "reading": "Lying calmly sphinx-style looking attentively down at a simple open cobalt-blue hardcover book resting in front of his paws (NO legible text on pages).",
+            "terminal": "Sitting upright facing slightly forward, cool serious technician expression, both front paws raised tapping invisible controls in front of him (NO screen or terminal window).",
+            "searching": "Sitting/leaning alertly forward facing front-right, bright focused sky-blue eyes scanning ahead, ears perked upright (NO magnifying glass or question marks).",
+            "needs_you": "Sitting upright facing forward, earnest loyal open-mouth woof calling for attention, one front paw raised high waving (showing cute paw pads, NO exclamation marks).",
+            "error": "Hilariously dramatic panicked Husky pose, wide startled ice-blue eyes, furrowed worried eyebrows, jaw dropped in shocked comical dismay, front paws lifted slightly near his cheeks/head.",
+            "happy": "Sitting upright happily panting/smiling, gently closed curved smiling eyes (^ ^), warm goofy grin, soft blush.",
+            "celebrate": "Joyfully standing/hopping on hind legs with both front paws raised high cheering, big excited happy grin, sparkling sky-blue eyes, bandana fluttering slightly (NO confetti).",
+            "sleep": "Curled up peacefully in a cozy fluffy grey-and-white sleeping ball facing slightly sideways, eyes closed, paws tucked in, fluffy plumed tail wrapped around (NO floating Zzz).",
+            "greeting": "Sitting upright facing forward with a loyal warm welcoming grin, one front paw raised waving hello showing cute paw pads.",
+        },
+        "shards": (
+            "Same anime cel-shaded style with clean dark-slate outlines (#252F3F). Horizontal 16:9 sprite sheet "
+            "containing EXACTLY 3 SEPARATE floating faceted cobalt-blue (#3B62C4), ice-sky blue (#6EC6FF), and pale frost-white (#CBEAFF) "
+            "crystal shards arranged left to right in a single row: 1) left LARGE elongated diamond prism, 2) center MEDIUM "
+            "angled shard, 3) right SMALL compact fragment. Solid flat pure #00FF00 green background, WIDE empty green gaps "
+            "between all 3 shards so they can be split cleanly, zero touching, zero glow bleed, no text/shadow."
+        ),
+    },
 }
 
 
@@ -294,10 +414,10 @@ def find_existing_raw(out_dir: Path, pose: str) -> Path | None:
 
 def build_refs(char_id: str, pose: str) -> list[Path]:
     refs = [p for p in CHARACTERS[char_id]["refs"] if p.exists()]
-    if char_id == "toto" and pose != "idle":
-        raw_idle = find_existing_raw(ROOT / "raw_sprites/toto", "idle")
+    if char_id in ("toto", "lune", "kira", "hashi") and pose != "idle":
+        raw_idle = find_existing_raw(ROOT / "raw_sprites" / char_id, "idle")
         if raw_idle:
-            # Usar el idle aprobado de Toto como referencia principal para consistencia total
+            # Usar el idle aprobado de la mascota como referencia principal para consistencia total
             refs = [raw_idle, *refs]
     return refs
 
@@ -391,7 +511,7 @@ def main() -> None:
         if pose == "shards":
             prompt = cfg["shards"]
             aspect = "16:9"
-            refs = build_refs(args.character, pose) if args.character != "toto" else [cfg["refs"][0]]
+            refs = build_refs(args.character, pose) if args.character not in ("toto", "lune", "kira", "hashi") else [cfg["refs"][0]]
         else:
             prompt = f"{cfg['lock']}\n\nPose ({pose}): {cfg['poses'][pose]}\n\n{cfg['bg']}"
             aspect = "9:16"

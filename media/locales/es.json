@@ -343,6 +343,84 @@
       },
       "farewell": ["Miau... me voy a dormir la siesta.", "Hasta luego. Deja pepas para mañana."],
       "click": ["*ronroneo* Buen rascado.", "Más respeto, soy el supervisor.", "¿Trajiste alfajor?"]
+    },
+    "lune": {
+      "labels": {
+        "happy": "Contenta"
+      },
+      "phrases": {
+        "idle": ["Observando en silencio bajo la luna.", "Miau... las ideas brillan mejor de noche.", "Todo en calma por aquí."],
+        "thinking": ["Mmm... percibo algo oculto en los datos.", "Conectando ideas a la luz de la luna..."],
+        "coding": ["Tejiendo código elegante con calma.", "Cada línea en su sitio exacto."],
+        "reading": ["Leyendo con ojos atentos en la penumbra.", "Absorbiendo cada detalle sin prisa."],
+        "terminal": ["Susurrando comandos a la consola.", "Precisión silenciosa en la terminal..."],
+        "searching": ["Rastreando pistas entre las sombras.", "Algo interesante está por aparecer..."],
+        "needs_you": ["Miau... necesito tu señal para continuar.", "Oye, mira esto antes de seguir."],
+        "error": ["¡Mrr! Se nubló la luna. Algo falló.", "Pelo erizado... revisemos este error con calma."],
+        "happy": ["*ronroneo tranquilo* Quedó impecable.", "Qué resultado tan elegante."],
+        "celebrate": ["¡Qué gran noche! Todo encajó perfecto.", "¡Brilla como luna llena!"],
+        "sleep": ["Zzz... durmiendo bajo las estrellas.", "Siesta lunar en progreso..."],
+        "greeting": ["Buenas... la guardiana nocturna está lista.", "Miau. ¿Qué idea cuidamos hoy?"]
+      },
+      "hints": {
+        "git_commit": ["Sellando este capítulo en Git."],
+        "git_push": ["Enviando cambios hacia la noche."],
+        "test": ["Probando cada rincón en silencio..."]
+      },
+      "farewell": ["Hasta mañana... que descanses bajo la luna.", "Miau. Me retiro a dormir."],
+      "click": ["*ronroneo suave* Me gusta que me saludes.", "Cuidado con mi dije de luna.", "Aquí sigo, tranquila y atenta."]
+    },
+    "kira": {
+      "labels": {
+        "happy": "Contenta"
+      },
+      "phrases": {
+        "idle": ["¡Guau! ¿Jugamos con código hoy?", "¡Cola moviéndose y lista para empezar!", "¿Hay galletas cerca?"],
+        "thinking": ["¡Ooh! Ladeando la cabeza para pensarlo...", "Olfateando la mejor solución..."],
+        "coding": ["¡Patitas rápidas escribiendo código!", "¡Qué divertido está quedando esto!"],
+        "reading": ["¡Leyendo súper concentrada!", "Revisando cada página con emoción."],
+        "terminal": ["¡Apretando comandos a toda velocidad!", "¡Guau! Mira qué rápido responde."],
+        "searching": ["¡Buscando pistas como toda una exploradora!", "¡Voy a encontrar ese archivo!"],
+        "needs_you": ["¡Guau, guau! ¡Necesito tu permiso aquí!", "¡Oye! ¡No me dejes esperando!"],
+        "error": ["¡Ay no! ¿Qué pasó con eso?", "¡Hmf! Qué error tan travieso, ¡lo atrapamos!"],
+        "happy": ["¡Síí! ¡Quedó genial!", "¡Mueve la cola de felicidad!"],
+        "celebrate": ["¡Lo logramos! ¡Premio y estrellas!", "¡El mejor turno de todos!"],
+        "sleep": ["Zzz... soñando con galletas y paseos.", "Siestita rápida de cachorra..."],
+        "greeting": ["¡Hola, hola! ¡Guau! ¡Qué emoción verte!", "¡Kira reportándose con toda la energía!"]
+      },
+      "hints": {
+        "git_commit": ["¡Guardando el progreso con una estrella!"],
+        "git_push": ["¡Lanzando cambios como pelota al aire!"],
+        "test": ["¡Probando todo con mucha energía!"]
+      },
+      "farewell": ["¡Hasta pronto! ¡No te olvides de volver!", "Guau... me voy a descansar un rato."],
+      "click": ["¡Guau! ¡Más mimos por favor!", "¡Choca esa patita!", "¿Trajiste galletas?"]
+    },
+    "hashi": {
+      "labels": {
+        "happy": "Contento"
+      },
+      "phrases": {
+        "idle": ["En guardia y tranquilo. Todo bajo control.", "Guau. Aquí estoy cuando me necesites.", "Respirando aire fresco..."],
+        "thinking": ["Mmm... alzando la ceja para analizar esto.", "Pensando con calma y lealtad..."],
+        "coding": ["Trabajando firme, línea por línea.", "Protegiendo la calidad del código."],
+        "reading": ["Revisando todo con mirada serena.", "Cuidando cada detalle del proyecto."],
+        "terminal": ["Operando la consola con temple.", "Ejecutando instrucciones sin titubear..."],
+        "searching": ["Siguiendo el rastro con buen olfato.", "Escaneando el terreno con calma..."],
+        "needs_you": ["¡Guau! Necesito que confirmes esto.", "Oye, compañero, tu turno."],
+        "error": ["¡Nooo! ¿Por qué falló justo ahora?", "¡Drama máximo! ¡Que alguien me ayude con este bug!"],
+        "happy": ["¡Buen trabajo! Moviendo la cola tranquilo.", "Todo quedó sólido como roca."],
+        "celebrate": ["¡Aullido de victoria! ¡Lo logramos!", "¡Patas arriba, qué gran equipo!"],
+        "sleep": ["Zzz... descansando pero atento.", "Siesta de guardián..."],
+        "greeting": ["¡Guau! Qué bueno verte, compañero.", "Hashi listo para cuidar el proyecto."]
+      },
+      "hints": {
+        "git_commit": ["Asegurando el avance en Git."],
+        "git_push": ["Enviando el trabajo seguro al remoto."],
+        "test": ["Verificando defensas y pruebas..."]
+      },
+      "farewell": ["Cuídate mucho. Quedo de guardia descansando.", "Guau... hasta la próxima sesión."],
+      "click": ["¡Guau! Siempre listo para ayudar.", "Un buen abrazo peludo siempre suma.", "¿Salimos a revisar el repo?"]
     }
   }
 }

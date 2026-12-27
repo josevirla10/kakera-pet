@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-27 15:52` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.3.1`
+Última actualización: `2026-12-27 17:34` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.4.0`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -25,7 +25,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - [x] **Fase 2**: Extensión compilando y funcionando en Extension Host (`F5`), servidor HTTP `127.0.0.1`, bus multi-ventana (hub + SSE follower), máquina de estados completa, frases rioplatenses, clic, `Kakera Pet: Simular evento` (incluye recorrido demo), `Kakera Pet: Cambiar personaje`, `Kakera Pet: Reiniciar estado`.
 - [x] **Fase 3**: Bridge `SessionStart` (`src/server/sessionStartBridge.ts`), `hookConfig.ts`, `settingsMerger.ts` (backup + merge/unmerge idempotente en Windows/Linux), comandos `Kakera Pet: Instalar hooks` y `Kakera Pet: Quitar hooks`. Verificado contra un `settings.json` temporal (`PHASE3_VERIFY_OK`, nunca se tocó el real).
 - [x] **Fase 4 (`kakera-dev` completa)**: `kakera-dev` tiene las **12/12 poses PNG únicas** + 3 fragmentos y 3 variantes (`happy`, `error`, `alert`), todos con alfa real y `green_leak=0`. *(Opcional: generar las 12 poses de `kakera` original turquesa).*
-- [x] **Fase 5**: Tests unitarios (`node:test`, 26/26 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`) **con personalidad, etiquetas, verbos rotativos originales (64 ES + 64 EN estilo spinner verbs) y frases propias para los 6 personajes** (incluye género masculino `"Contento"` y cero menciones al mate para Toto), color dinámico de cristal `celebrate` y props FX desde la paleta de cada personaje, toggle de cristales (`kakeraPet.showShards`) y de verbos (`kakeraPet.showThinkingVerbs`), título dinámico del panel (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **6/6 personajes completos con sprites reales (`72/72` poses + `36/36` cristales)**, y paquete **`kakera-pet-0.3.0.vsix`** instalado en VS Code y pusheado a GitHub privado.
+- [x] **Fase 5**: Tests unitarios (`node:test`, 26/26 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`) **con personalidad, etiquetas de género, verbos rotativos originales (64 ES + 64 EN estilo spinner verbs) y frases propias para los 9 personajes** (`"Contento"` para Toto y Hashi; `"Contenta"` para las demás), color dinámico de cristal `celebrate` y props FX desde la paleta de cada personaje, lupa de Toto reposicionada al frente, toggle de cristales (`kakeraPet.showShards`) y de verbos (`kakeraPet.showThinkingVerbs`), título dinámico del panel (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **9/9 personajes completos con sprites reales (`108/108` poses + `54/54` cristales)**, y paquete **`kakera-pet-0.4.0.vsix`** instalado en VS Code y pusheado a GitHub privado.
 
 ## Inventario de personajes (`media/characters/`)
 
@@ -58,6 +58,15 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
   - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle` (sin mate), `thinking`, `coding`, `reading`, `terminal` (gorrita azul con logo Kakera Labs), `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
   - **Género masculino en `es.json`**: `characters.toto.labels.happy = "Contento"`.
+- **`lune`** — Gata negra esponjosa, guardiana nocturna (`#1E1E2B`, `#3F4766`, `#9BD8FF`, `#FDE68A`, `#F3A6C8`) — **COMPLETA (`renderMode: "sprites"`)**
+  - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)** + **6/6 cristales lunares**.
+  - **Género femenino en `es.json`**: `characters.lune.labels.happy = "Contenta"`.
+- **`kira`** — Perrita Shiba Inu / Corgi dorada y crema (`#E09A48`, `#FFF4E4`, `#F26A63`, `#FFD166`, `#5A3A28`) — **COMPLETA (`renderMode: "sprites"`)**
+  - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)** + **6/6 cristales coral/oro**.
+  - **Género femenino en `es.json`**: `characters.kira.labels.happy = "Contenta"`.
+- **`hashi`** — Perro Husky / Akita gris azulado y blanco (`#364156`, `#5B6F8A`, `#F5F7FA`, `#6EC6FF`, `#3B62C4`) — **COMPLETO (`renderMode: "sprites"`)**
+  - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)** + **6/6 cristales cobalto/hielo**.
+  - **Género masculino en `es.json`**: `characters.hashi.labels.happy = "Contento"`.
 
 ## Archivos clave
 - `package.json` — comandos, config (`kakeraPet.character` default: `"kakera-dev"`), `main: "./dist/extension.js"`.
@@ -87,5 +96,5 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. **Arte 100% completo (`6/6` personajes = `72/72` poses + `36/36` cristales).** Recordar borrar `.env.local` cuando ya no se necesite `tools/generate_abacus.py`.
+2. **Arte 100% completo (`9/9` personajes = `108/108` poses + `54/54` cristales).** Recordar borrar `.env.local` cuando ya no se necesite `tools/generate_abacus.py`.
 3. `raw_sprites/`, `.env`, `.env.*` y `__pycache__/` están ignorados en `.gitignore` y `.vscodeignore`.
