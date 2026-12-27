@@ -63,4 +63,8 @@ test('all 6 characters have custom voices in both es and en with neutral Spanish
   // Fallback para personaje sin override
   const unknown = resolveCharacterLocale(es, 'custom-new');
   assert.deepEqual(unknown.phrases.idle, es.phrases.idle);
+
+  // Género masculino en etiquetas para Toto
+  assert.equal(resolveCharacterLocale(es, 'toto').labels.happy, 'Contento');
+  assert.equal(resolveCharacterLocale(es, 'kakera').labels.happy, 'Contenta');
 });

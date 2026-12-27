@@ -4,3 +4,5 @@ dist/
 .vscode-test/
 *.log
 raw_sprites/
+.env
+.env.*

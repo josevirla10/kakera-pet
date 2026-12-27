@@ -51,9 +51,9 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 - **`kakera`** *(por defecto)*: asistente virtual principal de Kakera Labs (pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo `</>`). Incluye **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
 - **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
 - **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — hoja de referencia y fragmentos listos (`6/6`), sprites en progreso (`3/12`, placeholder hasta completar las 12 poses).
-- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, sprites en progreso.
-- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, fan del mate y supervisor general) — hoja de referencia lista, placeholder hasta generar sprites PNG.
+- **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
+- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, sprites en progreso (`1/12`).
+- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, fan del mate y supervisor general) — **12 poses PNG felinas transparentes únicas** (`512×512`) y fragmentos ámbar separados (`192×192`).
 
 Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
 
@@ -95,7 +95,7 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.9.vsix
+code --install-extension kakera-pet-0.2.10.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

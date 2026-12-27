@@ -12,6 +12,7 @@ export interface LocaleUiStrings {
 }
 
 export interface CharacterLocaleOverrides {
+  labels?: Partial<Record<PetState, string>>;
   phrases?: Partial<Record<PetState, readonly string[]>>;
   hints?: Partial<Record<ActivityHint, readonly string[]>>;
   farewell?: readonly string[];
@@ -95,6 +96,7 @@ export function resolveCharacterLocale(pack: LocalePack, characterId: string): L
   }
   return {
     ...pack,
+    labels: { ...pack.labels, ...(overrides.labels ?? {}) },
     phrases: { ...pack.phrases, ...(overrides.phrases ?? {}) },
     hints: { ...pack.hints, ...(overrides.hints ?? {}) },
     farewell: Array.isArray(overrides.farewell) && overrides.farewell.length > 0 ? overrides.farewell : pack.farewell,

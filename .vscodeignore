@@ -12,3 +12,5 @@ tsconfig.json
 *.vsix
 .gitignore
 raw_sprites/
+.env
+.env.*

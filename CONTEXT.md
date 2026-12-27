@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-25 00:10` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` (`origin/main` en `b4ce2a8`) · Instalada: `kakeralabs.kakera-pet@0.2.9`
+Última actualización: `2026-12-27 13:57` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.2.10`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -25,7 +25,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - [x] **Fase 2**: Extensión compilando y funcionando en Extension Host (`F5`), servidor HTTP `127.0.0.1`, bus multi-ventana (hub + SSE follower), máquina de estados completa, frases rioplatenses, clic, `Kakera Pet: Simular evento` (incluye recorrido demo), `Kakera Pet: Cambiar personaje`, `Kakera Pet: Reiniciar estado`.
 - [x] **Fase 3**: Bridge `SessionStart` (`src/server/sessionStartBridge.ts`), `hookConfig.ts`, `settingsMerger.ts` (backup + merge/unmerge idempotente en Windows/Linux), comandos `Kakera Pet: Instalar hooks` y `Kakera Pet: Quitar hooks`. Verificado contra un `settings.json` temporal (`PHASE3_VERIFY_OK`, nunca se tocó el real).
 - [x] **Fase 4 (`kakera-dev` completa)**: `kakera-dev` tiene las **12/12 poses PNG únicas** + 3 fragmentos y 3 variantes (`happy`, `error`, `alert`), todos con alfa real y `green_leak=0`. *(Opcional: generar las 12 poses de `kakera` original turquesa).*
-- [x] **Fase 5**: Tests unitarios (`node:test`, 26/26 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`) **con personalidad y frases propias para los 6 personajes**, toggle de cristales (`kakeraPet.showShards`), título dinámico del panel (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **Toto** agregado (placeholder felino), **`aoi` completa (12/12 + 6/6)**, **`haru` completa (12/12 + 6/6)**, `sora` avanzada (`3/12 + 6/6`), y paquete **`kakera-pet-0.2.9.vsix`** instalado en VS Code y pusheado a GitHub privado.
+- [x] **Fase 5**: Tests unitarios (`node:test`, 26/26 OK), `README.md`, `LICENSE`, logo `media/icons/kakera-logo.png`, i18n (`es` latino neutro + `en`) **con personalidad, etiquetas y frases propias para los 6 personajes** (incluye género masculino `"Contento"` para Toto), toggle de cristales (`kakeraPet.showShards`), título dinámico del panel (`webviewView.title`), detección segura en memoria de `git`/`test`/`build`/`install`/`docker` + `NotebookEdit` + 6 hooks extra, íconos FX animados para todos, 36 opciones en `Simular evento`, **5/6 personajes completos con sprites reales (`kakera`, `aoi`, `haru`, `sora`, `toto`)**, y paquete **`kakera-pet-0.2.10.vsix`** instalado en VS Code y pusheado a GitHub privado.
 
 ## Inventario de personajes (`media/characters/`)
 
@@ -46,19 +46,18 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
   - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\haru_idle_v2_1798072516530.jpg`.
-- **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) *(Nota: revisar referencia Evangelion/Asuka y parche `02` si algún día se publica en público).*
-  - **Poses PNG listas (3/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `reading`.
+- **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) — **COMPLETA (`renderMode: "sprites"`)** *(Nota: revisar referencia Evangelion/Asuka y parche `02` si algún día se publica en público).*
+  - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
-  - **Faltan (9)**: `coding`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\sora_idle_1798072471654.jpg`.
 - **`rin`** — Analista de Datos (`#2A1D3F`, `#6A3FC9`, `#B388FF`, `#E9D8FF`, `#FFFFFF`)
   - **Poses PNG listas (1/12, `green_leak=0`)**: `idle`.
-  - **Faltan**: 11 poses + 3 fragmentos.
+  - **Faltan**: 11 poses + 3 fragmentos (`python tools/generate_abacus.py --character rin --model gemini-nano-banana-3`).
   - **Base cruda**: `C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\rin_idle_sprite_1798072466503.jpg`.
-- **`toto`** — Gato naranja atigrado y blanco, apoyo moral y supervisor general (`#D6843A`, `#F7E9DC`, `#D4A14E`, `#E6A19B`, `#5B3A2E`)
-  - **Referencia**: `media/characters/toto/reference-sheet.png` (`1536x1024`, chroma `#00FF00`).
-  - **Poses PNG listas**: `0/12` (placeholder SVG felino activo).
-  - **Plan de poses felinas**: `idle` (sentado digno / mate), `thinking` (sospechoso oreja ladeada), `coding` (patitas tecleando), `reading` (echado atento), `terminal` (modo técnico con gorra/llave o patitas), `searching` (curioso rastreando), `needs_you` (patita arriba maullando), `error` (erizado enojado), `happy` (ronroneando `^ ^`), `celebrate` (patitas arriba festejando), `sleep` (hecho bolita dormido), `greeting` (levantando la patita saludando). *(Revisar detalle de bufanda Boca si se publica en marketplace público).*
+- **`toto`** — Gato naranja atigrado y blanco, apoyo moral y supervisor general (`#D6843A`, `#F7E9DC`, `#D4A14E`, `#E6A19B`, `#5B3A2E`) — **COMPLETO (`renderMode: "sprites"`)**
+  - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle` (sin mate), `thinking`, `coding`, `reading`, `terminal` (gorrita azul con logo Kakera Labs), `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
+  - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
+  - **Género masculino en `es.json`**: `characters.toto.labels.happy = "Contento"`.
 
 ## Archivos clave
 - `package.json` — comandos, config (`kakeraPet.character` default: `"kakera-dev"`), `main: "./dist/extension.js"`.
@@ -88,10 +87,5 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 
 ## Próximo paso sugerido al retomar
 1. Ejecutar **`Kakera Pet: Instalar hooks`** una vez (idempotente, con backup) para sumar los 6 hooks nuevos (`Elicitation`, `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop`, `TaskCompleted`) a `~/.claude/settings.json` y probar en vivo con Claude Code.
-2. Después de las **`18:14 -03:00` (2026-12-29)** (reset semanal de Nano Banana — confirmado que en **`Google AI Pro · Trial`** el subagente no cae a los 500 créditos de IA, así que se espera el reset de Nano Banana en lugar de generar manual en `gemini.google.com`):
-   - **Prioridad 1 — `sora`**: completar las **9 poses faltantes** (`coding`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`) y activar `renderMode: "sprites"`.
-   - **Prioridad 2 — `toto`**: generar las **12 poses felinas** + hoja de cristales (`make_shard_variants.py`) sobre `#00FF00` y activar `renderMode: "sprites"`. *(Nota: en el prompt de `idle` usar sin mate o guardar versión con mate aparte si el usuario la quiere).*
-   - **Prioridad 3 — `rin`**: `idle.png` ya lista; faltan 11 poses + cristales.
-   - Pedir **1 sola pasada sin reintentos de pulido** por subagente para rendir mejor la cuota.
-3. Re-empaquetar el `.vsix`, instalar y hacer push a `origin/main` cuando se completen los sprites.
-4. `raw_sprites/` está creado localmente e ignorado en `.gitignore` y `.vscodeignore`.
+2. **Pendiente de arte**: solo falta **`rin`** (11 poses + cristales) — se puede generar en minutos con `tools/generate_abacus.py --character rin --model gemini-nano-banana-3` mientras `.env.local` esté configurado (recordar borrar `.env.local` al terminar).
+3. `raw_sprites/`, `.env` y `.env.*` están ignorados en `.gitignore` y `.vscodeignore`.

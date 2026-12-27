@@ -4,7 +4,7 @@
   "studio": "Kakera Labs",
   "version": "1.0.0",
   "description": "Operadora de Proyectos: coletas naranja rojizo con moños rojos, chaqueta roja y actitud enérgica.",
-  "renderMode": "placeholder",
+  "renderMode": "sprites",
   "placeholderVariant": "sora",
   "palette": {
     "hair": "#FF8A3D",

@@ -4,7 +4,7 @@
   "studio": "Kakera Labs",
   "version": "1.0.0",
   "description": "Gato naranja atigrado y blanco: apoyo moral, fan del mate y supervisor general de proyectos de Kakera Labs.",
-  "renderMode": "placeholder",
+  "renderMode": "sprites",
   "placeholderVariant": "toto",
   "palette": {
     "hair": "#D6843A",

@@ -250,6 +250,9 @@
       "click": ["¿Qué pasa? Estoy concentrada...", "N-no hagas eso de repente.", "¿Necesitas un análisis rápido?"]
     },
     "toto": {
+      "labels": {
+        "happy": "Contento"
+      },
       "phrases": {
         "idle": ["Supervisando con un buen mate.", "Miau... todo bajo control felino.", "¿Ya es hora de unas pepas?"],
         "thinking": ["Hmm... sospechoso. Déjame olfatear esto.", "Mirando de reojo el problema..."],
