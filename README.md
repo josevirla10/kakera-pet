@@ -52,8 +52,8 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 - **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
 - **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
 - **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — hoja de referencia lista, sprites en progreso (`1/12`).
-- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, fan del mate y supervisor general) — **12 poses PNG felinas transparentes únicas** (`512×512`) y fragmentos ámbar separados (`192×192`).
+- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos violeta/lila separados (`192×192`).
+- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, experto en siestas y supervisor general) — **12 poses PNG felinas transparentes únicas** (`512×512`) y fragmentos ámbar separados (`192×192`).
 
 Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
 
@@ -89,13 +89,14 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 | `kakeraPet.language` | `"es"` | Idioma (`es`, `en` o cualquier archivo en `media/locales/`) |
 | `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
 | `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
+| `kakeraPet.showThinkingVerbs` | `true` | Muestra verbos rotativos originales (estilo *spinner verbs*) mientras procesa |
 | `kakeraPet.sleepTimeoutMinutes` | `5` | Minutos sin actividad antes de dormir |
 | `kakeraPet.scopeToWorkspace` | `false` | Prioriza sesiones cuyo `cwd` coincida con la carpeta abierta |
 
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.2.10.vsix
+code --install-extension kakera-pet-0.3.0.vsix
 ```
 
 Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

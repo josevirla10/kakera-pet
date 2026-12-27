@@ -65,7 +65,7 @@ body {
 
 .app[data-state="happy"],
 .app[data-state="celebrate"] {
-  --k-accent: #5ce1e6;
+  --k-accent: var(--k-crystal-highlight);
 }
 
 .app[data-state="sleep"] {
@@ -846,8 +846,34 @@ body.vscode-high-contrast .ground-shadow {
 }
 
 @keyframes wholeCrystalBurst {
-  0%, 100% { transform: translateX(-50%) scale(0.96); filter: drop-shadow(0 0 6px rgba(185, 243, 244, 0.8)); }
-  50% { transform: translateX(-50%) scale(1.14); filter: drop-shadow(0 0 14px rgba(185, 243, 244, 1)); }
+  0%, 100% { transform: translateX(-50%) scale(0.96); filter: drop-shadow(0 0 6px var(--k-crystal)); }
+  50% { transform: translateX(-50%) scale(1.14); filter: drop-shadow(0 0 14px var(--k-crystal-highlight)); }
+}
+
+.verb-line {
+  font-size: clamp(10px, 3.2vw, 11px);
+  font-style: italic;
+  color: var(--k-muted);
+  text-align: center;
+  max-width: 96%;
+  min-height: 1.3em;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verb-line[hidden] {
+  display: none;
+}
+
+.verb-line.is-swapping {
+  animation: verbFade 380ms ease;
+}
+
+@keyframes verbFade {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes twinkle {

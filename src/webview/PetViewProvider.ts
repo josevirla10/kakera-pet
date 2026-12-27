@@ -26,6 +26,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
   private character: LoadedCharacter;
   private showSpeechBubbles: boolean;
   private showShards: boolean;
+  private showThinkingVerbs: boolean;
+  private thinkingVerbs: readonly string[];
   private uiStrings: LocaleUiStrings;
   private busRole: BusRole = 'stopped';
   private serverPort = 47831;
@@ -37,6 +39,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     initialSnapshot: PetSnapshot,
     showSpeechBubbles: boolean,
     showShards: boolean,
+    showThinkingVerbs: boolean,
+    thinkingVerbs: readonly string[],
     uiStrings: LocaleUiStrings,
     onClick: () => void
   ) {
@@ -44,6 +48,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     this.lastSnapshot = initialSnapshot;
     this.showSpeechBubbles = showSpeechBubbles;
     this.showShards = showShards;
+    this.showThinkingVerbs = showThinkingVerbs;
+    this.thinkingVerbs = thinkingVerbs;
     this.uiStrings = uiStrings;
     this.onClick = onClick;
   }
@@ -87,6 +93,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       snapshot,
       showSpeechBubbles: this.showSpeechBubbles,
       showShards: this.showShards,
+      showThinkingVerbs: this.showThinkingVerbs,
+      thinkingVerbs: this.thinkingVerbs,
       uiStrings: this.uiStrings,
       busRole: this.busRole,
       serverPort: this.serverPort
@@ -108,6 +116,16 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
 
   public updateShowShards(enabled: boolean): void {
     this.showShards = enabled;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
+  public updateShowThinkingVerbs(enabled: boolean): void {
+    this.showThinkingVerbs = enabled;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
+  public updateThinkingVerbs(verbs: readonly string[]): void {
+    this.thinkingVerbs = verbs;
     this.updateSnapshot(this.lastSnapshot);
   }
 
@@ -174,6 +192,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       snapshot: this.lastSnapshot,
       showSpeechBubbles: this.showSpeechBubbles,
       showShards: this.showShards,
+      showThinkingVerbs: this.showThinkingVerbs,
+      thinkingVerbs: this.thinkingVerbs,
       uiStrings: this.uiStrings,
       busRole: this.busRole,
       serverPort: this.serverPort

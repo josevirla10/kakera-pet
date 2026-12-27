@@ -4,7 +4,7 @@
   "studio": "Kakera Labs",
   "version": "1.0.0",
   "description": "Analista de Datos: cabello violeta oscuro con moños altos y puntas lila, hebilla X violeta, auriculares y estilo lo-fi.",
-  "renderMode": "placeholder",
+  "renderMode": "sprites",
   "placeholderVariant": "rin",
   "palette": {
     "hair": "#2A1D3F",

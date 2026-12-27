@@ -17,6 +17,7 @@ export interface CharacterLocaleOverrides {
   hints?: Partial<Record<ActivityHint, readonly string[]>>;
   farewell?: readonly string[];
   click?: readonly string[];
+  thinkingVerbs?: readonly string[];
 }
 
 export interface LocalePack {
@@ -27,6 +28,7 @@ export interface LocalePack {
   hints: Partial<Record<ActivityHint, readonly string[]>>;
   farewell: readonly string[];
   click: readonly string[];
+  thinkingVerbs: readonly string[];
   ui: LocaleUiStrings;
   characters?: Record<string, CharacterLocaleOverrides>;
 }
@@ -48,6 +50,14 @@ const FALLBACK_HINTS: Partial<Record<ActivityHint, readonly string[]>> = {
   elicitation: ['Una herramienta necesita tu respuesta.']
 };
 
+const FALLBACK_THINKING_VERBS: readonly string[] = [
+  'Ordenando piezas...',
+  'Conectando neuronas...',
+  'Negociando con el compilador...',
+  'Desenredando cables...',
+  'Alineando píxeles invisibles...'
+];
+
 const FALLBACK_UI: LocaleUiStrings = {
   stageAriaLabel: 'Kakera, haz clic para saludar',
   sessionSingular: '1 sesión',
@@ -65,6 +75,7 @@ export function getDefaultLocalePack(): LocalePack {
     hints: { ...FALLBACK_HINTS },
     farewell: [...FAREWELL_PHRASES],
     click: [...CLICK_PHRASES],
+    thinkingVerbs: [...FALLBACK_THINKING_VERBS],
     ui: { ...FALLBACK_UI }
   };
 }
@@ -79,6 +90,10 @@ function normalizeLocalePack(raw: Partial<LocalePack>, fallbackCode: string): Lo
     hints: { ...base.hints, ...(raw.hints ?? {}) },
     farewell: Array.isArray(raw.farewell) && raw.farewell.length > 0 ? raw.farewell : base.farewell,
     click: Array.isArray(raw.click) && raw.click.length > 0 ? raw.click : base.click,
+    thinkingVerbs:
+      Array.isArray(raw.thinkingVerbs) && raw.thinkingVerbs.length > 0
+        ? raw.thinkingVerbs
+        : base.thinkingVerbs,
     ui: { ...base.ui, ...(raw.ui ?? {}) },
     characters: raw.characters && typeof raw.characters === 'object' ? raw.characters : {}
   };
@@ -100,7 +115,11 @@ export function resolveCharacterLocale(pack: LocalePack, characterId: string): L
     phrases: { ...pack.phrases, ...(overrides.phrases ?? {}) },
     hints: { ...pack.hints, ...(overrides.hints ?? {}) },
     farewell: Array.isArray(overrides.farewell) && overrides.farewell.length > 0 ? overrides.farewell : pack.farewell,
-    click: Array.isArray(overrides.click) && overrides.click.length > 0 ? overrides.click : pack.click
+    click: Array.isArray(overrides.click) && overrides.click.length > 0 ? overrides.click : pack.click,
+    thinkingVerbs:
+      Array.isArray(overrides.thinkingVerbs) && overrides.thinkingVerbs.length > 0
+        ? [...pack.thinkingVerbs, ...overrides.thinkingVerbs]
+        : pack.thinkingVerbs
   };
 }
 

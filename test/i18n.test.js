@@ -64,7 +64,15 @@ test('all 6 characters have custom voices in both es and en with neutral Spanish
   const unknown = resolveCharacterLocale(es, 'custom-new');
   assert.deepEqual(unknown.phrases.idle, es.phrases.idle);
 
-  // Género masculino en etiquetas para Toto
-  assert.equal(resolveCharacterLocale(es, 'toto').labels.happy, 'Contento');
+  // Género masculino en etiquetas para Toto y sin referencias al mate
+  const totoEs = resolveCharacterLocale(es, 'toto');
+  const totoEn = resolveCharacterLocale(en, 'toto');
+  assert.equal(totoEs.labels.happy, 'Contento');
   assert.equal(resolveCharacterLocale(es, 'kakera').labels.happy, 'Contenta');
+  assert.equal(/\bmate\b/i.test(JSON.stringify(es.characters.toto)), false);
+  assert.equal(/\bmate\b/i.test(JSON.stringify(en.characters.toto)), false);
+
+  // Verbos rotativos originales de pensamiento (estilo spinner verbs)
+  assert.ok(es.thinkingVerbs.length >= 40, `Expected >=40 es thinkingVerbs, got ${es.thinkingVerbs.length}`);
+  assert.ok(en.thinkingVerbs.length >= 40, `Expected >=40 en thinkingVerbs, got ${en.thinkingVerbs.length}`);
 });

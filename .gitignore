@@ -6,3 +6,5 @@ dist/
 raw_sprites/
 .env
 .env.*
+__pycache__/
+*.pyc

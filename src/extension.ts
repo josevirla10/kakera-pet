@@ -33,6 +33,7 @@ function readConfig() {
     language: cfg.get<string>('language', 'es'),
     showShards: cfg.get<boolean>('showShards', true),
     showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),
+    showThinkingVerbs: cfg.get<boolean>('showThinkingVerbs', true),
     sleepTimeoutMinutes: cfg.get<number>('sleepTimeoutMinutes', 5),
     scopeToWorkspace: cfg.get<boolean>('scopeToWorkspace', false),
     preferredCwd: workspaceFolder
@@ -174,6 +175,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     stateMachine.getSnapshot(),
     cfg.showSpeechBubbles,
     cfg.showShards,
+    cfg.showThinkingVerbs,
+    initialLocale.thinkingVerbs,
     initialLocale.ui,
     () => {
       stateMachine.triggerClick();
@@ -395,12 +398,14 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       });
       provider.updateShowSpeechBubbles(next.showSpeechBubbles);
       provider.updateShowShards(next.showShards);
+      provider.updateShowThinkingVerbs(next.showThinkingVerbs);
       if (e.affectsConfiguration('kakeraPet.language') || e.affectsConfiguration('kakeraPet.character')) {
         const nextChar = loadCharacterManifest(context.extensionPath, next.character);
         const nextLocale = resolveCharacterLocale(
           loadLocale(context.extensionPath, next.language),
           nextChar.manifest.id
         );
+        provider.updateThinkingVerbs(nextLocale.thinkingVerbs);
         provider.updateUiStrings(nextLocale.ui);
         stateMachine.setLocale(nextLocale);
         if (e.affectsConfiguration('kakeraPet.character')) {

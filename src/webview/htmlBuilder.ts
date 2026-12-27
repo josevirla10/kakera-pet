@@ -48,6 +48,7 @@ export function buildPetWebviewHtml(
         <span class="status-dot" aria-hidden="true"></span>
         <span id="state-label">En espera</span>
       </div>
+      <div id="verb-line" class="verb-line" aria-live="polite" hidden></div>
       <div id="meta-line" class="meta-line"></div>
     </footer>
   </main>

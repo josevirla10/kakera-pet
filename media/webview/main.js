@@ -12,11 +12,18 @@
   const bubbleEl = document.getElementById('speech-bubble');
   const speechTextEl = document.getElementById('speech-text');
   const stateLabelEl = document.getElementById('state-label');
+  const verbLineEl = document.getElementById('verb-line');
   const metaLineEl = document.getElementById('meta-line');
 
   let character = null;
   let bubbleTimer = null;
+  let verbTimer = null;
+  let activeVerbPool = [];
+  let lastVerbIndex = -1;
+  let lastVerbState = null;
   let lastClickNonce = 0;
+
+  const ACTIVE_VERB_STATES = new Set(['thinking', 'coding', 'reading', 'terminal', 'searching']);
 
   function svgEl(tag, attrs, parent) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -703,13 +710,12 @@
 
   function buildFxProps() {
     clearEl(fxLayer);
-    const dev = isDevVariant();
-    const cMain = dev ? '#B86CFF' : '#3FB8C1';
-    const cDark = dev ? '#7F77DD' : '#267B88';
-    const cLight = dev ? '#E6D9FF' : '#DCFBFB';
-    const cSoft = dev ? '#4DA3FF' : '#B9F3F4';
-    const cStroke = dev ? '#2A2240' : '#252B36';
-    const cCel = dev ? '#D49BFF' : '#8EF2F5';
+    const cMain = getPaletteColor('crystal', '#B86CFF');
+    const cDark = getPaletteColor('crystalShadow', '#7F77DD');
+    const cLight = getPaletteColor('crystalHighlight', '#E6D9FF');
+    const cSoft = getPaletteColor('hairTip', cLight);
+    const cStroke = getPaletteColor('ink', '#2A2240');
+    const cCel = getPaletteColor('crystal', cMain);
 
     // Teclado de cristal (coding)
     const coding = document.createElement('div');
@@ -764,15 +770,17 @@
     needs.appendChild(needsSvg);
     fxLayer.appendChild(needs);
 
-    // Cristal completo + destellos (celebrate)
+    // Cristal completo + destellos (celebrate) usando la paleta del personaje activo
     const celebrate = document.createElement('div');
     celebrate.className = 'fx-prop fx-celebrate';
     const celSvg = svgEl('svg', { viewBox: '0 0 80 80', fill: 'none' });
     svgEl('polygon', { points: '40,8 60,34 40,72 20,34', fill: cCel, stroke: cStroke, 'stroke-width': '3', 'stroke-linejoin': 'round' }, celSvg);
-    svgEl('polygon', { points: '40,8 60,34 40,36', fill: '#FFFFFF', opacity: '0.85' }, celSvg);
-    svgEl('path', { d: 'M12 18 L14 24 L20 26 L14 28 L12 34 L10 28 L4 26 L10 24 Z', fill: '#FFE1A3' }, celSvg);
-    svgEl('path', { d: 'M68 14 L70 19 L75 21 L70 23 L68 28 L66 23 L61 21 L66 19 Z', fill: cLight }, celSvg);
-    svgEl('path', { d: 'M65 50 L67 54 L71 56 L67 58 L65 62 L63 58 L59 56 L63 54 Z', fill: '#FFE1A3' }, celSvg);
+    svgEl('polygon', { points: '40,8 60,34 40,36', fill: '#FFFFFF', opacity: '0.78' }, celSvg);
+    svgEl('polygon', { points: '40,36 60,34 40,72', fill: cDark, opacity: '0.55' }, celSvg);
+    svgEl('polygon', { points: '40,8 40,36 20,34', fill: cLight, opacity: '0.68' }, celSvg);
+    svgEl('path', { d: 'M12 18 L14 24 L20 26 L14 28 L12 34 L10 28 L4 26 L10 24 Z', fill: cLight }, celSvg);
+    svgEl('path', { d: 'M68 14 L70 19 L75 21 L70 23 L68 28 L66 23 L61 21 L66 19 Z', fill: cSoft }, celSvg);
+    svgEl('path', { d: 'M65 50 L67 54 L71 56 L67 58 L65 62 L63 58 L59 56 L63 54 Z', fill: cLight }, celSvg);
     celebrate.appendChild(celSvg);
     fxLayer.appendChild(celebrate);
 
@@ -981,7 +989,62 @@
     }, 5200);
   }
 
-  function applySnapshot(snapshot, showSpeechBubbles, showShards, uiStrings, busRole, serverPort) {
+  function stopVerbRotation() {
+    if (verbTimer) {
+      clearInterval(verbTimer);
+      verbTimer = null;
+    }
+    lastVerbState = null;
+    if (verbLineEl) {
+      verbLineEl.hidden = true;
+    }
+  }
+
+  function pickNextVerb(pool) {
+    if (!Array.isArray(pool) || pool.length === 0) {
+      return '';
+    }
+    if (pool.length === 1) {
+      lastVerbIndex = 0;
+      return pool[0];
+    }
+    let idx = Math.floor(Math.random() * pool.length);
+    if (idx === lastVerbIndex) {
+      idx = (idx + 1) % pool.length;
+    }
+    lastVerbIndex = idx;
+    return pool[idx];
+  }
+
+  function syncVerbRotation(state, showThinkingVerbs, thinkingVerbs) {
+    const enabled = showThinkingVerbs !== false;
+    const pool = Array.isArray(thinkingVerbs) ? thinkingVerbs : [];
+    if (!enabled || !ACTIVE_VERB_STATES.has(state) || pool.length === 0) {
+      stopVerbRotation();
+      return;
+    }
+    activeVerbPool = pool;
+    const setVerb = () => {
+      if (!verbLineEl) return;
+      const text = pickNextVerb(activeVerbPool);
+      if (!text) return;
+      verbLineEl.classList.remove('is-swapping');
+      void verbLineEl.offsetWidth;
+      verbLineEl.textContent = text;
+      verbLineEl.hidden = false;
+      verbLineEl.classList.add('is-swapping');
+    };
+    if (lastVerbState !== state || !verbTimer) {
+      lastVerbState = state;
+      setVerb();
+      if (verbTimer) {
+        clearInterval(verbTimer);
+      }
+      verbTimer = setInterval(setVerb, 3800);
+    }
+  }
+
+  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, thinkingVerbs, uiStrings, busRole, serverPort) {
     const state = snapshot.state || 'idle';
     const shardsEnabled = showShards !== false;
     const ui = uiStrings || {
@@ -1009,6 +1072,7 @@
     }
 
     stateLabelEl.textContent = snapshot.label || state;
+    syncVerbRotation(state, showThinkingVerbs, thinkingVerbs);
 
     const parts = [];
     if (snapshot.activeHint) {
@@ -1056,9 +1120,9 @@
       character = msg.character;
       applyPaletteVars();
       buildFxProps();
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     } else if (msg.type === 'state') {
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     }
   });
 
