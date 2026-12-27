@@ -175,7 +175,7 @@ CHARACTERS: dict[str, dict] = {
             "happy": "Sitting upright purring contentedly, gently closed curved smiling eyes (^ ^), soft serene smile, light rosy blush.",
             "celebrate": "Joyfully standing/hopping on hind legs with both front paws raised high cheering, sparkling bright silver-blue eyes, big happy open smile (NO confetti).",
             "sleep": "Curled up tightly in a cozy black sleeping loaf ball facing slightly sideways, eyes peacefully closed, fluffy tail wrapped around her body (NO floating Zzz).",
-            "greeting": "Sitting upright facing forward with a warm graceful welcome expression, one front paw raised waving hello showing cute pink paw pads.",
+            "greeting": "Sitting upright facing forward with a warm graceful welcome expression. ANATOMY CRITICAL: EXACTLY 2 front legs total — her RIGHT front paw (viewer's left) is raised waving hello showing cute pink paw pads, while ONLY her LEFT front leg (viewer's right) stands straight down touching the ground. There MUST be NO front leg directly under the raised waving shoulder (viewer's left side of chest is completely smooth fur with her curled tail and tucked hind paw behind it). Total paws on the ground: 1 front paw + tucked hind paws only.",
         },
         "shards": (
             "Same anime cel-shaded style with clean dark-indigo outlines (#1E1E2B). Horizontal 16:9 sprite sheet "
