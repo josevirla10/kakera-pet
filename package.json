@@ -2,7 +2,7 @@
   "name": "kakera-pet",
   "displayName": "Kakera Pet for Claude Code",
   "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "kakeralabs",
   "icon": "media/icons/kakera-logo.png",
   "repository": {

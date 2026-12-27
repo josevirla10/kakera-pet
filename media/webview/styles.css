@@ -575,6 +575,16 @@ body.vscode-high-contrast .ground-shadow {
   transform: scale(1);
   animation: searchSweep 2s ease-in-out infinite;
 }
+/* Toto se agacha mirando hacia la izquierda con la cola arriba a la derecha: lupa al frente */
+.app[data-character="toto"] .fx-searching {
+  right: auto;
+  left: 0%;
+  top: 24%;
+  width: 32%;
+}
+.app[data-character="toto"] .fx-searching svg {
+  transform: scaleX(-1);
+}
 
 .fx-needs {
   right: 8%;

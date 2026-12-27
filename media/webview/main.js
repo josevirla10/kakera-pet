@@ -1118,6 +1118,9 @@
     }
     if (msg.type === 'init') {
       character = msg.character;
+      if (character && character.id) {
+        appEl.setAttribute('data-character', character.id);
+      }
       applyPaletteVars();
       buildFxProps();
       applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
