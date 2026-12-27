@@ -220,7 +220,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       const items = buildSimulationItems(readConfig().preferredCwd);
       const selected = await vscode.window.showQuickPick(items, {
         title: 'Kakera Pet: Simular evento de Claude Code',
-        placeHolder: 'Elegí un evento o iniciá el recorrido de los 12 estados'
+        placeHolder: 'Elige un evento o inicia el recorrido de los 12 estados'
       });
       if (!selected) {
         return;
@@ -348,7 +348,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       }));
       const picked = await vscode.window.showQuickPick(items, {
         title: 'Kakera Pet: Cambiar personaje',
-        placeHolder: 'Elegí el estilo de Kakera'
+        placeHolder: 'Elige el personaje de Kakera Pet'
       });
       if (!picked) {
         return;

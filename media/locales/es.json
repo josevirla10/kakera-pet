@@ -320,16 +320,16 @@
         "happy": "Contento"
       },
       "phrases": {
-        "idle": ["Supervisando desde la silla principal.", "Miau... todo bajo control felino.", "¿Ya es hora de unas pepas?"],
+        "idle": ["Supervisando desde la silla principal.", "Miau... todo bajo control felino.", "¿Ya es hora de unas galletas?"],
         "thinking": ["Hmm... sospechoso. Déjame olfatear esto.", "Mirando de reojo el problema..."],
         "coding": ["Apretando teclas con las patitas.", "Supervisando cada línea desde la silla."],
-        "reading": ["Leyendo desde el solcito de la ventana.", "Revisando con mirada seria de gato."],
+        "reading": ["Leyendo bajo el sol de la ventana.", "Revisando con mirada seria de gato."],
         "terminal": ["Modo técnico activado. Ya lo arreglo.", "Tocando cables imaginarios... miau."],
         "searching": ["Rastreando pistas como buen gato.", "¿Dónde se escondió ese bug?"],
         "needs_you": ["¡Miau! ¡Aprueba esto antes de mi siesta!", "¡Oye humano! Necesito tu permiso."],
-        "error": ["¡Mrrrow! ¿Quién rompió esto?", "Pelo erizado. Esto requiere un alfajor de emergencia."],
+        "error": ["¡Mrrrow! ¿Quién rompió esto?", "Pelo erizado. Esto requiere una galleta de emergencia."],
         "happy": ["*ronroneo suave* Quedó impecable.", "Aprobado por el supervisor general."],
-        "celebrate": ["¡Golazo! ¡A festejar con asado!", "¡Patitas arriba! ¡Gran turno!"],
+        "celebrate": ["¡Gran jugada! ¡Hora de festejar!", "¡Patitas arriba! ¡Gran turno!"],
         "sleep": ["Zzz... hecho bolita hasta nuevo aviso.", "Siesta oficial de supervisión..."],
         "greeting": ["Miau. Ya llegué a supervisar.", "Buenas. ¿Qué supervisamos hoy?"]
       },
@@ -341,8 +341,8 @@
         "build": ["Armando todo como técnico oficial."],
         "compact": ["Acomodando los cojines de la memoria..."]
       },
-      "farewell": ["Miau... me voy a dormir la siesta.", "Hasta luego. Deja pepas para mañana."],
-      "click": ["*ronroneo* Buen rascado.", "Más respeto, soy el supervisor.", "¿Trajiste alfajor?"]
+      "farewell": ["Miau... me voy a dormir la siesta.", "Hasta luego. Deja galletas para mañana."],
+      "click": ["*ronroneo* Buen rascado.", "Más respeto, soy el supervisor.", "¿Trajiste galletas?"]
     },
     "lune": {
       "labels": {

@@ -21,7 +21,7 @@ test('es locale uses neutral Latin American Spanish with all 12 states', () => {
     assert.ok(Array.isArray(es.phrases[state]) && es.phrases[state].length > 0, `Missing phrases for ${state}`);
   }
   const allText = JSON.stringify(es).toLowerCase();
-  assert.equal(/\b(che|boludo|joyita|despeinás|avisame|bancame|mirá|frené|podés|necesitás)\b/.test(allText), false);
+  assert.equal(/\b(che|boludo|joyita|despeinás|avisame|bancame|mirá|frené|podés|necesitás|elegí|iniciá|pepas?|alfajor(es)?|asado|mate|solcito)\b/.test(allText), false);
 });
 
 test('en locale loads cleanly and updates PetStateMachine live', () => {

@@ -71,7 +71,7 @@ Para agregar un idioma nuevo sin tocar código: copia `media/locales/en.json` a 
 
 ## Comandos
 
-Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
+Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 
 - **Kakera Pet: Simular evento** — prueba cada estado o ejecuta el recorrido demo de los 12 estados.
 - **Kakera Pet: Instalar hooks** — hace backup de `~/.claude/settings.json` y agrega los hooks de Kakera Pet conservando tus ajustes existentes (Windows y Linux).
@@ -99,10 +99,10 @@ Abrí la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.4.2.vsix
+code --install-extension kakera-pet-0.4.3.vsix
 ```
 
-Luego abrí el ícono de cristal **Kakera Pet** en la barra lateral y ejecutá **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
+Luego abre el ícono de cristal **Kakera Pet** en la barra lateral y ejecuta **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
 
 ## Desarrollo y tests
 
@@ -112,7 +112,7 @@ npm run build
 npm test
 ```
 
-Para probar en VS Code, abrí la carpeta y presioná **`F5`** (*Extension Development Host*).
+Para probar en VS Code, abre la carpeta y presiona **`F5`** (*Extension Development Host*).
 
 Para empaquetar `.vsix` (confirmando antes el campo `publisher` en `package.json`):
 
