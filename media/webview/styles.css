@@ -634,6 +634,7 @@ body.vscode-high-contrast .ground-shadow {
   flex-direction: column;
   align-items: center;
   gap: 3px;
+  width: 100%;
   max-width: 100%;
 }
 
@@ -669,10 +670,12 @@ body.vscode-high-contrast .ground-shadow {
   color: var(--k-muted);
   text-align: center;
   min-height: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 98%;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
+  padding: 0 4px;
 }
 
 /* Keyframes */
@@ -861,16 +864,18 @@ body.vscode-high-contrast .ground-shadow {
 }
 
 .verb-line {
-  font-size: clamp(10px, 3.2vw, 11px);
+  font-size: clamp(10.5px, 3.3vw, 11.5px);
   font-style: italic;
   color: var(--k-muted);
   text-align: center;
-  max-width: 96%;
-  min-height: 1.3em;
-  line-height: 1.25;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 4px;
+  min-height: 1.35em;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .verb-line[hidden] {
