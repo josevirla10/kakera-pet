@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-27 22:50` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.6.0`
+Última actualización: `2026-12-27 23:25` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.6.1`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)

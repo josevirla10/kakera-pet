@@ -101,7 +101,7 @@ Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.6.0.vsix
+code --install-extension kakera-pet-0.6.1.vsix
 ```
 
 Luego abre el ícono de cristal **Kakera Pet** en la barra lateral y ejecuta **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
