@@ -21,13 +21,13 @@
     "ink": "#2A1D3F"
   },
   "canvas": {
-    "width": 512,
-    "height": 512,
-    "baselineY": 481
+    "width": 768,
+    "height": 768,
+    "baselineY": 722
   },
   "poses": {
     "idle": {
-      "image": "poses/idle.png",
+      "image": "poses/idle.webp",
       "label": "En espera",
       "animation": "breathe",
       "sheet": "sheets/idle.webp",
@@ -36,12 +36,12 @@
       "playback": "blink"
     },
     "thinking": {
-      "image": "poses/thinking.png",
+      "image": "poses/thinking.webp",
       "label": "Pensando",
       "animation": "sway"
     },
     "coding": {
-      "image": "poses/coding.png",
+      "image": "poses/coding.webp",
       "label": "Programando",
       "animation": "type",
       "sheet": "sheets/coding.webp",
@@ -50,47 +50,47 @@
       "playback": "loop"
     },
     "reading": {
-      "image": "poses/reading.png",
+      "image": "poses/reading.webp",
       "label": "Leyendo",
       "animation": "nod"
     },
     "terminal": {
-      "image": "poses/terminal.png",
+      "image": "poses/terminal.webp",
       "label": "En la terminal",
       "animation": "type"
     },
     "searching": {
-      "image": "poses/searching.png",
+      "image": "poses/searching.webp",
       "label": "Buscando",
       "animation": "peek"
     },
     "needs_you": {
-      "image": "poses/needs_you.png",
+      "image": "poses/needs_you.webp",
       "label": "Te necesita",
       "animation": "beckon"
     },
     "error": {
-      "image": "poses/error.png",
+      "image": "poses/error.webp",
       "label": "Ups, error",
       "animation": "shake"
     },
     "happy": {
-      "image": "poses/happy.png",
+      "image": "poses/happy.webp",
       "label": "Contenta",
       "animation": "bounce"
     },
     "celebrate": {
-      "image": "poses/celebrate.png",
+      "image": "poses/celebrate.webp",
       "label": "¡Logrado!",
       "animation": "jump"
     },
     "sleep": {
-      "image": "poses/sleep.png",
+      "image": "poses/sleep.webp",
       "label": "Durmiendo",
       "animation": "sleep"
     },
     "greeting": {
-      "image": "poses/greeting.png",
+      "image": "poses/greeting.webp",
       "label": "Saludando",
       "animation": "wave",
       "sheet": "sheets/greeting.webp",

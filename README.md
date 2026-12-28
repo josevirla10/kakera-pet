@@ -48,15 +48,15 @@ Prioridad: `needs_you > error > celebrate/happy > trabajo > idle`. Incluye dwell
 
 ## Personajes incluidos (`media/characters/`)
 
-- **`kakera`** *(por defecto)*: asistente virtual principal de Kakera Labs (pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo `</>`). Incluye **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos separados (`192×192`).
-- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos violeta/lila separados (`192×192`).
-- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, experto en siestas y supervisor general) — **12 poses PNG felinas transparentes únicas** (`512×512`) y fragmentos ámbar separados (`192×192`).
-- **`lune`**: Gata negra esponjosa (guardiana nocturna de ideas, ojos celeste plateado y dije de media luna) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos lunares separados (`192×192`).
-- **`kira`**: Perrita Shiba Inu / Corgi dorada y crema (alegre, enérgica, pañuelo coral y estrella dorada) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos coral/oro separados (`192×192`).
-- **`hashi`**: Perro Husky / Akita gris azulado y blanco (leal, sereno y algo dramático, pañuelo azul cobalto) — **12 poses PNG transparentes únicas** (`512×512`) y fragmentos cobalto/hielo separados (`192×192`).
+- **`kakera`** *(por defecto)*: asistente virtual principal de Kakera Labs (pelo oscuro con puntas azul eléctrico, ojos violeta, auriculares blancos con triángulo y buzo `</>`). Incluye **12 poses WebP sin pérdida (`768×768`)**, **3 sprite sheets animados (`1536×768`)** y fragmentos separados (`192×192`).
+- **`aoi`**: Ingeniera de Sistemas (cabello plata/cian, capucha con orejas de gato, hebilla `X` cian) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos separados.
+- **`haru`**: Artista y Creadora (cabello rosa con moños, estrellas amarillas y paleta violeta) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos separados.
+- **`sora`**: Operadora de Proyectos (coletas naranja rojizo con moños rojos y chaqueta roja) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos separados.
+- **`rin`**: Analista de Datos (cabello violeta/lila con moños altos y estilo lo-fi) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos separados.
+- **`toto`**: Gato naranja atigrado y blanco (apoyo moral, experto en siestas y supervisor general) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos ámbar separados.
+- **`lune`**: Gata negra esponjosa (guardiana nocturna de ideas, ojos celeste plateado y dije de media luna) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos lunares separados.
+- **`kira`**: Perrita Shiba Inu / Corgi dorada y crema (alegre, enérgica, pañuelo coral y estrella dorada) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos coral/oro separados.
+- **`hashi`**: Perro Husky / Akita gris azulado y blanco (leal, sereno y algo dramático, pañuelo azul cobalto) — **12 poses WebP (`768×768`)**, **3 sprite sheets** y fragmentos cobalto/hielo separados.
 
 Puedes agregar nuevos personajes creando una carpeta en `media/characters/<id>/` con su `manifest.json` sin tocar código.
 
@@ -101,7 +101,7 @@ Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.6.3.vsix
+code --install-extension kakera-pet-0.7.0.vsix
 ```
 
 Luego abre el ícono de cristal **Kakera Pet** en la barra lateral y ejecuta **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
