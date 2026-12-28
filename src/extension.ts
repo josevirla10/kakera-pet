@@ -390,7 +390,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         {
           label: '$(pulse) Sprite sheets (animado)',
           description: currentMode === 'spritesheet' ? 'spritesheet (activo)' : 'spritesheet',
-          detail: 'Parpadeo y movimiento por cuadros cuando el personaje incluye sprite sheets (piloto en Sora).',
+          detail: 'Parpadeo y movimiento por cuadros en los 9 personajes (idle, coding, greeting).',
           mode: 'spritesheet'
         },
         {

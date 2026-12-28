@@ -2,7 +2,7 @@
   "name": "kakera-pet",
   "displayName": "Kakera Pet for Claude Code",
   "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "kakeralabs",
   "icon": "media/icons/kakera-logo.png",
   "repository": {
@@ -166,7 +166,7 @@
             "Usa sprite sheets animados (parpadeo/movimiento por cuadros) en los estados que los incluyan; los demás usan animación CSS.",
             "Usa siempre una sola imagen estática por estado con animación CSS."
           ],
-          "description": "Elige entre animación por sprite sheets (cuando el personaje los tiene, piloto activo en Sora) o animación CSS clásica."
+          "description": "Elige entre animación por sprite sheets (por defecto en los 9 personajes) o animación CSS clásica."
         },
         "kakeraPet.sleepTimeoutMinutes": {
           "type": "number",

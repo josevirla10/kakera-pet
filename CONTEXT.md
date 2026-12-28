@@ -1,6 +1,6 @@
 # Kakera Pet — Contexto y estado actual
 
-Última actualización: `2026-12-27 21:50` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.5.0`
+Última actualización: `2026-12-27 22:50` (UTC-3) · Repo privado: `https://github.com/josevirla10/kakera-pet` · Instalada: `kakeralabs.kakera-pet@0.6.0`
 
 ## Identidad y decisiones confirmadas
 - **Producto**: Kakera Pet (*Kakera Pet for Claude Code*)
@@ -49,7 +49,7 @@ Fuente verificada: `https://code.claude.com/docs/en/hooks.md`
 - **`sora`** — Operadora de Proyectos (`#7A0F18`, `#E53935`, `#FF8A3D`, `#FFC857`, `#1F2330`) — **COMPLETA (`renderMode: "sprites"`)**
   - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.
-  - **Piloto de sprite sheets WebP (`media/characters/sora/sheets/`)**: `idle.webp` (parpadeo natural), `coding.webp` (manos alternando), `greeting.webp` (mano saludando), controlados por `kakeraPet.animationMode` (`"spritesheet"` | `"static"`) y comando `Kakera Pet: Cambiar modo de animación`.
+  - **Sprite sheets WebP en los 9/9 personajes (`27` archivos `1024×512`)**: `idle.webp` (parpadeo natural), `coding.webp` (manos/patas alternando), `greeting.webp` (saludo), activos **por defecto** con `kakeraPet.animationMode = "spritesheet"` (conmutables a `"static"` con `Kakera Pet: Cambiar modo de animación`).
 - **`rin`** — Analista de Datos (`#2A1D3F`, `#6A3FC9`, `#B388FF`, `#E9D8FF`, `#FFFFFF`) — **COMPLETA (`renderMode: "sprites"`)**
   - **Poses PNG listas (12/12, `corners_alpha=[0,0,0,0]`, `green_leak=0`)**: `idle`, `thinking`, `coding`, `reading`, `terminal`, `searching`, `needs_you`, `error`, `happy`, `celebrate`, `sleep`, `greeting`.
   - **Fragmentos listos (6/6, `green_leak=0`)**: `shard-large`, `shard-medium`, `shard-small`, `shard-happy`, `shard-alert`, `shard-error`.

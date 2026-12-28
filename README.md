@@ -79,7 +79,7 @@ Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 - **Kakera Pet: Cambiar personaje** — alterna entre los personajes en `media/characters/`.
 - **Kakera Pet: Mostrar/ocultar cristales** — activa o desactiva los cristales flotantes y sus formaciones.
 - **Kakera Pet: Cambiar idioma** — elige entre los idiomas disponibles en `media/locales/`.
-- **Kakera Pet: Cambiar modo de animación** — alterna entre **sprite sheets animados** (piloto activo en **Sora**: `idle`, `coding`, `greeting`) y animación **estática (CSS)**.
+- **Kakera Pet: Cambiar modo de animación** — alterna entre **sprite sheets animados** (por defecto en los **9 personajes**: `idle` parpadeo, `coding` manos/patas alternando, `greeting` saludo) y animación **estática (CSS)**.
 - **Kakera Pet: Reiniciar estado** — limpia las sesiones activas y vuelve a `idle`.
 
 > **Nota sobre hooks**: `SessionStart` usa un hook `command` (`node` + `~/.kakera-pet/kakera-session-start.js`, `async: true`) porque Claude Code no admite `http` en `SessionStart`. El resto usa hooks `http` en `http://127.0.0.1:<puerto>/event?agent=claude-code&client=kakera-pet` con el header `X-Kakera-Token`.
@@ -101,7 +101,7 @@ Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.5.0.vsix
+code --install-extension kakera-pet-0.6.0.vsix
 ```
 
 Luego abre el ícono de cristal **Kakera Pet** en la barra lateral y ejecuta **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).

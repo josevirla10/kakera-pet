@@ -20,23 +20,91 @@
     "error": "#E2606B",
     "ink": "#5B3A2E"
   },
-  "canvas": { "width": 512, "height": 512, "baselineY": 481 },
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "baselineY": 481
+  },
   "poses": {
-    "idle": { "image": "poses/idle.png", "label": "En espera", "animation": "breathe" },
-    "thinking": { "image": "poses/thinking.png", "label": "Pensando", "animation": "sway" },
-    "coding": { "image": "poses/coding.png", "label": "Programando", "animation": "type" },
-    "reading": { "image": "poses/reading.png", "label": "Leyendo", "animation": "nod" },
-    "terminal": { "image": "poses/terminal.png", "label": "En la terminal", "animation": "type" },
-    "searching": { "image": "poses/searching.png", "label": "Buscando", "animation": "peek" },
-    "needs_you": { "image": "poses/needs_you.png", "label": "Te necesita", "animation": "beckon" },
-    "error": { "image": "poses/error.png", "label": "Ups, error", "animation": "shake" },
-    "happy": { "image": "poses/happy.png", "label": "Contento", "animation": "bounce" },
-    "celebrate": { "image": "poses/celebrate.png", "label": "¡Logrado!", "animation": "jump" },
-    "sleep": { "image": "poses/sleep.png", "label": "Durmiendo", "animation": "sleep" },
-    "greeting": { "image": "poses/greeting.png", "label": "Saludando", "animation": "wave" }
+    "idle": {
+      "image": "poses/idle.png",
+      "label": "En espera",
+      "animation": "breathe",
+      "sheet": "sheets/idle.webp",
+      "frames": 2,
+      "fps": 6,
+      "playback": "blink"
+    },
+    "thinking": {
+      "image": "poses/thinking.png",
+      "label": "Pensando",
+      "animation": "sway"
+    },
+    "coding": {
+      "image": "poses/coding.png",
+      "label": "Programando",
+      "animation": "type",
+      "sheet": "sheets/coding.webp",
+      "frames": 2,
+      "fps": 4.5,
+      "playback": "loop"
+    },
+    "reading": {
+      "image": "poses/reading.png",
+      "label": "Leyendo",
+      "animation": "nod"
+    },
+    "terminal": {
+      "image": "poses/terminal.png",
+      "label": "En la terminal",
+      "animation": "type"
+    },
+    "searching": {
+      "image": "poses/searching.png",
+      "label": "Buscando",
+      "animation": "peek"
+    },
+    "needs_you": {
+      "image": "poses/needs_you.png",
+      "label": "Te necesita",
+      "animation": "beckon"
+    },
+    "error": {
+      "image": "poses/error.png",
+      "label": "Ups, error",
+      "animation": "shake"
+    },
+    "happy": {
+      "image": "poses/happy.png",
+      "label": "Contento",
+      "animation": "bounce"
+    },
+    "celebrate": {
+      "image": "poses/celebrate.png",
+      "label": "¡Logrado!",
+      "animation": "jump"
+    },
+    "sleep": {
+      "image": "poses/sleep.png",
+      "label": "Durmiendo",
+      "animation": "sleep"
+    },
+    "greeting": {
+      "image": "poses/greeting.png",
+      "label": "Saludando",
+      "animation": "wave",
+      "sheet": "sheets/greeting.webp",
+      "frames": 2,
+      "fps": 4,
+      "playback": "loop"
+    }
   },
   "shards": {
-    "default": ["shards/shard-large.png", "shards/shard-medium.png", "shards/shard-small.png"],
+    "default": [
+      "shards/shard-large.png",
+      "shards/shard-medium.png",
+      "shards/shard-small.png"
+    ],
     "variants": {
       "happy": "shards/shard-happy.png",
       "error": "shards/shard-error.png",
