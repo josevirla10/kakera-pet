@@ -101,14 +101,14 @@
   },
   "shards": {
     "default": [
-      "shards/shard-large.png",
-      "shards/shard-medium.png",
-      "shards/shard-small.png"
+      "shards/shard-large.webp",
+      "shards/shard-medium.webp",
+      "shards/shard-small.webp"
     ],
     "variants": {
-      "happy": "shards/shard-happy.png",
-      "error": "shards/shard-error.png",
-      "alert": "shards/shard-alert.png"
+      "happy": "shards/shard-happy.webp",
+      "error": "shards/shard-error.webp",
+      "alert": "shards/shard-alert.webp"
     }
   }
 }

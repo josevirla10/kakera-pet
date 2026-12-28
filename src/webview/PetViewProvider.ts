@@ -40,6 +40,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
   private showShards: boolean;
   private showThinkingVerbs: boolean;
   private animationMode: AnimationMode;
+  private petScale: number;
   private thinkingVerbs: readonly string[];
   private uiStrings: LocaleUiStrings;
   private busRole: BusRole = 'stopped';
@@ -54,6 +55,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     showShards: boolean,
     showThinkingVerbs: boolean,
     animationMode: AnimationMode,
+    petScale: number,
     thinkingVerbs: readonly string[],
     uiStrings: LocaleUiStrings,
     onClick: () => void
@@ -64,6 +66,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     this.showShards = showShards;
     this.showThinkingVerbs = showThinkingVerbs;
     this.animationMode = animationMode;
+    this.petScale = petScale;
     this.thinkingVerbs = thinkingVerbs;
     this.uiStrings = uiStrings;
     this.onClick = onClick;
@@ -110,6 +113,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       showShards: this.showShards,
       showThinkingVerbs: this.showThinkingVerbs,
       animationMode: this.animationMode,
+      petScale: this.petScale,
       thinkingVerbs: this.thinkingVerbs,
       uiStrings: this.uiStrings,
       busRole: this.busRole,
@@ -142,6 +146,12 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
 
   public updateAnimationMode(mode: AnimationMode): void {
     this.animationMode = mode;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
+  public updatePetScale(scale: number): void {
+    const clamped = Number.isFinite(scale) ? Math.max(0.5, Math.min(1.8, scale)) : 1;
+    this.petScale = clamped;
     this.updateSnapshot(this.lastSnapshot);
   }
 
@@ -225,6 +235,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       showShards: this.showShards,
       showThinkingVerbs: this.showThinkingVerbs,
       animationMode: this.animationMode,
+      petScale: this.petScale,
       thinkingVerbs: this.thinkingVerbs,
       uiStrings: this.uiStrings,
       busRole: this.busRole,

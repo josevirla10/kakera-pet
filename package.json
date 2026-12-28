@@ -2,7 +2,7 @@
   "name": "kakera-pet",
   "displayName": "Kakera Pet for Claude Code",
   "description": "Mascota animada de escritorio (Kakera) que reacciona en tiempo real a los eventos de Claude Code sin consumir tokens.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "publisher": "kakeralabs",
   "icon": "media/icons/kakera-logo.png",
   "repository": {
@@ -85,6 +85,11 @@
         "title": "Cambiar modo de animación"
       },
       {
+        "command": "kakeraPet.switchScale",
+        "category": "Kakera Pet",
+        "title": "Cambiar tamaño"
+      },
+      {
         "command": "kakeraPet.resetState",
         "category": "Kakera Pet",
         "title": "Reiniciar estado"
@@ -115,15 +120,15 @@
             "hashi"
           ],
           "enumDescriptions": [
-            "Kakera: asistente virtual principal de Kakera Labs (12 poses PNG reales).",
-            "Aoi: ingeniera de sistemas — cabello plata/cian y capucha de gato (12 poses PNG reales).",
-            "Haru: artista y creadora — cabello rosa con moños y estrellas (12 poses PNG reales).",
-            "Sora: operadora de proyectos — coletas naranja rojizo y chaqueta roja (12 poses PNG reales).",
-            "Rin: analista de datos — cabello violeta/lila con moños lo-fi (12 poses PNG reales).",
-            "Toto: gato naranja atigrado y blanco — supervisor general y apoyo moral (12 poses PNG reales).",
-            "Lune: gata negra esponjosa — guardiana nocturna con dije de luna (12 poses PNG reales).",
-            "Kira: perrita Shiba Inu / Corgi dorada y crema — alegre y enérgica (12 poses PNG reales).",
-            "Hashi: perro Husky / Akita gris azulado y blanco — leal y algo dramático (12 poses PNG reales)."
+            "Kakera: asistente virtual principal de Kakera Labs (12 poses WebP + sprite sheets).",
+            "Aoi: ingeniera de sistemas — cabello plata/cian y capucha de gato (12 poses WebP + sprite sheets).",
+            "Haru: artista y creadora — cabello rosa con moños y estrellas (12 poses WebP + sprite sheets).",
+            "Sora: operadora de proyectos — coletas naranja rojizo y chaqueta roja (12 poses WebP + sprite sheets).",
+            "Rin: analista de datos — cabello violeta/lila con moños lo-fi (12 poses WebP + sprite sheets).",
+            "Toto: gato naranja atigrado y blanco — supervisor general y apoyo moral (12 poses WebP + sprite sheets).",
+            "Lune: gata negra esponjosa — guardiana nocturna con dije de luna (12 poses WebP + sprite sheets).",
+            "Kira: perrita Shiba Inu / Corgi dorada y crema — alegre y enérgica (12 poses WebP + sprite sheets).",
+            "Hashi: perro Husky / Akita gris azulado y blanco — leal y algo dramático (12 poses WebP + sprite sheets)."
           ],
           "description": "ID del personaje a cargar desde media/characters/<id>/manifest.json."
         },
@@ -167,6 +172,13 @@
             "Usa siempre una sola imagen estática por estado con animación CSS."
           ],
           "description": "Elige entre animación por sprite sheets (por defecto en los 9 personajes) o animación CSS clásica."
+        },
+        "kakeraPet.scale": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 1.8,
+          "description": "Escala el tamaño del personaje en la barra lateral (0.5 = 50%, 1 = 100%, 1.8 = 180%). Se adapta automáticamente al espacio disponible para no recortar la interfaz."
         },
         "kakeraPet.sleepTimeoutMinutes": {
           "type": "number",

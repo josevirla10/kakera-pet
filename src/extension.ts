@@ -35,6 +35,7 @@ function readConfig() {
     showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),
     showThinkingVerbs: cfg.get<boolean>('showThinkingVerbs', true),
     animationMode: cfg.get<AnimationMode>('animationMode', 'spritesheet'),
+    scale: cfg.get<number>('scale', 1),
     sleepTimeoutMinutes: cfg.get<number>('sleepTimeoutMinutes', 5),
     scopeToWorkspace: cfg.get<boolean>('scopeToWorkspace', false),
     preferredCwd: workspaceFolder
@@ -178,6 +179,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     cfg.showShards,
     cfg.showThinkingVerbs,
     cfg.animationMode,
+    cfg.scale,
     initialLocale.thinkingVerbs,
     initialLocale.ui,
     () => {
@@ -411,6 +413,60 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         .getConfiguration('kakeraPet')
         .update('animationMode', picked.mode, vscode.ConfigurationTarget.Global);
     }),
+    vscode.commands.registerCommand('kakeraPet.switchScale', async () => {
+      const currentScale = readConfig().scale;
+      const presets: Array<vscode.QuickPickItem & { value: number | 'custom' }> = [
+        { label: '$(zoom-out) Muy pequeña', description: '60%', value: 0.6 },
+        { label: '$(zoom-out) Pequeña', description: '80%', value: 0.8 },
+        { label: '$(circle-filled) Normal', description: '100% (por defecto)', value: 1 },
+        { label: '$(zoom-in) Grande', description: '120%', value: 1.2 },
+        { label: '$(zoom-in) Muy grande', description: '140%', value: 1.4 },
+        { label: '$(zoom-in) Extra grande', description: '160%', value: 1.6 },
+        { label: '$(edit) Personalizado…', description: `actual: ${Math.round(currentScale * 100)}%`, value: 'custom' as const }
+      ].map((item) => ({
+        ...item,
+        description:
+          typeof item.value === 'number' && Math.abs(item.value - currentScale) < 0.01
+            ? `${item.description} (activo)`
+            : item.description
+      }));
+      const picked = await vscode.window.showQuickPick(presets, {
+        title: 'Kakera Pet: Cambiar tamaño',
+        placeHolder: 'Elige el tamaño del personaje (50% a 180%)'
+      });
+      if (!picked) {
+        return;
+      }
+      let nextScale: number;
+      if (picked.value === 'custom') {
+        const raw = await vscode.window.showInputBox({
+          title: 'Kakera Pet: Tamaño personalizado',
+          prompt: 'Ingresa un porcentaje entre 50 y 180 (por ejemplo, 115) o un factor entre 0.5 y 1.8',
+          value: String(Math.round(currentScale * 100)),
+          validateInput: (val) => {
+            const n = Number(val.replace('%', '').trim());
+            if (!Number.isFinite(n)) {
+              return 'Ingresa un número válido.';
+            }
+            const factor = n > 10 ? n / 100 : n;
+            if (factor < 0.5 || factor > 1.8) {
+              return 'El valor debe estar entre 50% y 180% (0.5 a 1.8).';
+            }
+            return null;
+          }
+        });
+        if (!raw) {
+          return;
+        }
+        const n = Number(raw.replace('%', '').trim());
+        nextScale = Number((n > 10 ? n / 100 : n).toFixed(2));
+      } else {
+        nextScale = picked.value;
+      }
+      await vscode.workspace
+        .getConfiguration('kakeraPet')
+        .update('scale', nextScale, vscode.ConfigurationTarget.Global);
+    }),
     vscode.commands.registerCommand('kakeraPet.resetState', () => {
       stopTour();
       stateMachine.reset();
@@ -429,6 +485,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       provider.updateShowShards(next.showShards);
       provider.updateShowThinkingVerbs(next.showThinkingVerbs);
       provider.updateAnimationMode(next.animationMode);
+      provider.updatePetScale(next.scale);
       if (e.affectsConfiguration('kakeraPet.language') || e.affectsConfiguration('kakeraPet.character')) {
         const nextChar = loadCharacterManifest(context.extensionPath, next.character);
         const nextLocale = resolveCharacterLocale(

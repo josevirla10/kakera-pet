@@ -9,6 +9,7 @@
   --k-error: #e2606b;
   --k-ink: #252b36;
   --k-accent: var(--k-crystal);
+  --k-scale: 1;
   --k-bg: var(--vscode-sideBar-background, transparent);
   --k-fg: var(--vscode-foreground, #e5e7eb);
   --k-muted: var(--vscode-descriptionForeground, rgba(160, 170, 185, 0.85));
@@ -109,7 +110,15 @@ body {
 /* Escenario interactivo (escala fluido para panel angosto) */
 .pet-stage {
   position: relative;
-  width: clamp(118px, 82vw, 220px);
+  width: min(
+    96%,
+    calc(100vh - 108px),
+    clamp(
+      calc(118px * var(--k-scale)),
+      calc(82vw * var(--k-scale)),
+      calc(220px * var(--k-scale))
+    )
+  );
   aspect-ratio: 1 / 1;
   padding: 0;
   margin: 0;
@@ -697,13 +706,13 @@ body.vscode-high-contrast .ground-shadow {
 }
 
 @keyframes breathe {
-  0%, 100% { transform: translateY(0) scaleY(1); }
-  50% { transform: translateY(-2px) scaleY(1.018); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 
 @keyframes sway {
-  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
-  50% { transform: rotate(1.5deg) translateY(-3px); }
+  0%, 100% { transform: translate(-2px, 0); }
+  50% { transform: translate(2px, -2px); }
 }
 
 @keyframes typeBob {
@@ -712,52 +721,52 @@ body.vscode-high-contrast .ground-shadow {
 }
 
 @keyframes nod {
-  0%, 100% { transform: rotate(0deg); }
-  45% { transform: rotate(2.5deg) translateY(1px); }
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(2px); }
 }
 
 @keyframes peek {
-  0%, 100% { transform: translateX(-2px) rotate(-1.5deg); }
-  50% { transform: translateX(3px) rotate(1.5deg); }
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
 }
 
 @keyframes beckon {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-6px) scale(1.03); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 @keyframes dramaticShake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px) rotate(-2deg); }
-  75% { transform: translateX(5px) rotate(2deg); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
 }
 
 @keyframes happyBounce {
-  0%, 100% { transform: translateY(0) scaleY(0.98); }
-  50% { transform: translateY(-8px) scaleY(1.03); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 @keyframes celebrateJump {
-  0%, 100% { transform: translateY(0) scale(1, 0.96); }
-  45% { transform: translateY(-13px) scale(0.98, 1.05); }
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-11px); }
 }
 
 @keyframes sleepBreathe {
-  0%, 100% { transform: translateY(2px) scaleY(0.985); }
-  50% { transform: translateY(0) scaleY(1.012); }
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(0); }
 }
 
 @keyframes waveBounce {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  35% { transform: translateY(-5px) rotate(-2deg); }
-  70% { transform: translateY(-3px) rotate(2deg); }
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-4px); }
+  70% { transform: translateY(-2px); }
 }
 
 @keyframes clickBoing {
-  0% { transform: scale(1); }
-  30% { transform: translateY(-9px) scale(0.94, 1.08); }
-  65% { transform: translateY(1px) scale(1.05, 0.95); }
-  100% { transform: scale(1); }
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-9px); }
+  65% { transform: translateY(1px); }
+  100% { transform: translateY(0); }
 }
 
 @keyframes pulseGlow {

@@ -1138,7 +1138,14 @@
     }
   }
 
-  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, animationMode, thinkingVerbs, uiStrings, busRole, serverPort) {
+  function applyScale(scale) {
+    const numeric = typeof scale === 'number' && Number.isFinite(scale) ? scale : 1;
+    const clamped = Math.max(0.5, Math.min(1.8, numeric));
+    document.documentElement.style.setProperty('--k-scale', String(clamped));
+  }
+
+  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, animationMode, petScale, thinkingVerbs, uiStrings, busRole, serverPort) {
+    applyScale(petScale);
     const state = snapshot.state || 'idle';
     const shardsEnabled = showShards !== false;
     const ui = uiStrings || {
@@ -1218,9 +1225,9 @@
       stopSpriteAnimation();
       applyPaletteVars();
       buildFxProps();
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.petScale, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     } else if (msg.type === 'state') {
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.petScale, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     }
   });
 
