@@ -1016,10 +1016,15 @@
     stopSpriteAnimation();
     clearEl(charLayer);
     if (character && character.renderMode === 'sprites' && character.poseUrls[state]) {
-      const img = document.createElement('img');
-      img.src = character.poseUrls[state];
-      img.alt = character.name + ' - ' + state;
-      charLayer.appendChild(img);
+      // Mismo contenedor .sprite-sheet que las poses animadas para idéntica nitidez en Chromium
+      const el = document.createElement('div');
+      el.className = 'sprite-sheet';
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', character.name + ' - ' + state);
+      el.style.backgroundImage = 'url("' + character.poseUrls[state] + '")';
+      el.style.backgroundSize = '100% 100%';
+      el.style.backgroundPosition = '0% 0%';
+      charLayer.appendChild(el);
       appEl.setAttribute('data-render', 'sprites');
       return;
     }
