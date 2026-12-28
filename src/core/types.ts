@@ -84,6 +84,10 @@ export interface CharacterPoseManifest {
   image: string;
   label: string;
   animation: string;
+  sheet?: string;
+  frames?: number;
+  fps?: number;
+  playback?: 'loop' | 'blink';
 }
 
 export interface CharacterManifest {

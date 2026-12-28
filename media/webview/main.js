@@ -21,9 +21,12 @@
   let activeVerbPool = [];
   let lastVerbIndex = -1;
   let lastVerbState = null;
+  let spriteTimer = null;
+  let activeSpriteKey = null;
   let lastClickNonce = 0;
 
   const ACTIVE_VERB_STATES = new Set(['thinking', 'coding', 'reading', 'terminal', 'searching']);
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function svgEl(tag, attrs, parent) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -924,7 +927,93 @@
     fxLayer.appendChild(errDiv);
   }
 
-  function renderCharacter(state) {
+  function stopSpriteAnimation() {
+    if (spriteTimer) {
+      clearTimeout(spriteTimer);
+      clearInterval(spriteTimer);
+      spriteTimer = null;
+    }
+    activeSpriteKey = null;
+  }
+
+  function renderCharacter(state, animationMode) {
+    const mode = animationMode === 'static' ? 'static' : 'spritesheet';
+    const sheet =
+      character && character.renderMode === 'sprites' && character.poseSheets
+        ? character.poseSheets[state]
+        : null;
+    const useSheet = mode === 'spritesheet' && sheet && sheet.url && sheet.frames >= 2;
+
+    if (useSheet) {
+      const nextKey = character.id + ':' + state + ':' + sheet.url;
+      if (activeSpriteKey === nextKey && charLayer.firstChild && charLayer.firstChild.className === 'sprite-sheet') {
+        return;
+      }
+      stopSpriteAnimation();
+      clearEl(charLayer);
+
+      const el = document.createElement('div');
+      el.className = 'sprite-sheet';
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', character.name + ' - ' + state);
+      el.style.backgroundImage = 'url("' + sheet.url + '")';
+      el.style.backgroundSize = (sheet.frames * 100) + '% 100%';
+      el.style.backgroundPosition = '0% 0%';
+      charLayer.appendChild(el);
+      appEl.setAttribute('data-render', 'spritesheet');
+      activeSpriteKey = nextKey;
+
+      const setFrame = (idx) => {
+        const denom = sheet.frames - 1;
+        const pct = denom > 0 ? (idx / denom) * 100 : 0;
+        el.style.backgroundPosition = pct + '% 0%';
+      };
+
+      if (!reducedMotionQuery.matches) {
+        if (sheet.playback === 'blink') {
+          const scheduleBlink = () => {
+            const delay = 2500 + Math.random() * 2100;
+            spriteTimer = setTimeout(() => {
+              if (activeSpriteKey !== nextKey) return;
+              setFrame(1);
+              spriteTimer = setTimeout(() => {
+                if (activeSpriteKey !== nextKey) return;
+                setFrame(0);
+                // Ocasionalmente un doble parpadeo súper natural
+                if (Math.random() < 0.25) {
+                  spriteTimer = setTimeout(() => {
+                    if (activeSpriteKey !== nextKey) return;
+                    setFrame(1);
+                    spriteTimer = setTimeout(() => {
+                      if (activeSpriteKey !== nextKey) return;
+                      setFrame(0);
+                      scheduleBlink();
+                    }, 130);
+                  }, 120);
+                } else {
+                  scheduleBlink();
+                }
+              }, 145);
+            }, delay);
+          };
+          scheduleBlink();
+        } else {
+          let frame = 0;
+          const intervalMs = Math.max(80, Math.round(1000 / (sheet.fps || 4)));
+          spriteTimer = setInterval(() => {
+            if (activeSpriteKey !== nextKey) {
+              stopSpriteAnimation();
+              return;
+            }
+            frame = (frame + 1) % sheet.frames;
+            setFrame(frame);
+          }, intervalMs);
+        }
+      }
+      return;
+    }
+
+    stopSpriteAnimation();
     clearEl(charLayer);
     if (character && character.renderMode === 'sprites' && character.poseUrls[state]) {
       const img = document.createElement('img');
@@ -1044,7 +1133,7 @@
     }
   }
 
-  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, thinkingVerbs, uiStrings, busRole, serverPort) {
+  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, animationMode, thinkingVerbs, uiStrings, busRole, serverPort) {
     const state = snapshot.state || 'idle';
     const shardsEnabled = showShards !== false;
     const ui = uiStrings || {
@@ -1064,7 +1153,7 @@
     }
     const charName = (character && character.name) || 'Kakera';
     stageEl.setAttribute('aria-label', String(ui.stageAriaLabel).replace(/Kakera/g, charName));
-    renderCharacter(state);
+    renderCharacter(state, animationMode);
     if (shardsEnabled) {
       renderShards(state);
     } else {
@@ -1121,11 +1210,12 @@
       if (character && character.id) {
         appEl.setAttribute('data-character', character.id);
       }
+      stopSpriteAnimation();
       applyPaletteVars();
       buildFxProps();
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     } else if (msg.type === 'state') {
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     }
   });
 

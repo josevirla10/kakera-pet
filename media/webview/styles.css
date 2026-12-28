@@ -183,11 +183,17 @@ body.vscode-high-contrast .ground-shadow {
 }
 
 .character-layer svg,
-.character-layer img {
+.character-layer img,
+.character-layer .sprite-sheet {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.character-layer .sprite-sheet {
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
 }
 
 /* Animaciones base del personaje por estado */

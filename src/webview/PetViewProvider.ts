@@ -1,9 +1,20 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import * as vscode from 'vscode';
 import { LoadedCharacter, poseFilesExist } from '../core/characterLoader';
 import { LocaleUiStrings } from '../core/i18n';
 import { PetSnapshot, PetState } from '../core/types';
 import { BusRole } from '../server/instanceBus';
 import { buildPetWebviewHtml } from './htmlBuilder';
+
+export type AnimationMode = 'spritesheet' | 'static';
+
+interface ResolvedPoseSheet {
+  url: string;
+  frames: number;
+  fps: number;
+  playback: 'loop' | 'blink';
+}
 
 interface ResolvedCharacterPayload {
   id: string;
@@ -14,6 +25,7 @@ interface ResolvedCharacterPayload {
   palette: Record<string, string>;
   canvas: { width: number; height: number; baselineY: number };
   poseUrls: Partial<Record<PetState, string>>;
+  poseSheets: Partial<Record<PetState, ResolvedPoseSheet>>;
   shardUrls: string[];
   shardVariantUrls: Partial<Record<'happy' | 'error' | 'alert', string>>;
 }
@@ -27,6 +39,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
   private showSpeechBubbles: boolean;
   private showShards: boolean;
   private showThinkingVerbs: boolean;
+  private animationMode: AnimationMode;
   private thinkingVerbs: readonly string[];
   private uiStrings: LocaleUiStrings;
   private busRole: BusRole = 'stopped';
@@ -40,6 +53,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     showSpeechBubbles: boolean,
     showShards: boolean,
     showThinkingVerbs: boolean,
+    animationMode: AnimationMode,
     thinkingVerbs: readonly string[],
     uiStrings: LocaleUiStrings,
     onClick: () => void
@@ -49,6 +63,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     this.showSpeechBubbles = showSpeechBubbles;
     this.showShards = showShards;
     this.showThinkingVerbs = showThinkingVerbs;
+    this.animationMode = animationMode;
     this.thinkingVerbs = thinkingVerbs;
     this.uiStrings = uiStrings;
     this.onClick = onClick;
@@ -94,6 +109,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       showSpeechBubbles: this.showSpeechBubbles,
       showShards: this.showShards,
       showThinkingVerbs: this.showThinkingVerbs,
+      animationMode: this.animationMode,
       thinkingVerbs: this.thinkingVerbs,
       uiStrings: this.uiStrings,
       busRole: this.busRole,
@@ -124,6 +140,11 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     this.updateSnapshot(this.lastSnapshot);
   }
 
+  public updateAnimationMode(mode: AnimationMode): void {
+    this.animationMode = mode;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
   public updateThinkingVerbs(verbs: readonly string[]): void {
     this.thinkingVerbs = verbs;
     this.updateSnapshot(this.lastSnapshot);
@@ -149,6 +170,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     const charUri = vscode.Uri.file(this.character.directory);
 
     const poseUrls: Partial<Record<PetState, string>> = {};
+    const poseSheets: Partial<Record<PetState, ResolvedPoseSheet>> = {};
     const shardUrls: string[] = [];
     const shardVariantUrls: Partial<Record<'happy' | 'error' | 'alert', string>> = {};
 
@@ -157,6 +179,14 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
         poseUrls[stateKey as PetState] = webview
           .asWebviewUri(vscode.Uri.joinPath(charUri, pose.image))
           .toString();
+        if (pose.sheet && fs.existsSync(path.join(this.character.directory, pose.sheet))) {
+          poseSheets[stateKey as PetState] = {
+            url: webview.asWebviewUri(vscode.Uri.joinPath(charUri, pose.sheet)).toString(),
+            frames: typeof pose.frames === 'number' && pose.frames >= 2 ? Math.floor(pose.frames) : 2,
+            fps: typeof pose.fps === 'number' && pose.fps > 0 ? pose.fps : 4,
+            playback: pose.playback === 'blink' ? 'blink' : 'loop'
+          };
+        }
       }
       for (const shardPath of this.character.manifest.shards.default) {
         shardUrls.push(
@@ -182,6 +212,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       palette: this.character.manifest.palette,
       canvas: this.character.manifest.canvas,
       poseUrls,
+      poseSheets,
       shardUrls,
       shardVariantUrls
     };
@@ -193,6 +224,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       showSpeechBubbles: this.showSpeechBubbles,
       showShards: this.showShards,
       showThinkingVerbs: this.showThinkingVerbs,
+      animationMode: this.animationMode,
       thinkingVerbs: this.thinkingVerbs,
       uiStrings: this.uiStrings,
       busRole: this.busRole,

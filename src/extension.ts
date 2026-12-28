@@ -13,7 +13,7 @@ import { listAvailableLocales, loadLocale, resolveCharacterLocale } from './core
 import { PetStateMachine } from './core/stateMachine';
 import { InstanceBus } from './server/instanceBus';
 import { getKakeraConfigDir } from './server/runtimeInfo';
-import { PetViewProvider } from './webview/PetViewProvider';
+import { AnimationMode, PetViewProvider } from './webview/PetViewProvider';
 
 interface SimulationItem extends vscode.QuickPickItem {
   action: 'event' | 'sleep' | 'tour';
@@ -34,6 +34,7 @@ function readConfig() {
     showShards: cfg.get<boolean>('showShards', true),
     showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),
     showThinkingVerbs: cfg.get<boolean>('showThinkingVerbs', true),
+    animationMode: cfg.get<AnimationMode>('animationMode', 'spritesheet'),
     sleepTimeoutMinutes: cfg.get<number>('sleepTimeoutMinutes', 5),
     scopeToWorkspace: cfg.get<boolean>('scopeToWorkspace', false),
     preferredCwd: workspaceFolder
@@ -176,6 +177,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     cfg.showSpeechBubbles,
     cfg.showShards,
     cfg.showThinkingVerbs,
+    cfg.animationMode,
     initialLocale.thinkingVerbs,
     initialLocale.ui,
     () => {
@@ -382,6 +384,33 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         .getConfiguration('kakeraPet')
         .update('language', picked.code, vscode.ConfigurationTarget.Global);
     }),
+    vscode.commands.registerCommand('kakeraPet.switchAnimationMode', async () => {
+      const currentMode = readConfig().animationMode;
+      const items: Array<vscode.QuickPickItem & { mode: AnimationMode }> = [
+        {
+          label: '$(pulse) Sprite sheets (animado)',
+          description: currentMode === 'spritesheet' ? 'spritesheet (activo)' : 'spritesheet',
+          detail: 'Parpadeo y movimiento por cuadros cuando el personaje incluye sprite sheets (piloto en Sora).',
+          mode: 'spritesheet'
+        },
+        {
+          label: '$(file-media) Estático (CSS)',
+          description: currentMode === 'static' ? 'static (activo)' : 'static',
+          detail: 'Una sola imagen por estado con animación CSS clásica.',
+          mode: 'static'
+        }
+      ];
+      const picked = await vscode.window.showQuickPick(items, {
+        title: 'Kakera Pet: Cambiar modo de animación',
+        placeHolder: 'Elige cómo animar a la mascota'
+      });
+      if (!picked) {
+        return;
+      }
+      await vscode.workspace
+        .getConfiguration('kakeraPet')
+        .update('animationMode', picked.mode, vscode.ConfigurationTarget.Global);
+    }),
     vscode.commands.registerCommand('kakeraPet.resetState', () => {
       stopTour();
       stateMachine.reset();
@@ -399,6 +428,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       provider.updateShowSpeechBubbles(next.showSpeechBubbles);
       provider.updateShowShards(next.showShards);
       provider.updateShowThinkingVerbs(next.showThinkingVerbs);
+      provider.updateAnimationMode(next.animationMode);
       if (e.affectsConfiguration('kakeraPet.language') || e.affectsConfiguration('kakeraPet.character')) {
         const nextChar = loadCharacterManifest(context.extensionPath, next.character);
         const nextLocale = resolveCharacterLocale(

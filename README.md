@@ -79,6 +79,7 @@ Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 - **Kakera Pet: Cambiar personaje** — alterna entre los personajes en `media/characters/`.
 - **Kakera Pet: Mostrar/ocultar cristales** — activa o desactiva los cristales flotantes y sus formaciones.
 - **Kakera Pet: Cambiar idioma** — elige entre los idiomas disponibles en `media/locales/`.
+- **Kakera Pet: Cambiar modo de animación** — alterna entre **sprite sheets animados** (piloto activo en **Sora**: `idle`, `coding`, `greeting`) y animación **estática (CSS)**.
 - **Kakera Pet: Reiniciar estado** — limpia las sesiones activas y vuelve a `idle`.
 
 > **Nota sobre hooks**: `SessionStart` usa un hook `command` (`node` + `~/.kakera-pet/kakera-session-start.js`, `async: true`) porque Claude Code no admite `http` en `SessionStart`. El resto usa hooks `http` en `http://127.0.0.1:<puerto>/event?agent=claude-code&client=kakera-pet` con el header `X-Kakera-Token`.
@@ -93,13 +94,14 @@ Abre la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 | `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
 | `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
 | `kakeraPet.showThinkingVerbs` | `true` | Muestra verbos rotativos originales (estilo *spinner verbs*) mientras procesa |
+| `kakeraPet.animationMode` | `"spritesheet"` | `"spritesheet"` (animado por cuadros donde exista) o `"static"` (CSS clásico) |
 | `kakeraPet.sleepTimeoutMinutes` | `5` | Minutos sin actividad antes de dormir |
 | `kakeraPet.scopeToWorkspace` | `false` | Prioriza sesiones cuyo `cwd` coincida con la carpeta abierta |
 
 ## Instalación desde `.vsix`
 
 ```powershell
-code --install-extension kakera-pet-0.4.3.vsix
+code --install-extension kakera-pet-0.5.0.vsix
 ```
 
 Luego abre el ícono de cristal **Kakera Pet** en la barra lateral y ejecuta **`Kakera Pet: Instalar hooks`** desde la paleta de comandos (`F1` o `Ctrl+Shift+P`).
