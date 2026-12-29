@@ -245,7 +245,6 @@ body.vscode-high-contrast .ground-shadow {
 
 .app[data-state="sleep"] .character-layer {
   animation: sleepBreathe 4.8s ease-in-out infinite;
-  filter: brightness(0.92) saturate(0.9);
 }
 
 .app[data-state="greeting"] .character-layer {
