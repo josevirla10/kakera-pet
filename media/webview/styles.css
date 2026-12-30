@@ -47,13 +47,12 @@ body {
 .app {
   width: 100%;
   height: 100%;
-  min-height: 220px;
-  padding: 10px 8px 12px;
+  padding: 10px 8px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px;
 }
 
 .app[data-state="needs_you"] {
@@ -76,7 +75,9 @@ body {
 /* Globo de diálogo */
 .speech-bubble {
   position: relative;
+  flex-shrink: 0;
   max-width: min(94%, 260px);
+  margin-bottom: 4px;
   padding: 6px 10px;
   border-radius: 12px;
   background: var(--k-bubble-bg);
@@ -107,12 +108,13 @@ body {
   display: none;
 }
 
-/* Escenario interactivo (escala fluido para panel angosto) */
+/* Escenario interactivo (escala fluido y reserva espacio para globo + HUD) */
 .pet-stage {
   position: relative;
+  flex-shrink: 0;
   width: min(
     96%,
-    calc(100vh - 108px),
+    max(72px, calc(100vh - 164px)),
     clamp(
       calc(118px * var(--k-scale)),
       calc(82vw * var(--k-scale)),
@@ -644,6 +646,7 @@ body.vscode-high-contrast .ground-shadow {
 
 /* HUD inferior */
 .hud {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
