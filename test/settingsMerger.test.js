@@ -23,7 +23,7 @@ const { ClaudeCodeAdapter } = require('../dist/adapters/claudeCode/adapter');
 const OPTS = {
   port: 47831,
   token: 'test-token-abcdef123456',
-  bridgeScriptPath: 'C:\\Users\\Chipidev\\.kakera-pet\\kakera-session-start.js'
+  bridgeScriptPath: 'C:\\Users\\demo\\.kakera-pet\\kakera-session-start.js'
 };
 
 test('mergeKakeraHooks is pure, uses exec form for SessionStart and http for the rest', () => {

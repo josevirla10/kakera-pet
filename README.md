@@ -5,7 +5,7 @@
 <h1 align="center">Kakera Pet for Claude Code</h1>
 
 <p align="center">
-  <img alt="Versión" src="https://img.shields.io/badge/versión-0.8.1-7F77DD" />
+  <img alt="Versión" src="https://img.shields.io/badge/versión-0.8.2-7F77DD" />
   <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-%3E%3D%201.85-007ACC" />
   <img alt="Tokens" src="https://img.shields.io/badge/tokens-0-16A34A" />
   <img alt="Assets" src="https://img.shields.io/badge/sprites-189%20WebP%20sin%20pérdida-B86CFF" />
@@ -99,8 +99,10 @@ Incluye *dwell time* mínimo anti-parpadeo, reacción animada al hacer clic y so
 
 ### 1. Instalar desde `.vsix`
 
+Descarga `kakera-pet-0.8.2.vsix` desde [Releases](https://github.com/josevirla10/kakera-pet/releases/latest) y ejecútalo en tu terminal:
+
 ```powershell
-code --install-extension kakera-pet-0.8.1.vsix
+code --install-extension kakera-pet-0.8.2.vsix
 ```
 
 ### 2. Activar los hooks de Claude Code
@@ -206,7 +208,7 @@ npm test
 - Para generar el paquete `.vsix`:
 
 ```bash
-npx @vscode/vsce package --no-dependencies -o kakera-pet-0.8.1.vsix
+npx @vscode/vsce package --no-dependencies -o kakera-pet-0.8.2.vsix
 ```
 
 - `.env.local`, `raw_sprites/`, `__pycache__/`, `*.vsix` y las fichas `reference-sheet.png` están excluidos del paquete (y los archivos sensibles/locales también de Git).

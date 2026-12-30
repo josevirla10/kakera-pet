@@ -8,3 +8,4 @@ raw_sprites/
 .env.*
 __pycache__/
 *.pyc
+CONTEXT.md
