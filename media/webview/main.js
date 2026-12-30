@@ -1144,7 +1144,7 @@
     document.documentElement.style.setProperty('--k-scale', String(clamped));
   }
 
-  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, animationMode, petScale, thinkingVerbs, uiStrings, busRole, serverPort) {
+  function applySnapshot(snapshot, showSpeechBubbles, showShards, showThinkingVerbs, showPort, animationMode, petScale, thinkingVerbs, uiStrings, busRole, serverPort) {
     applyScale(petScale);
     const state = snapshot.state || 'idle';
     const shardsEnabled = showShards !== false;
@@ -1193,7 +1193,7 @@
     }
     if (busRole === 'follower') {
       parts.push(ui.synced);
-    } else if (busRole === 'hub') {
+    } else if (busRole === 'hub' && showPort === true) {
       parts.push(':' + serverPort);
     }
     metaLineEl.textContent = parts.join(' · ');
@@ -1225,9 +1225,9 @@
       stopSpriteAnimation();
       applyPaletteVars();
       buildFxProps();
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.petScale, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.showPort, msg.animationMode, msg.petScale, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     } else if (msg.type === 'state') {
-      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.animationMode, msg.petScale, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
+      applySnapshot(msg.snapshot, msg.showSpeechBubbles, msg.showShards, msg.showThinkingVerbs, msg.showPort, msg.animationMode, msg.petScale, msg.thinkingVerbs, msg.uiStrings, msg.busRole, msg.serverPort);
     }
   });
 

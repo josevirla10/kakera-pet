@@ -5,7 +5,7 @@
 <h1 align="center">Kakera Pet for Claude Code</h1>
 
 <p align="center">
-  <img alt="Versión" src="https://img.shields.io/badge/versión-0.8.2-7F77DD" />
+  <img alt="Versión" src="https://img.shields.io/badge/versión-0.8.3-7F77DD" />
   <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-%3E%3D%201.85-007ACC" />
   <img alt="Tokens" src="https://img.shields.io/badge/tokens-0-16A34A" />
   <img alt="Assets" src="https://img.shields.io/badge/sprites-189%20WebP%20sin%20pérdida-B86CFF" />
@@ -99,10 +99,10 @@ Incluye *dwell time* mínimo anti-parpadeo, reacción animada al hacer clic y so
 
 ### 1. Instalar desde `.vsix`
 
-Descarga `kakera-pet-0.8.2.vsix` desde [Releases](https://github.com/josevirla10/kakera-pet/releases/latest) y ejecútalo en tu terminal:
+Descarga `kakera-pet-0.8.3.vsix` desde [Releases](https://github.com/josevirla10/kakera-pet/releases/latest) y ejecútalo en tu terminal:
 
 ```powershell
-code --install-extension kakera-pet-0.8.2.vsix
+code --install-extension kakera-pet-0.8.3.vsix
 ```
 
 ### 2. Activar los hooks de Claude Code
@@ -145,6 +145,7 @@ Disponibles desde la paleta de comandos (`F1` o `Ctrl+Shift+P`):
 | `kakeraPet.showShards` | `true` | Muestra u oculta los cristales flotantes y sus formaciones |
 | `kakeraPet.showSpeechBubbles` | `true` | Muestra globos con frases cortas |
 | `kakeraPet.showThinkingVerbs` | `true` | Muestra verbos rotativos originales (64 por idioma) mientras procesa |
+| `kakeraPet.showPort` | `false` | Muestra el puerto local (`:47831`) en la barra inferior; oculto por defecto (ideal para streams) |
 | `kakeraPet.animationMode` | `"spritesheet"` | `"spritesheet"` (animado por cuadros) o `"static"` (imagen única por estado) |
 | `kakeraPet.scale` | `1` | Factor de tamaño del personaje (`0.5` a `1.8`), limitado al espacio del panel para no recortar la interfaz |
 | `kakeraPet.sleepTimeoutMinutes` | `5` | Minutos sin actividad antes de pasar a `sleep` (`1`–`60`) |
@@ -208,7 +209,7 @@ npm test
 - Para generar el paquete `.vsix`:
 
 ```bash
-npx @vscode/vsce package --no-dependencies -o kakera-pet-0.8.2.vsix
+npx @vscode/vsce package --no-dependencies -o kakera-pet-0.8.3.vsix
 ```
 
 - `.env.local`, `raw_sprites/`, `__pycache__/`, `*.vsix` y las fichas `reference-sheet.png` están excluidos del paquete (y los archivos sensibles/locales también de Git).

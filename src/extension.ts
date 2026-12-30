@@ -34,6 +34,7 @@ function readConfig() {
     showShards: cfg.get<boolean>('showShards', true),
     showSpeechBubbles: cfg.get<boolean>('showSpeechBubbles', true),
     showThinkingVerbs: cfg.get<boolean>('showThinkingVerbs', true),
+    showPort: cfg.get<boolean>('showPort', false),
     animationMode: cfg.get<AnimationMode>('animationMode', 'spritesheet'),
     scale: cfg.get<number>('scale', 1),
     sleepTimeoutMinutes: cfg.get<number>('sleepTimeoutMinutes', 5),
@@ -178,6 +179,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     cfg.showSpeechBubbles,
     cfg.showShards,
     cfg.showThinkingVerbs,
+    cfg.showPort,
     cfg.animationMode,
     cfg.scale,
     initialLocale.thinkingVerbs,
@@ -484,6 +486,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       provider.updateShowSpeechBubbles(next.showSpeechBubbles);
       provider.updateShowShards(next.showShards);
       provider.updateShowThinkingVerbs(next.showThinkingVerbs);
+      provider.updateShowPort(next.showPort);
       provider.updateAnimationMode(next.animationMode);
       provider.updatePetScale(next.scale);
       if (e.affectsConfiguration('kakeraPet.language') || e.affectsConfiguration('kakeraPet.character')) {

@@ -39,6 +39,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
   private showSpeechBubbles: boolean;
   private showShards: boolean;
   private showThinkingVerbs: boolean;
+  private showPort: boolean;
   private animationMode: AnimationMode;
   private petScale: number;
   private thinkingVerbs: readonly string[];
@@ -54,6 +55,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     showSpeechBubbles: boolean,
     showShards: boolean,
     showThinkingVerbs: boolean,
+    showPort: boolean,
     animationMode: AnimationMode,
     petScale: number,
     thinkingVerbs: readonly string[],
@@ -65,6 +67,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     this.showSpeechBubbles = showSpeechBubbles;
     this.showShards = showShards;
     this.showThinkingVerbs = showThinkingVerbs;
+    this.showPort = showPort;
     this.animationMode = animationMode;
     this.petScale = petScale;
     this.thinkingVerbs = thinkingVerbs;
@@ -112,6 +115,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       showSpeechBubbles: this.showSpeechBubbles,
       showShards: this.showShards,
       showThinkingVerbs: this.showThinkingVerbs,
+      showPort: this.showPort,
       animationMode: this.animationMode,
       petScale: this.petScale,
       thinkingVerbs: this.thinkingVerbs,
@@ -141,6 +145,11 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
 
   public updateShowThinkingVerbs(enabled: boolean): void {
     this.showThinkingVerbs = enabled;
+    this.updateSnapshot(this.lastSnapshot);
+  }
+
+  public updateShowPort(enabled: boolean): void {
+    this.showPort = enabled;
     this.updateSnapshot(this.lastSnapshot);
   }
 
@@ -234,6 +243,7 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
       showSpeechBubbles: this.showSpeechBubbles,
       showShards: this.showShards,
       showThinkingVerbs: this.showThinkingVerbs,
+      showPort: this.showPort,
       animationMode: this.animationMode,
       petScale: this.petScale,
       thinkingVerbs: this.thinkingVerbs,
