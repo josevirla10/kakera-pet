@@ -47,7 +47,8 @@ from upgrade_sora_webp import align_like_base, clean_green_leak
 MODEL = "gemini-nano-banana-3"
 CANVAS = 768
 SHARD_CANVAS = 192
-SCRATCH = Path(r"C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e\scratch")
+import os
+SCRATCH = Path(os.environ.get("KAKERA_SCRATCH_DIR", str(ROOT / "raw_sprites/_audit")))
 
 HUMAN_BG = (
     "CRITICAL background & constraints: solid flat pure chroma-key GREEN (#00FF00), completely uniform, "

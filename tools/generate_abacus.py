@@ -25,7 +25,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTIFACT_DIR = Path(r"C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e")
+ARTIFACT_DIR = Path(os.environ.get("KAKERA_ARTIFACTS_DIR", str(ROOT / "raw_sprites/_artifacts")))
 API_BASE = "https://routellm.abacus.ai/v1"
 
 CHARACTERS: dict[str, dict] = {

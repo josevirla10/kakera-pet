@@ -15,7 +15,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTIFACTS = Path(r"C:\Users\Chipidev\.gemini\antigravity\brain\e2aed3e7-5da5-4b4b-ae8b-5b02906fe59e")
+import os
+ARTIFACTS = Path(os.environ.get("KAKERA_ARTIFACTS_DIR", str(ROOT / "raw_sprites/_artifacts")))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from cutout_sprite import remove_chroma, verify_alpha
